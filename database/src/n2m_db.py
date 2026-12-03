@@ -542,8 +542,10 @@ def validate_natural_prompt(prompt: str, language: str = 'en') -> str:
     tag_line = text.splitlines()[0]
     if ',' not in tag_line:
         raise ValueError('Anima prompt line 1 must be a comma-separated tag block')
-    if not any(t.strip() in ANIMA_SAFETY_TAGS for t in tag_line.lower().split(',')):
-        raise ValueError('Anima prompt tag block must start with a safety tag '
+    ratings = [t.strip() for t in tag_line.lower().split(',')
+               if t.strip() in ANIMA_SAFETY_TAGS]
+    if len(ratings) != 1:
+        raise ValueError('Anima prompt tag block must contain exactly one safety tag '
                          '(safe/sensitive/nsfw/explicit)')
     return text
 

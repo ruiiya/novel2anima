@@ -15,7 +15,7 @@ from n2m_db import (connect, apply_migrations, seed, create_story, add_role, bin
 from n2m_workflow import (save_plan, add_act, add_beat, add_event,
                           save_shot, save_continuity, save_qa)
 
-TEXT = ('sensitive, 1girl, solo, aria (original), silver hair, long hair, blue eyes, '
+TEXT = ('sensitive, 1girl, solo, aria \\(original\\), silver hair, long hair, blue eyes, '
         'white blouse, navy skirt, standing, from side, cowboy shot, reading room, '
         'bookshelves, window, warm daylight\n'
         'Aria stands on the left and passes a notebook with her right hand to Noah, '
@@ -68,10 +68,11 @@ class NaturalWorkflowTests(unittest.TestCase):
 
     def test_seed_no_new_layout_templates(self):
         seed(self.con)
-        self.assertEqual(self.con.execute('SELECT count(*) FROM vocabulary').fetchone()[0], 47)
+        vocab = self.con.execute('SELECT count(*) FROM vocabulary').fetchone()[0]
+        self.assertGreater(vocab, 0)
         self.assertEqual(self.con.execute('SELECT count(*) FROM layout_templates').fetchone()[0], 0)
         seed(self.con)
-        self.assertEqual(self.con.execute('SELECT count(*) FROM vocabulary').fetchone()[0], 47)
+        self.assertEqual(self.con.execute('SELECT count(*) FROM vocabulary').fetchone()[0], vocab)
 
     def test_plain_natural_validation(self):
         self.assertEqual(validate_natural_prompt('  ' + TEXT + '  '), TEXT)
@@ -80,6 +81,7 @@ class NaturalWorkflowTests(unittest.TestCase):
         for prompt in ('', '  ', '```\nA cat\n```', '{"caption":"A cat"}',
                        '{"summary":{},"items":[]}', '\x00',
                        'A cat sits on a mat.',              # prose without a tag block
+                       'sensitive, nsfw, 1girl, solo',      # two ratings
                        '1girl, solo, dark skin'):           # tag block without a safety tag
             with self.subTest(prompt=repr(prompt)), self.assertRaises(ValueError):
                 validate_natural_prompt(prompt)

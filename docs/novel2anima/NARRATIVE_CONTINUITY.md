@@ -22,7 +22,7 @@ Flashback chưa có mốc lịch sử: lập một baseline INDEPENDENT có bằ
 
 Trong approved storyboard, `schema_version: 5`, thêm `scenes` map theo stable key. Mỗi scene có `location_key`, `style_key`, `time_key`, `role_keys` gồm cả nhân vật không nhìn thấy trong shot, `lighting_tags`. Shot trỏ `scene_key`, `story_time`, `narrative_role`, `visible_location_tags` (subset tag của location). `role_keys` và `prop_keys` của shot chỉ gồm những gì xuất hiện trong frame. Tất cả role đang thuộc scene phải có snapshot, kể cả ngoài khung. Đọc `examples/storyboard_v5.example.json` (installer: dưới `examples/novel2anima`).
 
-Trong Visual Bible, mỗi character, location, prop, style có `prompt_tags` danh sách tag lowercase đã đối chiếu nguồn/catalog. Character/style cần tag anchor không rỗng. Character có thể thêm `outfits` map `outfit_key` → `prompt_tags`; nếu có, moment và after của role phải chọn đúng outfit version. Không tự suy ra màu/nhận diện chưa biết. Mang cùng các anchor từ shot này sang shot khác, không viết lại từ đồng nghĩa.
+Trong Visual Bible, mỗi character, location, prop, style có `prompt_tags` danh sách tag lowercase đã đối chiếu nguồn/catalog. Ngoặc thật trong tag phải escape (`karin \(blue archive\)`, `ask \(artist\)`); weight `(tag:1.5)` vẫn hợp lệ. Character/style cần tag anchor không rỗng. Character có thể thêm `outfits` map `outfit_key` → `prompt_tags`; nếu có, moment và after của role phải chọn đúng outfit version. Không tự suy ra màu/nhận diện chưa biết. Mang cùng các anchor từ shot này sang shot khác, không viết lại từ đồng nghĩa.
 
 Ghi description location về danh mốc và tương quan vật lý, nguồn sáng, hướng đi, camera axis. Khi chuyển góc máy, world-space giữ nguyên; screen-space có thể thay đổi. Chọn landmark nhìn thấy theo camera; không đưa cả phòng vào ảnh cận. Quy tắc 180° là hướng dẫn dàn dựng, có thể vượt trục nếu chủ đích và QA giải thích. Không lưu tọa độ canvas hoặc layout prompt.
 
@@ -43,8 +43,10 @@ Các file mẫu đồng bộ với storyboard: `examples/shot_spec_v5.example.js
 ShotSpec giữ nguyên các trường V4 và context hash, thêm `prompt_blocks` gồm chính xác:
 
 ```json
-{"prefix":["masterpiece","best quality","safe"],"subjects":["1girl","1boy"],"action":["holding book"],"camera":["upper body","eye level"],"prose":"The man on the left offers the blue notebook to the woman on the right."}
+{"prefix":["masterpiece","best quality","safe"],"subjects":["1girl","1boy"],"action":["holding book"],"camera":["upper body"],"prose":"The man on the left, in a white shirt, holds the left side of the blue notebook. The woman on the right, in a blue jacket, holds the right side. Both stand at the wooden table, seen from eye level."}
 ```
+
+`prompt_blocks` ánh xạ vào 4 block của hợp đồng Anima: `prefix` = quality/meta/year/safety, `subjects` = count (+ `solo`/`solo focus`), `action`/`camera` = general tag động, `prose` = block câu. Character/series/artist, appearance, outfit, location, lighting, prop và style lấy từ Visual Bible tại đúng moment. Với shot ≥2 người, `prose` phải có **một câu cho mỗi người theo thứ tự đọc**, gán rõ vị trí và outfit, rồi mới tới câu tương tác/chung; compiler/validator chặn prose thiếu vị trí hoặc quá số câu. `eye level`/`three-quarter view` nên viết trong prose thay vì tag; `from side`, `from behind`, `dutch angle` là tag thật.
 
 LLM chọn các block động theo nguồn và policy hiện hành, viết câu mô tả rõ vai trò, vị trí/mối tương tác. Không chép các tag khóa sang action/camera để đổi chúng. Compiler lấy đúng context hash, state tại moment, identity/outfit của visible roles, location subset, lighting, visible props và style. Loại tag trùng giữ thứ tự, chặn tag khóa từ entity không hoạt động, chạy validator Anima. Không tự thêm semantic, không tự ghi QA PASS. Kiểm tra nghĩa, đồng âm trái/phải, gán đặc điểm đúng người và mâu thuẫn các tag ngoài Bible bằng QA thủ công/LLM. Khi cần chỉnh wording/prompt_blocks, tạo ShotSpec revision mới và lưu continuity tương ứng; không chỉnh file prompt thành nguồn chuẩn.
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR = ROOT / 'tools/novel2anima/validate_anima_prompt.py'
-GOOD = ('nsfw, 1girl, solo, karin (blue archive), black hair, yellow eyes, halo, '
+GOOD = ('nsfw, 1girl, solo, karin \\(blue archive\\), black hair, yellow eyes, halo, '
         'bunny suit, standing, from side, full body, green room, bright lighting\n'
         'Karin stands in the left third of the frame. Flat daylight keeps the room even.')
 
@@ -63,10 +63,12 @@ class AnimaPromptFileTests(unittest.TestCase):
 
     def test_group_scene_allows_one_sentence_per_subject(self):
         group = ('nsfw, 2girls, full body, from side, green room\n'
-                 'Two women stand on the walkway. The woman on the left has black hair. '
-                 'The woman on the right has blonde hair. They hold the same map.')
+                 'The woman on the left has black hair. '
+                 'The woman on the right has blonde hair. '
+                 'They hold the same map.')
         code, out = run(group)
         self.assertNotIn('PROSE_TOO_LONG', out['issues'])
+        self.assertNotIn('PLACEMENT_PROSE_INCOMPLETE', out['issues'])
         solo = 'nsfw, 1girl, solo, full body, from side, green room\n' + 'One. Two. Three. Four.'
         code, out = run(solo)
         self.assertIn('PROSE_TOO_LONG', out['issues'])
@@ -80,6 +82,8 @@ class AnimaPromptFileTests(unittest.TestCase):
         cases = {
             'Blue hair, 1girl, solo, nsfw, full body': 'TAG_UPPERCASE',
             'nsfw, 1girl, solo, blue_hair, full body': 'TAG_UNDERSCORE',
+            'nsfw, masterpiece, best quality, score_7, 1girl, solo, blue_hair, full body':
+                'TAG_UNDERSCORE',
             '1girl, solo, blue hair, full body': 'SAFETY_TAG_MISSING',
             'nsfw, 1girl, solo, blue hair, green room': 'FRAMING_TAG_MISSING',
             'nsfw, 1girl, solo, blue hair, full body, worst quality':
@@ -102,6 +106,39 @@ class AnimaPromptFileTests(unittest.TestCase):
                 code, out = run(text)
                 self.assertEqual(code, 1)
                 self.assertIn('CAMERA_CONFLICT', out['issues'])
+
+    def test_escaped_parentheses_and_weight_syntax(self):
+        code, out = run(GOOD.replace('karin \\(blue archive\\)', 'karin (blue archive)'))
+        self.assertEqual(code, 1)
+        self.assertIn('TAG_UNESCAPED_PAREN', out['issues'])
+        code, out = run(GOOD.replace('nsfw, 1girl', 'nsfw, (best quality:1.2), 1girl'))
+        self.assertNotIn('TAG_UNESCAPED_PAREN', out['issues'])
+
+    def test_rating_and_count_conflicts(self):
+        code, out = run(GOOD.replace('nsfw, 1girl', 'nsfw, safe, 1girl'))
+        self.assertIn('SAFETY_TAG_CONFLICT', out['issues'])
+        code, out = run(GOOD.replace('1girl, solo', '1girl, solo, 2girls'))
+        self.assertIn('SOLO_COUNT_CONFLICT', out['issues'])
+        code, out = run(GOOD.replace('1girl, solo', '4girls'))
+        self.assertIn('SUBJECT_COUNT_EXCEEDED', out['issues'])
+
+    def test_multi_character_prose_must_bind_placement(self):
+        code, out = run('nsfw, 2girls, full body, from side, green room\n'
+                        'They stand together.')
+        self.assertIn('PLACEMENT_PROSE_MISSING', out['issues'])
+        code, out = run('nsfw, 2girls, full body, from side, green room\n'
+                        'The woman on the left has black hair.')
+        self.assertIn('PLACEMENT_PROSE_INCOMPLETE', out['issues'])
+        code, out = run('nsfw, 2girls, full body, from side, green room\n'
+                        'The woman on the left has black hair. '
+                        'The woman on the right has blonde hair.')
+        self.assertEqual(code, 0, out)
+
+    def test_aspirational_detail_tags_are_forbidden(self):
+        for tag in ('highly detailed', 'intricate details', 'trending on artstation'):
+            with self.subTest(tag=tag):
+                code, out = run(GOOD.replace('nsfw, 1girl', f'nsfw, {tag}, 1girl'))
+                self.assertIn('QUALITY_TAG_FORBIDDEN', out['issues'])
 
     def test_bbox_and_budget(self):
         code, out = run(GOOD.replace('green room', 'green room, bbox [-480,-420,480,420]'))

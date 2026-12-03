@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate one Anima positive prompt (tag block + up to 3 prose sentences).
+"""Validate one Anima positive prompt (tag block + prose block).
 
 Checks format and integrity only; content fidelity still needs QA against ShotSpec.
 Contract: docs/novel2anima/ANIMA_TAG_PROMPT.md
+Research: docs/novel2anima/ANIMA_PROMPT_RESEARCH_2026-12.md
 """
 from __future__ import annotations
 import argparse
@@ -17,21 +18,51 @@ FORMAT = 'anima-tag-v1'
 SAFETY = ('safe', 'sensitive', 'nsfw', 'explicit')
 FRAMING = ('close-up', 'upper body', 'cowboy shot', 'full body', 'wide shot')
 ANGLE_HEIGHT = ('from above', 'from below')
-ANGLE_AZIMUTH = ('from side', 'three-quarter view')
+# Real tags are preferred. `three-quarter view` and `eye level` are kept for
+# backward compatibility with older storyboards; new prompts should put them in prose.
+ANGLE_YAW = ('from side', 'three-quarter view', 'from behind', 'dutch angle')
 # Anima-Base v1.0 is the reference model: quality tags (masterpiece/best quality/score_*)
 # are legal and useful because the base has no aesthetic tuning. Contradictions with the
-# content still hurt, so only the negative-side labels are blocked in the positive block.
+# content still hurt, so only the negative-side labels and empty aspirational words are
+# blocked in the positive block.
 QUALITY_TAGS = ('worst quality', 'low quality',
-                'ultra detailed', 'ultra-detailed', '8k', '4k')
-SUBJECT_RE = re.compile(r'\b(\d+(?:girl|boy|other)s?|multiple (?:girls|boys))\b')
+                'ultra detailed', 'ultra-detailed', 'highly detailed',
+                'intricate details', '8k', '4k', 'trending on artstation')
+SUBJECT_RE = re.compile(r'\b(\d+)(?:girl|boy|other)s?\b', re.I)
+CROWD_RE = re.compile(r'\b(\d+)\+(?:girl|boy|other)s?\b', re.I)
+MULTIPLE_RE = re.compile(r'\bmultiple (?:girls|boys|others)\b', re.I)
 SCORE_RE = re.compile(r'\bscore_\d+\b')
 UNDERSCORE_RE = re.compile(r'[a-z]_[a-z]', re.I)
 BBOX_RE = re.compile(r'\[\s*-?\d+\s*,\s*-?\d+\s*,')
-MAX_WORDS = 320  # ~550 T5 tokens; detail loss starts near 512
+WEIGHT_RE = re.compile(r'\([^()]*:\s*\d+(?:\.\d+)?\)')
+UNESCAPED_PAREN_RE = re.compile(r'(?<!\\)[()]')
+PLACEMENT_RE = re.compile(
+    r'\b(left|right|center|centre|middle|foreground|background|behind|front|'
+    r'edge|third|near|far|beside|next to|top|bottom)\b', re.I)
+MAX_WORDS = 320  # ~550 T5 tokens; detail loss starts near 600
 
 
 def has_tag(tag_line: str, name: str) -> bool:
     return re.search(rf'(?<![\w-]){re.escape(name)}(?![\w-])', tag_line) is not None
+
+
+def subject_counts(tag_line: str):
+    """Return (exact_count_or_None, count_tag_found, multiple_or_crowd)."""
+    total = 0
+    found = False
+    for match in SUBJECT_RE.finditer(tag_line):
+        total += int(match.group(1))
+        found = True
+    crowd = CROWD_RE.search(tag_line)
+    if crowd:
+        return int(crowd.group(1)), True, True
+    if MULTIPLE_RE.search(tag_line):
+        return None, True, True
+    return (total if found else None), found, False
+
+
+def sentence_count(prose: str) -> int:
+    return len([s for s in re.split(r'(?<=[.!?])\s+', prose.strip()) if s.strip()])
 
 
 def validate(text: str) -> list[str]:
@@ -52,17 +83,36 @@ def validate(text: str) -> list[str]:
         errors.append('TAG_BLOCK_MISSING')
     if re.search(r'[A-Z]', tag_line):
         errors.append('TAG_UPPERCASE')
-    if UNDERSCORE_RE.search(tag_line) and not SCORE_RE.search(tag_line):
+    without_scores = SCORE_RE.sub('', tag_line)
+    if UNDERSCORE_RE.search(without_scores):
         errors.append('TAG_UNDERSCORE')
     if re.search(r',\S', tag_line) or re.search(r'\s,', tag_line):
         errors.append('TAG_COMMA_SPACING')
+    # Literal parentheses must be escaped. Weight groups such as (tag:1.5) are
+    # syntax, not literal parentheses, so strip them before the check.
+    if UNESCAPED_PAREN_RE.search(WEIGHT_RE.sub('', tag_line)):
+        errors.append('TAG_UNESCAPED_PAREN')
+
     low = tag_line.lower()
     if any(has_tag(low, q) for q in QUALITY_TAGS):
         errors.append('QUALITY_TAG_FORBIDDEN')
-    if not any(has_tag(low, s) for s in SAFETY):
+    ratings = [s for s in SAFETY if has_tag(low, s)]
+    if not ratings:
         errors.append('SAFETY_TAG_MISSING')
-    if not SUBJECT_RE.search(low):
+    elif len(ratings) > 1:
+        errors.append('SAFETY_TAG_CONFLICT')
+
+    count, count_found, multiple = subject_counts(low)
+    if not count_found:
         errors.append('SUBJECT_COUNT_MISSING')
+    elif count is not None and count > 3:
+        errors.append('SUBJECT_COUNT_EXCEEDED')
+
+    solo_focus = has_tag(low, 'solo focus')
+    solo = has_tag(low, 'solo') and not solo_focus
+    if solo and ((count is not None and count > 1) or multiple):
+        errors.append('SOLO_COUNT_CONFLICT')
+
     framings = [f for f in FRAMING if has_tag(low, f)]
     if not framings:
         errors.append('FRAMING_TAG_MISSING')
@@ -70,7 +120,7 @@ def validate(text: str) -> list[str]:
         errors.append('CAMERA_CONFLICT')
     if sum(has_tag(low, a) for a in ANGLE_HEIGHT) > 1:
         errors.append('CAMERA_CONFLICT')
-    if sum(has_tag(low, a) for a in ANGLE_AZIMUTH) > 1:
+    if sum(has_tag(low, a) for a in ANGLE_YAW) > 1:
         errors.append('CAMERA_CONFLICT')
 
     if BBOX_RE.search(text):
@@ -85,12 +135,21 @@ def validate(text: str) -> list[str]:
                 errors.append('JSON_OBJECT_NOT_PROMPT')
     if len(text.split()) > MAX_WORDS:
         errors.append('TOKEN_BUDGET_EXCEEDED')
-    # One prose sentence per positioned subject is the only reliable multi-character
-    # technique, so a group scene gets a larger sentence allowance.
-    subjects = SUBJECT_RE.search(low)
-    max_sentences = 4 if subjects and not subjects.group(1).startswith('1') else 3
-    if len([s for s in re.split(r'[.!?]+', prose) if s.strip()]) > max_sentences:
+
+    # One prose sentence per positioned subject is the reliable multi-character
+    # technique. A group scene gets one sentence per person plus one shared sentence.
+    people = count if count is not None else (2 if multiple else 1)
+    max_sentences = 3 if people <= 1 else min(people + 1, 4)
+    sentences = sentence_count(prose)
+    if sentences > max_sentences:
         errors.append('PROSE_TOO_LONG')
+    if people > 1:
+        if not prose.strip():
+            errors.append('PLACEMENT_PROSE_MISSING')
+        elif not PLACEMENT_RE.search(prose):
+            errors.append('PLACEMENT_PROSE_MISSING')
+        elif count is not None and sentences < count:
+            errors.append('PLACEMENT_PROSE_INCOMPLETE')
     return errors
 
 

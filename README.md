@@ -6,7 +6,7 @@
 
 # Novel2Anima Skills V5 — Narrative & Visual Continuity · Database-First
 
-Novel2Anima là project **độc lập**, hỗ trợ **Blind** và **Non-Blind**. Mỗi Shot được viết thành **một prompt Anima (tag block + tối đa 3 câu bổ trợ (cảnh nhiều người: 4 câu), UTF-8)** cho Anima-Base-v1.0. **Không dùng Layout JSON / bbox** trong luồng mới.
+Novel2Anima là project **độc lập**, hỗ trợ **Blind** và **Non-Blind**. Mỗi Shot được viết thành **một prompt Anima (tag block + prose, UTF-8)** cho Anima-Base-v1.0: tag đặt tên thuộc tính, prose gán thuộc tính cho đúng người/vị trí. Một chủ thể tối đa 3 câu; cảnh ≥2 người cần một câu mỗi người theo thứ tự đọc, cộng tối đa một câu chung. **Không dùng Layout JSON / bbox** trong luồng mới.
 
 ```text
 Story → Act → Beat/Event → Visual Bible + Storyboard → ShotSpec → Continuity
@@ -44,7 +44,7 @@ python database/src/n2m_db.py stats --detailed
 | `novel2anima-character-profile` | Identity và Outfit có provenance |
 | `novel2anima-shot-spec` | Shot, actor→target, scene, camera |
 | `novel2anima-continuity` | Before/delta/after xuyên Shot |
-| **`novel2anima-anima-prompt`** | **Sinh positive prompt Anima (tag block) từ ShotSpec** |
+| **`novel2anima-anima-prompt`** | **Sinh positive prompt Anima (tag block + prose) từ ShotSpec** |
 | `novel2anima-fidelity-qa` | Kiểm tra fidelity trước export |
 | `novel2anima-database` | Migration, revision, transaction, QA/export |
 | `novel2anima-catalog-ingest` | Import catalog có nguồn, chỉ khi skill sử dụng |
@@ -60,7 +60,7 @@ python database/src/n2m_workflow.py save-storyboard --story-id STORY_ID --file s
 python database/src/n2m_workflow.py get-storyboard --storyboard-id BOARD_ID
 ```
 
-Tạo ShotSpec/Continuity bằng các skill, soạn file `.txt` Anima (tag block + câu bổ trợ) theo `docs/novel2anima/ANIMA_TAG_PROMPT.md`, sau đó:
+Tạo ShotSpec/Continuity bằng các skill, soạn file `.txt` Anima (tag block + prose) theo `docs/novel2anima/ANIMA_TAG_PROMPT.md`, sau đó:
 
 ```powershell
 # Validate định dạng (không thay QA ngữ nghĩa)
@@ -98,7 +98,7 @@ V4 ghi thêm storyboard_id, shot_order, branch_key, purpose và QA/continuity th
 - Nội dung nguồn/nhãn và quyết định policy riêng tại `docs/novel2anima/CONTENT_POLICY.md`. Không tự suy diễn nhãn NSFW là lỗi format.
 - DB chỉ phục vụ tạo Story → Prompt; **không chứa render job, image, GPU, checkpoint, seed hoặc image QA**.
 - Renderer local/remote tùy chọn, chỉ nhận giá trị positive text từ `.txt`; không bắt buộc ComfyUI.
-- Natural prompt phải nêu đủ người, hành động, trang phục, vị trí, camera, ánh sáng và chi tiết trực quan mà Shot yêu cầu. Tránh chuỗi tag và chi tiết tưởng tượng không có căn cứ.
+- Natural prompt phải nêu đủ người, hành động, trang phục, vị trí, camera, ánh sáng và chi tiết trực quan mà Shot yêu cầu. Tránh tag rời không có prose gán vị trí/outfit cho từng người và tránh chi tiết tưởng tượng không có căn cứ.
 
 ## Kiểm thử
 
@@ -112,6 +112,8 @@ Migrations cũ 001–007 giữ nguyên. Không có chuyển đổi Layout→Natu
 
 - https://huggingface.co/circlestone-labs/Anima (thứ tự tag, safety vocabulary, cú pháp tag)
 - https://civitai.com/articles/35368 (prompting guidebook: camera/lighting/background, ngân sách token)
+- https://rakshazi.me/blog/anima-prompting-skill/ và https://github.com/rakshazi/anima-prompting (tag/prose split, multi-character, trap tag, style dial)
 - Hợp đồng dự án: `docs/novel2anima/ANIMA_TAG_PROMPT.md`
+- Ghi chú nghiên cứu và quyết định áp dụng: `docs/novel2anima/ANIMA_PROMPT_RESEARCH_2026-12.md`
 
 *Chỉ phần tạo prompt/database được triển khai ở bundle; chưa tự gọi LLM hoặc render ảnh.*

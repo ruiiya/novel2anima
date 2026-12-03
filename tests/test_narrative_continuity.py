@@ -57,11 +57,15 @@ class NarrativeContinuityTests(unittest.TestCase):
         for i,row in enumerate(board['slots']):
             slot=json.loads(row['spec_json']); key=slot['shot_key']
             mapped=[c['event_id'] for c in board['plan']['coverage'] if c.get('shot_key')==key]
+            prose=('The woman on the left has black hair and a white shirt. '
+                   'The woman on the right has brown hair and a blue jacket.'
+                   if len(slot['role_keys'])==2 else
+                   'The woman has brown hair and a blue jacket, standing in the reading room.')
             spec={'participants':[{'role_key':r} for r in slot['role_keys']], 'interactions':[],
                   'camera':slot['camera'],'focus':slot['focus'],'location_key':slot['location_key'],
                   'visual_context_sha256':row['context_sha256'],
                   'prompt_blocks':{'prefix':['safe'],'subjects':['2girls'] if len(slot['role_keys'])==2 else ['1girl','solo'],
-                                   'action':['smile'],'camera':['upper body','eye level'],'prose':''}}
+                                   'action':['smile'],'camera':['upper body'],'prose':prose}}
             for event_id in mapped:
                 event=self.con.execute('''SELECT e.action,a.role_key AS actor,t.role_key AS target FROM story_events e
                     LEFT JOIN story_roles a ON a.id=e.actor_role_id LEFT JOIN story_roles t ON t.id=e.target_role_id
@@ -188,6 +192,15 @@ class NarrativeContinuityTests(unittest.TestCase):
               'action':['black hair'],'camera':['close-up'],'prose':''}}
         with self.assertRaisesRegex(ValueError,'LOCKED_TAG_CONFLICT'):
             compile_prompt(board,slot,spec,{'PARTNER_A':{'outfit_key':'daily'}})
+
+    def test_unescaped_parentheses_rejected_in_bible_tags(self):
+        story,board=self.fixture()
+        board['visual_bible']['characters']['LEAD']['prompt_tags']=['black hair','karin (blue archive)']
+        with self.assertRaisesRegex(ValueError,'INVALID_TAG_BLOCK'):
+            save_storyboard(self.con,story,board)
+        board['visual_bible']['characters']['LEAD']['prompt_tags']=['black hair','karin \\(blue archive\\)']
+        bid,_=save_storyboard(self.con,story,board)
+        self.assertTrue(bid)
 
 
 if __name__=='__main__':

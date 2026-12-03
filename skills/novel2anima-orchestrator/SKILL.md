@@ -24,7 +24,7 @@ description: "Điều phối Story → Act → Beat → Visual Storyboard → Sh
 4. **Blind:** Role cố định từ đầu, `novel2anima-blind-cast` gán nhân vật sau khi cần. **Non-Blind:** `novel2anima-character-profile` chọn identity/outfit trước khi hoàn thiện Story/Shot. Cả hai dùng một schema.
 5. `novel2anima-storyboard-planner`: đọc `docs/novel2anima/VISUAL_STORYTELLING.md`; lập Visual Bible, shot order, mục đích kể chuyện, liên kết Event và predecessor đúng nhánh. Trình và chờ duyệt storyboard riêng trước khi lưu.
 6. `novel2anima-shot-spec` + `novel2anima-continuity`: mỗi slot đã chốt tạo ShotSpec, gắn context hash, hành động actor→target, trạng thái, camera, source refs và `before/delta/after`. Không tự bịa thêm slot.
-7. **Sinh prompt Anima trực tiếp** bằng `novel2anima-anima-prompt`: tra catalog tag, Visual Bible và ShotSpec, dựng tag block + tối đa 3 câu bổ trợ (cảnh nhiều người: 4 câu) (mặc định tiếng Anh). **Không** tạo Layout/JSON, bbox, `render.prompt.json`, và cho phép quality/`score_*` tag theo hợp đồng Anima.
+7. **Sinh prompt Anima trực tiếp** bằng `novel2anima-anima-prompt`: tra catalog tag, Visual Bible và ShotSpec, dựng tag block + prose block (mặc định tiếng Anh). Tag đặt tên; prose gán vị trí/outfit cho đúng người; shot ≥2 người cần một câu mỗi người. **Không** tạo Layout/JSON, bbox, `render.prompt.json`. Quality/meta tag hợp lệ với Base v1.0 (`masterpiece, best quality, score_7`); chỉ cấm tag quality phía negative (`worst quality`, `low quality`) và từ “kỳ vọng” (`highly detailed`, `8k`…).
 8. `novel2anima-fidelity-qa` đối chiếu source→Story→ShotSpec→Anima prompt (tag + câu), coverage Event và sequence; quyết định `PROMPT_DERIVATION` phải theo policy. Nếu sai lệch, sửa đúng tầng, không tự ghi `PASS`.
 9. Lưu prompt text bằng `n2m_workflow.py save-natural-prompt`, ghi QA `PROMPT` có bằng chứng và policy decision. Sau QA toàn chuỗi, dùng `seal-storyboard` ghim Shot/Prompt/QA revision rồi `export-story-prompts --story-id ...`. Không xuất cả Story chưa seal, không rơi về revision cũ.
 10. Renderer (nếu được yêu cầu) chạy **ngoài DB** từ `natural.prompt.txt` hoặc các record gộp có `prompt` là **string** Anima. Không lưu trạng thái render, seed, model hoặc ảnh vào SQLite Novel2Anima.
@@ -36,7 +36,7 @@ exports/<story>/
   prompts.all.jsonl            # Mỗi record = 1 dòng JSON; có 1 dòng trống giữa record
   prompts/A01.jsonl            # Chỉ Shot hiện hành trong Act A01
   bundles/A01/B01/<shot_id>/<prompt_revision>/
-    natural.prompt.txt         # Anima prompt: tag block + tối đa 3 câu bổ trợ (cảnh nhiều người: 4 câu)
+    natural.prompt.txt         # Anima prompt: tag block + prose (1 người ≤3 câu; ≥2 người 1 câu/người + 1 câu chung, tối đa 4)
     prompt.manifest.json       # revision, hash, format anima-tag-v1 (không gửi model)
     fidelity_report.json       # Kết quả QA (không gửi model)
 ```

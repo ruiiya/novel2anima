@@ -13,6 +13,7 @@ import re
 
 NARRATIVE_ROLES = {'ESTABLISH','INITIATE','PROLONG','PEAK','REACTION','RESOLUTION','TRANSITION','DETAIL'}
 SAFETY = {'safe','sensitive','nsfw','explicit'}
+WEIGHT_RE = re.compile(r'\([^()]*:\s*\d+(?:\.\d+)?\)')
 # Any of these means somebody else (or something) shares the frame, so 'solo' is wrong.
 PARTNER_TAGS = {'sex','penetration','vaginal','anal','oral','fellatio','deep throat','irrumatio',
     'handjob','paizuri','kissing','hugging','holding leash','leash pull','thrusting','mounting',
@@ -36,8 +37,11 @@ def is_v5(plan):
 
 
 def tags(values, label):
+    # Literal parentheses in a tag must be escaped (ask \(artist\), karin \(blue archive\)).
+    # Unescaped parentheses are parsed as prompt groups/weights by the renderer.
     ensure(isinstance(values,list) and all(isinstance(t,str) and t and t.strip()==t
-        and t.lower()==t and not re.search(r'[,\r\n]',t) for t in values), f'INVALID_TAG_BLOCK: {label}')
+        and t.lower()==t and not re.search(r'[,\r\n]',t)
+        and not re.search(r'(?<!\\)[()]',WEIGHT_RE.sub('',t)) for t in values), f'INVALID_TAG_BLOCK: {label}')
     ensure(len(values)==len(set(values)), f'DUPLICATE_TAG: {label}')
     return values
 
