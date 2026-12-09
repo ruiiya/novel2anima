@@ -20,6 +20,8 @@ V6 dùng migration `011_studio_process.sql` (additive), CLI `database/src/n2a_st
 
 Khởi tạo/migrate DB, kiểm tra integrity, truy vấn catalog, lưu Story/Act/Beat/Event/Shot/Continuity, lưu natural prompt revisions, QA trước export.
 
+Truy vấn concept để chọn cho Shot: `python database/src/concept_imports.py query --category SEX_ACT --limit 20`; quy trình chọn và ngân sách: `docs/novel2anima/CONCEPT_SELECTION.md`. Concept trang phục đã bị loại khỏi DB; outfit do người dùng quyết định.
+
 ## Thực thi
 
 1. Chỉ sử dụng repo và DB Novel2Anima, không phụ thuộc project khác.
@@ -33,3 +35,12 @@ Khởi tạo/migrate DB, kiểm tra integrity, truy vấn catalog, lưu Story/Ac
 ## Nguyên tắc
 
 Không sửa migrations cũ hoặc layout lịch sử. Không tự chuyển bbox cũ sang prompt mới để thay thế ShotSpec. Mọi dữ liệu có nguồn rõ ràng; transaction/foreign key/sha256/revision phải chính xác. Không tuyên bố `PASS` khi chỉ mới chạy kiểm tra cấu trúc.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

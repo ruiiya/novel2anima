@@ -27,6 +27,19 @@ python database/src/n2m_db.py search-catalog character "asuna"
 
 Chỉ nhập dataset có skill dùng thực sự; không lấy dữ liệu render hoặc ảnh vào DB. Các lệnh `import-tags-csv`, `import-costume-gallery-json`, `import-tag-relations-json` vẫn hoạt động như trước.
 
+## 2b. Concept catalog (Civitai, migration 012)
+
+Metadata-only: thu prompt/params từ Civitai, không tải ảnh; concept/rule sinh tự động ở trạng thái `SUGGESTED` phải duyệt tay. Chi tiết: `docs/novel2anima/CONCEPT_CATALOG.md`.
+
+```powershell
+python database/src/civitai_collect.py --out database/imports/civitai model --model-id 2505864
+python database/src/civitai_collect.py status
+python database/src/concept_imports.py import-lexicon
+python database/src/concept_imports.py import-corpus --dir database/imports/civitai
+python database/src/concept_imports.py derive --min-support 5
+python database/src/concept_imports.py report
+```
+
 ## 3. Story / Shot / Continuity
 
 ```powershell

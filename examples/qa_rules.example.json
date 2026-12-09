@@ -1,0 +1,13 @@
+{
+  "identity": ["character (series)", "1girl", "solo"],
+  "outfits": {
+    "outfit_a": ["example outfit tag"],
+    "outfit_b": ["completely nude", "nipples", "navel", "barefoot"]
+  },
+  "forbidden_all": ["1boy", "2girls", "mirror", "text"],
+  "forbidden_by_outfit": {
+    "outfit_b": ["example outfit tag"]
+  },
+  "require_action_motion": true,
+  "require_climax_motion": true
+}

@@ -1,0 +1,16 @@
+{
+  "album_id": "example_album",
+  "title": "Example Album",
+  "mode": "NON_BLIND",
+  "source": "story.md",
+  "labels": ["mature", "nsfw", "explicit"],
+  "role_key": "LEAD",
+  "role_description": "Adult woman, solo, outfit A to outfit B",
+  "character_id": "character:REPLACE_ME",
+  "outfit_id": null,
+  "plan": "story_plan.json",
+  "research": "research_visual.json",
+  "shots": "shots.data.json",
+  "qa_rules": "qa_rules.json",
+  "out_dir": "exports/example_album/r001"
+}

@@ -24,6 +24,8 @@ Tạo **một đặc tả hình ảnh chuẩn cho mỗi Shot**, không phải pr
 
 Chỉnh sửa người dùng > ghi đè Shot đã duyệt > Beat đã duyệt > Act > Story/canon > catalog/mặc định > suy luận. Nếu hai nguồn có thẩm quyền mâu thuẫn, báo lỗi; không tự xử lý bằng sáng tác.
 
+Khi chọn action/hand action/expression/pose/body/camera cho Shot, dùng **quy trình chọn concept** trong `docs/novel2anima/CONCEPT_SELECTION.md`: actor → 1 primary act → `REQUIRES` → pose/mutex → expression → body/fluid → camera → environment; giữ **12–18 concept/Shot** (trần ~30), kiểm tra `CONFLICTS`, `actor_min/max`, `requires_penis`. Chỉ rule `REVIEWED`/`VERIFIED` là điều kiện cứng; `SUGGESTED` chỉ tham khảo. Concept trang phục đã bị loại — outfit do người dùng quyết định.
+
 ## Với mỗi Shot
 
 Trong V4 đọc storyboard đã duyệt bằng get-storyboard; lấy đúng slot, `visual_context_sha256` từ context_sha256, camera, focus, location_key, purpose, role_keys, style và props. Interaction phải có event_id trong coverage của slot và actor/target chính xác. Không tự tạo shot_key khác. Đọc `docs/novel2anima/VISUAL_STORYTELLING.md`. Mẫu mới `examples/shot_spec_v4.example.json` tương thích CLI; mẫu V1 chỉ minh họa semantic fields.
@@ -62,3 +64,12 @@ Trả `ShotSpec` kèm các phát hiện `UNRESOLVED` hoặc `CONFLICT` nếu có
 - Ghi `shots.shot_spec_json` và tạo đồng thời `shot_participants`, `shot_interactions` bằng `n2m_workflow.py save-shot`. Không ghi đè Shot cũ: thay đổi nội dung phải tăng revision và đặt `supersedes_shot_id`.
 - Gắn `source_event_id` nếu Shot được tạo từ một Event cụ thể; CLI yêu cầu Event thuộc chính Beat đó. Tránh tự tạo mã nhân vật và outfit chưa có trong Catalog.
 - Không ghi `character_id` trực tiếp vào quan hệ hành động; lưu danh tính thật ở `story_castings`. `ShotSpec` được phép giữ role tạm trong Blind Mode.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

@@ -47,3 +47,7 @@ Sau khi gán profile, caption biên dịch không được còn placeholder mồ
 - Actor, target trong `story_events`/`shot_interactions` **luôn** trỏ `story_role_id` cùng Story, không lưu trực tiếp `character_id`; vì thế gán nhân vật sau không thay nội dung sự kiện cũ.
 - Sau khi người dùng chọn catalog profile thật, gọi `n2m_db.py bind-role`, lưu `character_id/outfit_id/from_revision`; bản cũ có `until_revision`. Tạo natural prompt revision mới nếu điểm nhận diện thay đổi; giữ nguyên Shot và export lịch sử.
 - Không tự tạo nhân vật giả để lấp FK, không coi chưa casting là lỗi dữ liệu; báo `UNASSIGNED_ROLE` cho những bước thực sự cần identity. Đọc `DATABASE_CONTRACT.md`.
+
+## Album pipeline
+
+Dùng `database/src/n2a_album.py` + `sources/<album>/album.json`/`shots.data.json`; không tạo script Python tạm cho từng album. Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

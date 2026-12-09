@@ -22,7 +22,7 @@ Quản lý profile nhân vật **độc lập với từng Story** và cung cấ
 
 ## Truy xuất thông tin
 
-1. Kiểm tra bằng chứng đang có: `character_profile` cục bộ, danh sách JSON, catalog SQLite, ghi chú tham chiếu đã xác minh hoặc nguồn kết nối khác. Trong V2, đọc database Novel2Anima đã khởi tạo làm nguồn chuẩn; không phụ thuộc tag engine hoặc Internet cụ thể. Có thể thay storage sau này theo DATABASE_CONTRACT.md.
+1. Kiểm tra bằng chứng đang có: `character_profile` cục bộ, danh sách JSON, catalog SQLite, ghi chú tham chiếu đã xác minh hoặc nguồn kết nối khác. Trong V2, đọc database Novel2Anima đã khởi tạo làm nguồn chuẩn; không phụ thuộc tag engine hoặc Internet cụ thể. Có thể thay storage sau này theo DATABASE_CONTRACT.md. Khi cần tra cứu ngoài máy, dùng MCP obscura (`web_search` → `browser_navigate` → `browser_markdown`/`browser_extract`) theo `docs/novel2anima/WEB_RESEARCH.md`; gặp bot wall thì dừng, ghi `BLOCKED`, không lách.
 2. Giữ `character_id`, tác phẩm/nguồn nếu biết, đặc điểm nhận diện đã xác nhận (tóc, mắt, hình dáng, phụ kiện), biến thể trang phục, màu từng món, nguồn dữ liệu do người dùng/tác giả cung cấp và mọi điểm chưa chắc chắn.
 3. Phân biệt `canon identity` với `story/act outfit` và `shot physical state`. Một nhân vật có thể xuất hiện trong nhiều Story và dùng nhiều outfit, nhưng các đặc điểm canon không được thay đổi ngẫu nhiên.
 4. Quy tắc ưu tiên trang phục: chỉ định tường minh ở Shot > ở Act > outfit profile đã chọn > mặc định dự án. Nếu màu bị thiếu hay mâu thuẫn, báo `UNRESOLVED`/`CONFLICT`, không chọn đại.
@@ -56,3 +56,7 @@ Profile chuẩn và revision, outfit đã chọn theo Shot, cùng `unresolved[]`
 - Catalog tách khỏi Story. Outfit mặc định/canon được xác minh theo `outfits.verification` và `source_record_id`, không suy từ `character_tags`/`catalog_tags`; dùng `novel2anima-catalog-ingest` để import metadata có provenance.
 - Tra `story_castings` theo role/revision để biết profile đang áp dụng; shot outfit override theo `shot_participants.outfit_override_id` chỉ có hiệu lực tại Shot. Không cập nhật canon khi người dùng thay outfit trong Story.
 - Khi lưu profile/traits/outfit mới, dùng transaction, unique key, provenance và trạng thái `UNVERIFIED/REVIEWED/VERIFIED`; giữ thuộc tính đã khóa và báo `PROFILE_CONFLICT` nếu mâu thuẫn.
+
+## Album pipeline
+
+Dùng `database/src/n2a_album.py` + `sources/<album>/album.json`/`shots.data.json`; không tạo script Python tạm cho từng album. Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

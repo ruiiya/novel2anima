@@ -9,6 +9,17 @@ description: "Điều phối Story → Act → Beat → Visual Storyboard → Sh
 
 **Chuỗi bắt buộc:** trò chuyện chốt toàn Story → review/chốt `STORY` → nghiên cứu, Visual Bible → review/chốt `RESEARCH_VISUAL` → phân trang/Continuity → review/chốt `STORYBOARD` → Anima prompt và QA toàn chuỗi, seal → review/chốt `PROMPTS` → `n2a_studio.py export`. Không tự chuyển bước, không dùng `export-story-prompts` để né gate; mỗi Story tiến độ riêng. Nếu user báo lỗi trang, ghi `report-feedback`, so sánh các phụ thuộc, tạo revision và xin duyệt lại. Không gọi skill render-adapter trong đường chạy V6.
 
+## Album pipeline bắt buộc (n2a_album.py)
+
+Từ nay **không tạo script Python tạm cho từng album**. Dùng một CLI chung và dữ liệu JSON:
+- `sources/<album>/album.json` (manifest), `story.md`, `story_plan.json`, `research_visual.json`, `shots.data.json`, `qa_rules.json`.
+- CLI: `python database/src/n2a_album.py {init|materialize|board|shots|qa|seal|export|status}`.
+- Trước khi ghi DB: `shots --dry-run`, `qa --dry-run`, `seal --dry-run`; `board` mặc định chỉ ghi draft.
+- Gate vẫn tách riêng: `submit`/`approve --user-confirmed`; không auto-approve.
+- Chỉ tạo code mới khi cần một thao tác tái sử dụng; thêm vào `database/src/n2a_album.py` hoặc module `database/src`, không tạo file rời trong thư mục tạm.
+- Đọc `docs/novel2anima/ALBUM_PIPELINE.md` trước khi chạy.
+
+
 
 ## V5 (mặc định cho storyboard mới)
 

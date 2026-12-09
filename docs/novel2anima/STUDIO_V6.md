@@ -21,6 +21,9 @@ Phê duyệt phải khớp chính xác revision/hash. Khi Story thay đổi, t�
 
 ## Cách vận hành
 
+Các bước lặp lại của một album dùng wrapper `database/src/n2a_album.py` + manifest JSON (`sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`). Không tạo script tạm theo album. Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`. Gate duyệt vẫn qua `n2a_studio.py`.
+
+
 Khởi tạo DB sau khi **sao lưu** bản hiện tại:
 
 ```powershell

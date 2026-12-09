@@ -37,3 +37,5 @@ Workflow API mẫu: `pipeline/workflows/anima_base_v10.json`. Base không merge 
 ## Output
 
 Một text positive prompt cho mỗi Shot. Không cần `layout.prompt.json`, `render.prompt.json`, `bbox` hay tọa độ. Renderer chạy được khi DB Novel2Anima đóng hoặc bị di chuyển.
+
+Ghi chú pipeline: prompt export của V6 dùng `database/src/n2a_album.py export`; renderer vẫn chạy ngoài DB, không thêm script tạm vào pipeline.

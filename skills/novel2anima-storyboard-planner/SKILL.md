@@ -25,9 +25,9 @@ Sau `STORY` và `RESEARCH_VISUAL` được duyệt, AI tự xác định số tr
 ## Quy trình
 
 1. Lập danh sách Event nguồn, nguyên nhân → hành động → phản ứng → hệ quả. Ghi những gì có thể nhìn thấy, những gì chỉ là ngữ cảnh. Không tạo thêm plot, sửa nhãn gốc hoặc bỏ Event để dễ vẽ.
-2. Tạo Visual Bible có scope trong Story: nhân vật/role, location, props, style/tone. Mỗi entry có stable key, description, provenance; ghi chính xác những gì đã khóa và phần chưa rõ. Danh tính canonical lấy từ Character Profile, không ghi đè catalog.
+2. Tạo Visual Bible có scope trong Story: nhân vật/role, location, props, style/tone. Mỗi entry có stable key, description, provenance; ghi chính xác những gì đã khóa và phần chưa rõ. Danh tính canonical lấy từ Character Profile, không ghi đè catalog. Nguồn web tra cứu qua obscura MCP phải ghi URL + `retrieved_at` vào provenance (`docs/novel2anima/WEB_RESEARCH.md`), không coi snippet là bằng chứng.
 3. Chọn khoảnh khắc hình ảnh theo từng Event. Mỗi Shot là một thời điểm, một focal intent và một camera. Có thể tách preparation/action/reaction/aftermath nếu cần thể hiện đầy đủ; không áp quota Shot/Act hoặc dùng mọi loại Shot một cách máy móc.
-4. Chọn purpose: ESTABLISHING, ACTION, REACTION, DETAIL, TRANSITION, CLIMAX hoặc AFTERMATH. Định hướng focus, camera, visual moment, role_keys, location_key, prop_keys, style_key. Chọn camera nhìn được hành động cần thể hiện; giữ đủ đặc điểm nhân vật biết được trong frame.
+4. Chọn purpose: ESTABLISHING, ACTION, REACTION, DETAIL, TRANSITION, CLIMAX hoặc AFTERMATH. Định hướng focus, camera, visual moment, role_keys, location_key, prop_keys, style_key. Chọn camera nhìn được hành động cần thể hiện; giữ đủ đặc điểm nhân vật biết được trong frame. Khi gợi ý action/pose/expression/camera cho slot, dùng `docs/novel2anima/CONCEPT_SELECTION.md` (actor → primary act → REQUIRES → mutex → 12–18 concept); không chọn concept trang phục.
 5. Đặt thứ tự số tăng dần, shot_key không phụ thuộc thứ tự. Dùng START cho Shot đầu, CONTINUOUS/CAMERA_CUT/TIME_CUT/LOCATION_CUT cho chuỗi; BRANCH khi tạo nhánh có predecessor tường minh. Không nối trạng thái từ Shot cuối của nhánh khác chỉ vì gần nhau trong danh sách.
 6. Đối chiếu từng Event với coverage VISUALIZED (một hoặc nhiều Shot), CONTEXT_ONLY (có lý do), UNRESOLVED hoặc UNSUPPORTED_CONTENT (chỉ khi có quyết định policy có căn cứ). Một Shot có thể ánh xạ nhiều Event cùng Beat nếu thật sự cùng khoảnh khắc. Mọi trạng thái đều có evidence, không bỏ nguồn.
 7. Trình storyboard ngắn dạng bảng số thứ tự, purpose, moment, role, góc máy, coverage và vấn đề chưa giải quyết. Chờ xác nhận rõ ràng trước khi lưu. Không tự coi Story approval là storyboard approval.
@@ -44,3 +44,12 @@ Sau `STORY` và `RESEARCH_VISUAL` được duyệt, AI tự xác định số tr
 ## Đọc/ghi DB
 
 Đọc `story_revisions`, `story_events`, `story_roles`, `story_castings`, catalog và storyboard hiện hành. Ghi bằng CLI trong `docs/novel2anima/VISUAL_STORYTELLING.md`; schema 008 lưu storyboard, slot, location/prop/style, dependencies, coverage, seal. Dùng `--expected-revision` để tránh cập nhật dựa trên bản cũ.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

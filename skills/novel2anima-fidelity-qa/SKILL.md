@@ -47,3 +47,12 @@ python database/src/n2m_workflow.py save-qa --kind PROMPT --subject-id PROMPT_ID
 ```
 
 `qa_reports` append-only, không sửa bản cũ. Các record `LAYOUT` cũ chỉ là lịch sử trước migration 007; lệnh ghi mới chỉ nhận `STORY/SHOT/PROMPT`. Image/render QA là downstream độc lập, không ghi DB Novel2Anima.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

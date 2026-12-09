@@ -21,3 +21,12 @@ Là **process checker**, không thay kỹ năng sáng tác. Người dùng và A
 ## Không làm
 
 Không quản lý ComfyUI, video, ảnh, candidate, GPU, seed, CFG, scheduler render hay LoRA. Không tách Album/Comic thành hai engine; Blind/Non-Blind vẫn ở casting. Không đặt policy nội dung mới ngoài `CONTENT_POLICY.md`.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

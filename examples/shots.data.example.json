@@ -1,0 +1,64 @@
+{
+  "scene": {
+    "key": "example-room-night",
+    "location_key": "example-room",
+    "style_key": "example-style",
+    "time_key": "night",
+    "role_keys": ["LEAD"],
+    "lighting_tags": ["low key", "warm light"]
+  },
+  "shots": [
+    {
+      "key": "S01",
+      "beat": "B01",
+      "transition": "START",
+      "purpose": "ESTABLISHING",
+      "narrative_role": "ESTABLISH",
+      "story_time": 0,
+      "camera": "full body, eye level",
+      "focus": "room and subject",
+      "visual_moment": "She stands in the room.",
+      "visible": ["indoors"],
+      "props": [],
+      "outfit": "outfit_a",
+      "state": {
+        "outfit_key": "outfit_a",
+        "pose": "standing",
+        "position": "center",
+        "hands": "at side",
+        "gaze": "at viewer",
+        "expression": "calm",
+        "skin": "dry",
+        "motion": "still"
+      },
+      "action": ["standing", "looking at viewer"],
+      "prose": "She stands in the room and looks at the camera."
+    },
+    {
+      "key": "S02",
+      "beat": "B01",
+      "transition": "CAMERA_CUT",
+      "purpose": "DETAIL",
+      "narrative_role": "DETAIL",
+      "story_time": 0,
+      "camera": "close-up, from side",
+      "focus": "face",
+      "visual_moment": "Close on her face.",
+      "visible": ["indoors"],
+      "props": [],
+      "outfit": "outfit_a",
+      "state": {
+        "outfit_key": "outfit_a",
+        "pose": "standing",
+        "position": "center",
+        "hands": "at side",
+        "gaze": "at viewer",
+        "expression": "calm",
+        "skin": "dry",
+        "motion": "still"
+      },
+      "action": ["looking at viewer"],
+      "prose": "Close on her face in the low light."
+    }
+  ]
+}

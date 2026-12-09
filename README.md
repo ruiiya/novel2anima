@@ -93,6 +93,14 @@ V4 ghi thêm storyboard_id, shot_order, branch_key, purpose và QA/continuity th
 - `seed` chỉ thêm **47 vocabulary** do dự án xác định và đăng ký nguồn. Không tải dataset/ảnh, không seed layout templates mới.
 - `collect_sources.py`, `catalog_imports.py` hỗ trợ metadata DeepGHS, Danbooru, outfit generic... chỉ được import khi đã có skill tiêu thụ. `docs/novel2anima/DATABASE_SOURCES.md` nêu phạm vi.
 
+## Web research
+
+Tra cứu thông tin cho `RESEARCH_VISUAL` và catalog thực hiện trực tiếp qua **MCP obscura** (`web_search` + `browser_*`), không thêm script/CLI trung gian: xem [hợp đồng research](docs/novel2anima/WEB_RESEARCH.md). Web chỉ tạo ứng viên có provenance; không tự xác nhận canon, không tải ảnh, không vượt bot wall/robots.txt.
+
+## Concept catalog
+
+Chọn action/hand action/expression/foreplay/sex/solo sexual có căn cứ từ prompt thật trên Civitai (Nova 3DCG AM, PornMaster Anima, WAI-ANIMA): `civitai_collect.py` walk toàn bộ cursor, `concept_imports.py` lưu `prompt_corpus` + concept/rule/evidence/candidate vào SQLite (migration 012). Metadata-only, không tải ảnh. Xem [hợp đồng concept catalog](docs/novel2anima/CONCEPT_CATALOG.md) và [quy trình chọn concept](docs/novel2anima/CONCEPT_SELECTION.md).
+
 ## Các ranh giới cố định
 
 - Nội dung nguồn/nhãn và quyết định policy riêng tại `docs/novel2anima/CONTENT_POLICY.md`. Không tự suy diễn nhãn NSFW là lỗi format.

@@ -62,3 +62,7 @@ Không được thiếu/đảo actor-target; mỗi Beat có vai trò nhân quả
 - Lưu kế hoạch vào `story_revisions.plan_json` bằng `n2m_workflow.py save-plan`. `source_sha256` lấy từ Story nguồn; không ghi đè nguồn hay revision cũ. Khi sửa kế hoạch, tạo revision mới và kiểm tra `--expected-revision` khi có concurrent writers.
 - Ánh xạ Act/Beat/Event sang `acts`, `beats`, `story_events` bằng lệnh `add-act`, `add-beat`, `add-event` độc lập; giữ actor/target ở `story_role_id`. **Chưa** có auto-sync nested JSON, không được báo đã tạo Act/Beat nếu chỉ lưu `plan_json`.
 - Không ghi đè một Act/Beat/Event khác nội dung; tạo workflow revision projection riêng khi ứng dụng triển khai phần đó. Xem `DATABASE_OPERATIONS.md`.
+
+## Album pipeline
+
+Dùng `database/src/n2a_album.py` + `sources/<album>/album.json`/`shots.data.json`; không tạo script Python tạm cho từng album. Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

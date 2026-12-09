@@ -162,7 +162,8 @@ def compile_prompt(plan, slot, shot_spec, moment):
     catalog.update(tag for entry in visual['characters'].values()
                    for outfit in entry.get('outfits',{}).values() for tag in outfit['prompt_tags'])
     catalog.update(tag for sc in plan['scenes'].values() for tag in sc['lighting_tags'])
-    ensure(not (set(dynamic)&(catalog-selected)), 'LOCKED_TAG_CONFLICT: dynamic block contains an inactive canonical tag')
+    conflict = set(dynamic) & (catalog - selected)
+    ensure(not conflict, 'LOCKED_TAG_CONFLICT: ' + ', '.join(sorted(conflict)))
     ensure(sum(t in SAFETY for t in set(output))==1, 'Conflicting content rating tags')
     prose=blocks['prose']
     ensure(isinstance(prose,str) and '\n' not in prose and '\r' not in prose,'Invalid prose')

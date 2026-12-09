@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "note": "Minimal fixture for concept catalog tests.",
+  "categories": [
+    {
+      "code": "FOREPLAY",
+      "label_en": "Foreplay"
+    },
+    {
+      "code": "SEX_ACT",
+      "label_en": "Sex act"
+    },
+    {
+      "code": "BODY_STATE",
+      "label_en": "Body state"
+    },
+    {
+      "code": "CLOTHING_STATE",
+      "label_en": "Clothing state"
+    },
+    {
+      "code": "FLUID",
+      "label_en": "Fluid"
+    }
+  ],
+  "concepts": [
+    {
+      "key": "paizuri",
+      "category": "FOREPLAY",
+      "label_en": "paizuri",
+      "terms": [
+        "titjob"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "requires_penis": true,
+      "rules": [
+        {
+          "relation": "REQUIRES",
+          "target": "tag:penis",
+          "severity": "ERROR"
+        },
+        {
+          "relation": "CONFLICTS",
+          "target": "tag:solo",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "key": "fellatio",
+      "category": "FOREPLAY",
+      "label_en": "fellatio",
+      "terms": [
+        "blowjob"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "requires_penis": true,
+      "nl_patterns": [
+        "\\b(?:sucks?|sucking) (?:his |the )?(?:cock|penis)\\b"
+      ],
+      "rules": [
+        {
+          "relation": "REQUIRES",
+          "target": "tag:penis",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "key": "sex_from_behind",
+      "category": "SEX_ACT",
+      "label_en": "sex from behind",
+      "terms": [],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "nl_patterns": [
+        "\\bthrust(?:s|ing)? [^.]{0,30}from behind\\b"
+      ],
+      "rules": [
+        {
+          "relation": "REQUIRES",
+          "target": "tag:sex",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "key": "creampie",
+      "category": "SEX_ACT",
+      "label_en": "creampie",
+      "terms": [
+        "cum in pussy"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "rules": [
+        {
+          "relation": "REQUIRES",
+          "target": "tag:cum",
+          "severity": "ERROR"
+        }
+      ]
+    },
+    {
+      "key": "nude",
+      "category": "BODY_STATE",
+      "label_en": "nude",
+      "terms": [
+        "naked"
+      ],
+      "nsfw_level": "nsfw",
+      "mutex_group": "coverage",
+      "rules": [
+        {
+          "relation": "CONFLICTS",
+          "target": "tag:clothed",
+          "severity": "WARN"
+        }
+      ]
+    },
+    {
+      "key": "clothed",
+      "category": "CLOTHING_STATE",
+      "label_en": "clothed",
+      "terms": [
+        "dressed"
+      ],
+      "nsfw_level": "safe",
+      "mutex_group": "coverage"
+    },
+    {
+      "key": "cum",
+      "category": "FLUID",
+      "label_en": "cum",
+      "terms": [
+        "semen"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "pussy",
+      "category": "BODY_STATE",
+      "label_en": "pussy",
+      "terms": [],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "penis",
+      "category": "BODY_STATE",
+      "label_en": "penis",
+      "terms": [
+        "cock"
+      ],
+      "nsfw_level": "explicit"
+    }
+  ]
+}

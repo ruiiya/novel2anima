@@ -11,6 +11,7 @@ Dự án độc lập, không dùng source, schema, runtime từ repo khác. `CO
 | Nhóm | Bảng |
 |---|---|
 | Source/Catalog | `source_registry`, `source_records`, `source_record_versions`, `import_runs`, `universes`, `characters`, `character_traits`, `outfits`, `outfit_parts`, `catalog_tags`, `character_tags`, `catalog_captions`, `vocabulary`... |
+| Concept catalog (012) | `concept_categories`, `concepts`, `concept_terms`, `concept_patterns`, `concept_rules`, `prompt_corpus`, `concept_evidence`, `concept_cooccurrence`, `concept_candidates`, `concept_rule_stats` |
 | Story | `stories`, `story_sources`, `story_revisions`, `story_roles`, `story_castings`, `acts`, `beats`, `story_events` |
 | Storyboard | `storyboards`, `storyboard_shots`, `event_shot_mappings`, `shot_dependencies`, `storyboard_seals` |
 | Visual Bible | `story_locations`, `story_props`, `visual_style_profiles`, character anchors trong storyboard plan |

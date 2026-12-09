@@ -55,3 +55,12 @@ Trả báo cáo chuyển trạng thái `PASS`, `WARN` hoặc `BLOCKED`, các pat
 - Ghi lại cùng nội dung phải idempotent. Nếu snapshot cũ khác, trả `CONFLICT` và tạo Shot revision mới trước khi lưu lại; không UPDATE/DELETE lịch sử.
 - Nếu chỉ thay continuity, cập nhật continuity_revision_note với lý do/evidence trong ShotSpec để save-shot tạo revision mới; không tự ghi đè snapshot.
 - `shots.shot_spec_json` không được tự sửa khi làm QA, và `story_castings` thay đổi không tự reset continuity.
+
+## Album pipeline (bắt buộc từ nay)
+
+Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
+- `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
+- `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
+- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
+- Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.
