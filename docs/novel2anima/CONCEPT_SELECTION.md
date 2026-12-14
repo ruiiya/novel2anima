@@ -32,6 +32,10 @@ Dữ liệu 212k prompt: **13,77 concept/prompt**, median 12, P90 25, max 56.
 
 > **Catalog 2026-12:** đã bổ sung nhóm LOCATION, EFFECT, OBJECT, STYLE, SPECIES (1.026 concept). Ngân sách **12–18 concept/Shot** không đổi; chỉ chọn thêm scene/object/style khi Beat thực sự cần, không nhồi.
 
+> **Niche 2026-12:** catalog có thêm `guro`, `amputee`, `dullahan`, `headless`, `severed_head`, `body_horror`, `ryona`… (23 concept). Đây là nội dung extreme: chỉ chọn khi Beat yêu cầu và phải qua `CONTENT_POLICY` ở `PROMPT_DERIVATION`.
+
+> **Creator batch 2026-12:** đã quét 2.636 LoRA của 23 creator, thêm 96 concept non-SPECIES; **toàn bộ SPECIES đã bị xoá** (species/identity do character profile quyết định). `dullahan` cũng bị xoá vì thuộc SPECIES.
+
 ## 3. Quy trình chọn
 
 1. **Actor trước.** Đếm `1girl`/`1boy`/`solo`/`2girls`; lọc `actor_min/max`, `requires_penis`. `solo` không dùng để suy actor.

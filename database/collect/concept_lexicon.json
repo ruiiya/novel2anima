@@ -5465,7 +5465,9 @@
         "body piercing",
         "nipple piercing",
         "genital piercing",
-        "piercing"
+        "piercing",
+        "nipple rings",
+        "nipple ring"
       ],
       "nsfw_level": "sensitive"
     },
@@ -5902,7 +5904,10 @@
       "label_en": "blood splatter",
       "terms": [
         "blood splatter",
-        "blood spray"
+        "blood spray",
+        "blood on face",
+        "blood on clothes",
+        "blood pool"
       ],
       "nl_patterns": [
         "\\b(?:blood splatter|blood spray)\\b"
@@ -8821,38 +8826,6 @@
       ]
     },
     {
-      "key": "anthro",
-      "category": "SPECIES",
-      "label_en": "anthro",
-      "terms": [
-        "anthro",
-        "anthropomorphic"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "furry",
-      "category": "SPECIES",
-      "label_en": "furry",
-      "terms": [
-        "furry",
-        "furry female",
-        "furry male",
-        "furry pony"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "elf",
-      "category": "SPECIES",
-      "label_en": "elf",
-      "terms": [
-        "elf",
-        "elf ears"
-      ],
-      "nsfw_level": "safe"
-    },
-    {
       "key": "medium_breasts",
       "category": "BODY_STATE",
       "label_en": "medium_breasts",
@@ -9134,45 +9107,6 @@
         "blindfolded eyes"
       ],
       "nsfw_level": "sensitive"
-    },
-    {
-      "key": "demon",
-      "category": "SPECIES",
-      "label_en": "demon",
-      "terms": [
-        "demon",
-        "demon girl",
-        "demon boy"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "cyborg",
-      "category": "SPECIES",
-      "label_en": "cyborg",
-      "terms": [
-        "cyborg"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "robot",
-      "category": "SPECIES",
-      "label_en": "robot",
-      "terms": [
-        "robot",
-        "robot girl"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "fairy",
-      "category": "SPECIES",
-      "label_en": "fairy",
-      "terms": [
-        "fairy"
-      ],
-      "nsfw_level": "safe"
     },
     {
       "key": "cyber_horns",
@@ -10641,22 +10575,6 @@
       "nsfw_level": "nsfw"
     },
     {
-      "key": "hucow",
-      "category": "SPECIES",
-      "label_en": "hucow",
-      "terms": [
-        "hucow"
-      ],
-      "nsfw_level": "explicit",
-      "rules": [
-        {
-          "relation": "SUGGESTS",
-          "target": "concept:milk",
-          "severity": "INFO"
-        }
-      ]
-    },
-    {
       "key": "pussy_peek",
       "category": "BODY_STATE",
       "label_en": "pussy_peek",
@@ -10689,69 +10607,6 @@
         "humiliation"
       ],
       "nsfw_level": "explicit"
-    },
-    {
-      "key": "taur",
-      "category": "SPECIES",
-      "label_en": "taur",
-      "terms": [
-        "taur"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "slime_girl",
-      "category": "SPECIES",
-      "label_en": "slime_girl",
-      "terms": [
-        "slime girl"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "spider_girl",
-      "category": "SPECIES",
-      "label_en": "spider_girl",
-      "terms": [
-        "spider girl"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "arachne",
-      "category": "SPECIES",
-      "label_en": "arachne",
-      "terms": [
-        "arachne"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "arthropod_girl",
-      "category": "SPECIES",
-      "label_en": "arthropod_girl",
-      "terms": [
-        "arthropod girl"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "cat_girl",
-      "category": "SPECIES",
-      "label_en": "cat_girl",
-      "terms": [
-        "cat girl"
-      ],
-      "nsfw_level": "sensitive"
-    },
-    {
-      "key": "monster_girl",
-      "category": "SPECIES",
-      "label_en": "monster_girl",
-      "terms": [
-        "monster girl"
-      ],
-      "nsfw_level": "sensitive"
     },
     {
       "key": "multiple_legs",
@@ -13065,182 +12920,6 @@
       ]
     },
     {
-      "key": "mermaid",
-      "category": "SPECIES",
-      "label_en": "mermaid",
-      "terms": [
-        "mermaid",
-        "mermaid girl",
-        "merfolk",
-        "fins"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "horse_girl",
-      "category": "SPECIES",
-      "label_en": "horse girl",
-      "terms": [
-        "horse girl",
-        "uma girl",
-        "horse ears",
-        "horse tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "angel",
-      "category": "SPECIES",
-      "label_en": "angel",
-      "terms": [
-        "angel",
-        "angel girl",
-        "angel wings",
-        "halo"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "monster",
-      "category": "SPECIES",
-      "label_en": "monster",
-      "terms": [
-        "monster",
-        "monster boy"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "dragon_girl",
-      "category": "SPECIES",
-      "label_en": "dragon girl",
-      "terms": [
-        "dragon girl",
-        "dragon horns",
-        "dragon tail",
-        "dragon wings"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "oni",
-      "category": "SPECIES",
-      "label_en": "oni",
-      "terms": [
-        "oni",
-        "oni girl",
-        "oni horns"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "wolf_girl",
-      "category": "SPECIES",
-      "label_en": "wolf girl",
-      "terms": [
-        "wolf girl",
-        "wolf boy",
-        "wolf ears",
-        "wolf tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "rabbit_girl",
-      "category": "SPECIES",
-      "label_en": "rabbit girl",
-      "terms": [
-        "rabbit girl",
-        "bunny girl",
-        "rabbit ears",
-        "rabbit tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "fox_girl",
-      "category": "SPECIES",
-      "label_en": "fox girl",
-      "terms": [
-        "fox girl",
-        "kitsune",
-        "fox ears",
-        "fox tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "orc",
-      "category": "SPECIES",
-      "label_en": "orc",
-      "terms": [
-        "orc",
-        "orc girl",
-        "orc nose",
-        "tusks"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "goblin",
-      "category": "SPECIES",
-      "label_en": "goblin",
-      "terms": [
-        "goblin",
-        "goblin girl"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "vampire",
-      "category": "SPECIES",
-      "label_en": "vampire",
-      "terms": [
-        "vampire",
-        "vampire girl",
-        "pointy ears"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "cow_girl",
-      "category": "SPECIES",
-      "label_en": "cow girl",
-      "terms": [
-        "cow girl",
-        "cow ears",
-        "cow horns",
-        "cow tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
       "key": "bright_lighting",
       "category": "LIGHTING",
       "label_en": "bright lighting",
@@ -14714,93 +14393,6 @@
       "requires_penis": false
     },
     {
-      "key": "android",
-      "category": "SPECIES",
-      "label_en": "android",
-      "terms": [
-        "android",
-        "android girl",
-        "mechanical parts"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "alien",
-      "category": "SPECIES",
-      "label_en": "alien",
-      "terms": [
-        "alien",
-        "alien girl"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "lamia",
-      "category": "SPECIES",
-      "label_en": "lamia",
-      "terms": [
-        "lamia",
-        "naga"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "zombie",
-      "category": "SPECIES",
-      "label_en": "zombie",
-      "terms": [
-        "zombie",
-        "zombie girl"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "succubus",
-      "category": "SPECIES",
-      "label_en": "succubus",
-      "terms": [
-        "succubus",
-        "succubus girl"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "unicorn",
-      "category": "SPECIES",
-      "label_en": "unicorn",
-      "terms": [
-        "unicorn",
-        "unicorn horn"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
-      "key": "dog_girl",
-      "category": "SPECIES",
-      "label_en": "dog girl",
-      "terms": [
-        "dog girl",
-        "dog boy",
-        "dog ears",
-        "dog tail"
-      ],
-      "nsfw_level": "sensitive",
-      "actor_min": 1,
-      "requires_penis": false
-    },
-    {
       "key": "casino",
       "category": "LOCATION",
       "label_en": "casino",
@@ -15239,6 +14831,2192 @@
       "nsfw_level": "safe",
       "actor_min": 0,
       "requires_penis": false
+    },
+    {
+      "key": "guro",
+      "category": "STYLE",
+      "label_en": "guro",
+      "terms": [
+        "guro",
+        "guro art",
+        "guro style",
+        "guro aesthetic"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 0,
+      "requires_penis": false,
+      "triggers": [
+        "gms"
+      ],
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:gore",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:body_horror",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bguro\\b"
+      ]
+    },
+    {
+      "key": "gore",
+      "category": "EFFECT",
+      "label_en": "gore",
+      "terms": [
+        "gore",
+        "entrails",
+        "intestines",
+        "organs",
+        "viscera",
+        "evisceration",
+        "exposed organs",
+        "gore art"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 0,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:blood",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:gore|entrails|intestines|organs|viscera|evisceration)\\b"
+      ]
+    },
+    {
+      "key": "amputee",
+      "category": "BODY_STATE",
+      "label_en": "amputee",
+      "terms": [
+        "amputee",
+        "amputation",
+        "amputated",
+        "limbless",
+        "armless",
+        "legless",
+        "no arms",
+        "missing arm",
+        "missing leg",
+        "forequarter amputation",
+        "pelvic amputation",
+        "double amputee"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:prosthetic_limb",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:amputee|amputated|amputation|limbless|armless|legless|no arms|no legs)\\b"
+      ]
+    },
+    {
+      "key": "quadruple_amputee",
+      "category": "BODY_STATE",
+      "label_en": "quadruple amputee",
+      "terms": [
+        "quadruple amputee",
+        "four stumps",
+        "all four limbs missing",
+        "double forequarter amputee"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "IMPLIES",
+          "target": "concept:amputee",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:amputee_stump",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bquadruple amputee\\b"
+      ]
+    },
+    {
+      "key": "amputee_stump",
+      "category": "BODY_STATE",
+      "label_en": "amputee stump",
+      "terms": [
+        "amputee stump",
+        "stumpless",
+        "shoulder stumps",
+        "hip stumps",
+        "bandaged stumps",
+        "detailed stumps",
+        "limb stump",
+        "arm stump",
+        "leg stump"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "IMPLIES",
+          "target": "concept:amputee",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:shoulder|hip|arm|leg|limb) stumps?\\b|\\bstumpless\\b"
+      ]
+    },
+    {
+      "key": "severed_head",
+      "category": "BODY_STATE",
+      "label_en": "severed head",
+      "terms": [
+        "severed head",
+        "detached head",
+        "disembodied head",
+        "head on platter",
+        "head in birdcage",
+        "neck cut",
+        "head on the ground",
+        "head only"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:blood",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:gore",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:severed|detached|disembodied) head\\b"
+      ]
+    },
+    {
+      "key": "headless",
+      "category": "BODY_STATE",
+      "label_en": "headless",
+      "terms": [
+        "headless",
+        "no head",
+        "missing head",
+        "neck stump",
+        "neck smoke",
+        "neck ghost",
+        "smoke neck",
+        "blue neck fire",
+        "empty neck",
+        "severed neck"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:severed_head",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:headless|no head|missing head)\\b"
+      ]
+    },
+    {
+      "key": "holding_severed_head",
+      "category": "HAND_ACTION",
+      "label_en": "holding head",
+      "terms": [
+        "holding head",
+        "holding own head",
+        "holding detached head",
+        "holding severed head",
+        "head under arm",
+        "carrying head"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "REQUIRES_ANY",
+          "target": "concept:severed_head|concept:headless",
+          "severity": "WARN"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:holding|carrying) (?:her|his|own|a|the)? ?(?:severed |detached )?head\\b"
+      ]
+    },
+    {
+      "key": "severed_limb",
+      "category": "BODY_STATE",
+      "label_en": "severed limb",
+      "terms": [
+        "severed limb",
+        "severed arm",
+        "severed leg",
+        "severed hand",
+        "severed foot",
+        "detached limb",
+        "dismembered limb"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:blood",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:gore",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:severed|detached|dismembered) (?:limb|arm|leg|hand|foot)\\b"
+      ]
+    },
+    {
+      "key": "exposed_bone",
+      "category": "BODY_STATE",
+      "label_en": "exposed bone",
+      "terms": [
+        "exposed bone",
+        "exposed bones",
+        "exposed ribcage",
+        "exposed spine",
+        "open ribs",
+        "visible ribs",
+        "visible spine",
+        "ribcage",
+        "spine"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:gore",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bexposed (?:bone|bones|ribcage|spine)\\b|\\bopen ribs\\b"
+      ]
+    },
+    {
+      "key": "stitches",
+      "category": "BODY_STATE",
+      "label_en": "stitches",
+      "terms": [
+        "stitches",
+        "stitched skin",
+        "stitched face",
+        "surgical stitches",
+        "seams"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:patchwork_skin",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:scars",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bstitch(?:es|ed)\\b"
+      ]
+    },
+    {
+      "key": "patchwork_skin",
+      "category": "BODY_STATE",
+      "label_en": "patchwork skin",
+      "terms": [
+        "patchwork skin",
+        "multicolored skin",
+        "sewn skin",
+        "different colored skin",
+        "skin patches"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:stitches",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bpatchwork skin\\b|\\bmulticolored skin\\b"
+      ]
+    },
+    {
+      "key": "skinsuit",
+      "category": "BODY_STATE",
+      "label_en": "skinsuit",
+      "terms": [
+        "skinsuit",
+        "skin suit",
+        "girl costume",
+        "flesh suit",
+        "deflated skin",
+        "empty skin",
+        "deflated",
+        "wrinkled",
+        "pulling face"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:body_horror",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:corpse",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:skin ?suit|flesh suit)\\b"
+      ]
+    },
+    {
+      "key": "body_horror",
+      "category": "STYLE",
+      "label_en": "body horror",
+      "terms": [
+        "body horror",
+        "body horror theme",
+        "flesh horror",
+        "grotesque transformation",
+        "mutation"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 0,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:parasite",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:skinsuit",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bbody horror\\b"
+      ]
+    },
+    {
+      "key": "parasite",
+      "category": "BODY_STATE",
+      "label_en": "parasite",
+      "terms": [
+        "parasite",
+        "parasites",
+        "parasite merging with skin",
+        "parasite takeover",
+        "alien parasite",
+        "tentacles from parasite",
+        "alien slug",
+        "werm",
+        "werm is alien slug"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:body_horror",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bparasites?\\b"
+      ]
+    },
+    {
+      "key": "corpse",
+      "category": "BODY_STATE",
+      "label_en": "corpse",
+      "terms": [
+        "corpse",
+        "dead body",
+        "lifeless body",
+        "cadaver",
+        "dead girl",
+        "dead boy"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "nl_patterns": [
+        "\\b(?:corpse|dead body|cadaver)\\b"
+      ]
+    },
+    {
+      "key": "zombie_pose",
+      "category": "POSE",
+      "label_en": "zombie pose",
+      "terms": [
+        "zombie pose",
+        "arms outstretched",
+        "shambling",
+        "stiff pose"
+      ],
+      "nsfw_level": "safe",
+      "actor_min": 1,
+      "requires_penis": false,
+      "nl_patterns": [
+        "\\bzombie pose\\b"
+      ]
+    },
+    {
+      "key": "ryona",
+      "category": "STYLE",
+      "label_en": "ryona",
+      "terms": [
+        "ryona",
+        "ryona art",
+        "ryona style"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 0,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:torture",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\bryona\\b"
+      ]
+    },
+    {
+      "key": "torture",
+      "category": "RESTRAINT",
+      "label_en": "torture",
+      "terms": [
+        "torture",
+        "tortured",
+        "torment",
+        "beating",
+        "punching",
+        "abuse",
+        "pain"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:ryona",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:bondage",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:torture|tortured|torment|beating|punching)\\b"
+      ]
+    },
+    {
+      "key": "prosthetic_limb",
+      "category": "OBJECT",
+      "label_en": "prosthetic",
+      "terms": [
+        "prosthetic",
+        "prosthesis",
+        "prosthetic arm",
+        "prosthetic leg",
+        "peg leg",
+        "hook hand",
+        "mechanical arm"
+      ],
+      "nsfw_level": "safe",
+      "actor_min": 0,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:amputee",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:prosthetic|prosthesis|peg leg|hook hand|mechanical arm)\\b"
+      ]
+    },
+    {
+      "key": "decapitation",
+      "category": "ACTION",
+      "label_en": "decapitation",
+      "terms": [
+        "decapitation",
+        "beheading",
+        "guillotine",
+        "severed by guillotine"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:severed_head",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:decapitation|beheading|guillotine)\\b"
+      ]
+    },
+    {
+      "key": "wound",
+      "category": "BODY_STATE",
+      "label_en": "wound",
+      "terms": [
+        "wound",
+        "wounds",
+        "injury",
+        "injuries",
+        "open wound",
+        "bleeding wound"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": false,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:blood",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:wound|injury)s?\\b|\\bopen wound\\b"
+      ]
+    },
+    {
+      "key": "humiliating_dance",
+      "category": "ACTION",
+      "label_en": "humiliating dance",
+      "terms": [
+        "humiliating dance",
+        "hadakaodori",
+        "open hands",
+        "holding fan",
+        "holding plate",
+        "crowd",
+        "bouncing breasts"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "sunbathing_tanning",
+      "category": "ACTION",
+      "label_en": "sunbathing/tanning",
+      "terms": [
+        "sunbathing/tanning",
+        "tanning"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "super_hip_waist",
+      "category": "BODY_STATE",
+      "label_en": "super hip-waist",
+      "terms": [
+        "super hip-waist",
+        "superhipwaist"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "assimilated_flesh_unit",
+      "category": "BODY_STATE",
+      "label_en": "assimilated flesh unit",
+      "terms": [
+        "assimilated flesh unit",
+        "flesh unit",
+        "bulge",
+        "two legs",
+        "missile pod",
+        "holding cannon",
+        "holding gatling gun",
+        "holding railgun"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "hagi_giha_taxidermy",
+      "category": "BODY_STATE",
+      "label_en": "hagi-giha taxidermy",
+      "terms": [
+        "hagi-giha taxidermy",
+        "taxidermy"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "biosuit",
+      "category": "BODY_STATE",
+      "label_en": "biosuit",
+      "terms": [
+        "biosuit",
+        "color biosuit",
+        "biosuit leotard",
+        "full body biosuit",
+        "exobiosuit"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "mucus_sticky_liquid",
+      "category": "BODY_STATE",
+      "label_en": "mucus / sticky liquid",
+      "terms": [
+        "mucus / sticky liquid",
+        "mucus",
+        "mucus covered",
+        "translucent mucus"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "assimilated_girl_unit",
+      "category": "BODY_STATE",
+      "label_en": "assimilated girl unit",
+      "terms": [
+        "assimilated girl unit",
+        "girl unit",
+        "mecha",
+        "white",
+        "blue",
+        "orange",
+        "red",
+        "yellow"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "robotization_booster",
+      "category": "BODY_STATE",
+      "label_en": "robotization booster",
+      "terms": [
+        "robotization booster",
+        "robotization",
+        "non-humanoid robot",
+        "robot joints"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "thigh_muffintop",
+      "category": "BODY_STATE",
+      "label_en": "thigh muffintop",
+      "terms": [
+        "thigh muffintop"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "in_esophagus_tight_flesh_tunnel",
+      "category": "BODY_STATE",
+      "label_en": "in esophagus / tight flesh tunnel",
+      "terms": [
+        "in esophagus / tight flesh tunnel",
+        "inesophagus",
+        "pink flesh walls",
+        "red flesh walls",
+        "cilia",
+        "vore",
+        "mnstrxray"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "flesh_tunnel",
+      "category": "BODY_STATE",
+      "label_en": "flesh tunnel",
+      "terms": [
+        "flesh tunnel",
+        "fleshtunnel",
+        "slime substance"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "symbiote_exosuit",
+      "category": "BODY_STATE",
+      "label_en": "symbiote exosuit",
+      "terms": [
+        "symbiote exosuit"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "lower_half_body_fetish",
+      "category": "BODY_STATE",
+      "label_en": "lower half body fetish",
+      "terms": [
+        "lower half body fetish",
+        "sliced body"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "asymmetrical_body",
+      "category": "BODY_STATE",
+      "label_en": "asymmetrical body",
+      "terms": [
+        "asymmetrical body",
+        "twincombinations",
+        "asymmetrical breasts",
+        "stitched body"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "thousand_hands",
+      "category": "BODY_STATE",
+      "label_en": "thousand hands",
+      "terms": [
+        "thousand hands",
+        "cheonsuyaohwa",
+        "dark-skinned female",
+        "crown",
+        "beads",
+        "bracelet",
+        "ring",
+        "gold loincloth"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "female_pov",
+      "category": "CAMERA",
+      "label_en": "female pov",
+      "terms": [
+        "female pov",
+        "pov breasts",
+        "taker pov"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "upskirt_pantyshot",
+      "category": "CAMERA",
+      "label_en": "upskirt/pantyshot",
+      "terms": [
+        "upskirt/pantyshot",
+        "upskirt",
+        "g-string"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "peephole",
+      "category": "CAMERA",
+      "label_en": "peephole",
+      "terms": [
+        "peephole"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "taking_picture_pov",
+      "category": "CAMERA",
+      "label_en": "taking picture pov",
+      "terms": [
+        "taking picture pov",
+        "taking picture",
+        "holding phone",
+        "matching pose"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "convenient_censoring",
+      "category": "EFFECT",
+      "label_en": "convenient censoring",
+      "terms": [
+        "convenient censoring",
+        "cheating relationship",
+        "covering nipples",
+        "hand on another s shoulder",
+        "ugly man",
+        "ugly bastard",
+        "dark-skinned male"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "corruption_ntr",
+      "category": "EFFECT",
+      "label_en": "corruption ntr",
+      "terms": [
+        "corruption ntr",
+        "hand on another s head",
+        "hanging breasts",
+        "tiny penis"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "brain_takeover",
+      "category": "EFFECT",
+      "label_en": "brain takeover",
+      "terms": [
+        "brain takeover",
+        "brain",
+        "blue slime"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "possessed_by_body_hopper",
+      "category": "EFFECT",
+      "label_en": "possessed by body hopper",
+      "terms": [
+        "possessed by body hopper",
+        "transparent boy",
+        "transparent girl"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "kuromaru_corruption",
+      "category": "EFFECT",
+      "label_en": "kuromaru corruption",
+      "terms": [
+        "kuromaru corruption",
+        "corrupted",
+        "inflation",
+        "mask",
+        "one-eyed",
+        "cyclops",
+        "purple skin"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "ovary_corruption",
+      "category": "EFFECT",
+      "label_en": "ovary corruption",
+      "terms": [
+        "ovary corruption",
+        "ovary penetration",
+        "corruption"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "ethereal_corruption",
+      "category": "EFFECT",
+      "label_en": "ethereal corruption",
+      "terms": [
+        "ethereal corruption",
+        "ether-corruption",
+        "green veins",
+        "ether-transformation",
+        "hollow-core"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "parasitic_possession",
+      "category": "EFFECT",
+      "label_en": "parasitic possession",
+      "terms": [
+        "parasitic possession",
+        "parasite in orifice",
+        "worm/tentacle/slime parasite",
+        "geonosian brain worm",
+        "parasite in brain",
+        "one parasite",
+        "multiple parasites"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "abyssal_corruption",
+      "category": "EFFECT",
+      "label_en": "abyssal corruption",
+      "terms": [
+        "abyssal corruption",
+        "pale skin",
+        "dark persona"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "gloom_corruption",
+      "category": "EFFECT",
+      "label_en": "gloom corruption",
+      "terms": [
+        "gloom corruption",
+        "glmcorr"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "hug_and_suck",
+      "category": "FOREPLAY",
+      "label_en": "hug and suck",
+      "terms": [
+        "hug and suck",
+        "hug-and-suck",
+        "clothed female nude male"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "face_hug",
+      "category": "FOREPLAY",
+      "label_en": "face hug",
+      "terms": [
+        "face hug",
+        "lips",
+        "mouth",
+        "pokemon creature"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "throat_swab",
+      "category": "FOREPLAY",
+      "label_en": "throat swab",
+      "terms": [
+        "throat swab",
+        "reverse fellatio",
+        "holding another s wrist",
+        "neck grab"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "assisted_exposure",
+      "category": "FOREPLAY",
+      "label_en": "assisted exposure",
+      "terms": [
+        "assisted exposure",
+        "clothed male nude female",
+        "clothing aside",
+        "torn clothes",
+        "stockings"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "just_the_tip",
+      "category": "FOREPLAY",
+      "label_en": "just the tip",
+      "terms": [
+        "just the tip",
+        "reverse cowgirl position",
+        "asshole",
+        "imminent anal",
+        "butthole"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "milking_waifu",
+      "category": "FOREPLAY",
+      "label_en": "milking waifu",
+      "terms": [
+        "milking waifu",
+        "disembodied limb",
+        "disembodied hand",
+        "holding nipple",
+        "large nipples",
+        "photo object",
+        "bucket"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "swarming_hands",
+      "category": "HAND_ACTION",
+      "label_en": "swarming hands",
+      "terms": [
+        "swarming hands",
+        "to many hands",
+        "surrounded by hands",
+        "too many"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "elbow_squeeze",
+      "category": "HAND_ACTION",
+      "label_en": "elbow squeeze",
+      "terms": [
+        "elbow squeeze"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "glory_wall_stationary_restraints_in_wall",
+      "category": "LOCATION",
+      "label_en": "glory wall/stationary restraints in wall",
+      "terms": [
+        "glory wall/stationary restraints in wall",
+        "stationary restraints",
+        "folded",
+        "hands",
+        "bound wrist/ankle",
+        "wooden/tile/brick/stone/metal wall",
+        "concrete"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "stuck_in_wall",
+      "category": "LOCATION",
+      "label_en": "stuck in wall",
+      "terms": [
+        "stuck in wall",
+        "stuck",
+        "glory wall",
+        "m legs",
+        "cracked wall",
+        "wood frame"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "through_wall",
+      "category": "LOCATION",
+      "label_en": "through wall",
+      "terms": [
+        "hole",
+        "wall"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "2_through_wall_both_views",
+      "category": "LOCATION",
+      "label_en": "2 through wall both views",
+      "terms": [
+        "split screen",
+        "upper body view",
+        "lower body view"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "behind_hole_or_brick_wall",
+      "category": "LOCATION",
+      "label_en": "behind hole or brick wall",
+      "terms": [
+        "behind hole or brick wall"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "toilet_spy",
+      "category": "OBJECT",
+      "label_en": "toilet spy",
+      "terms": [
+        "toilet spy",
+        "knees together feet apart",
+        "tile wall",
+        "toilet seat",
+        "lifted by self"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "tentacle_pod",
+      "category": "OBJECT",
+      "label_en": "tentacle pod",
+      "terms": [
+        "tentacle pod",
+        "tclpod",
+        "tentacle pit",
+        "closingpod",
+        "closedpod",
+        "no humans"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "toilet_use",
+      "category": "OBJECT",
+      "label_en": "toilet use",
+      "terms": [
+        "underwear",
+        "panty pull",
+        "heckered clothes",
+        "pov peephole",
+        "squat toilet",
+        "dark"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "toilet_voyeurism",
+      "category": "OBJECT",
+      "label_en": "toilet voyeurism",
+      "terms": [
+        "toilet voyeurism",
+        "shoes",
+        "legs",
+        "kneehighs",
+        "footwear",
+        "toilet"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "inflatable_raft",
+      "category": "OBJECT",
+      "label_en": "inflatable raft",
+      "terms": [
+        "inflatable raft",
+        "sex on inflatable raft",
+        "mixed-sex bathing"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "stasis_tank",
+      "category": "OBJECT",
+      "label_en": "stasis tank",
+      "terms": [
+        "stasis tank",
+        "submerged",
+        "cables",
+        "air bubbles"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "toilet_use_interruption",
+      "category": "OBJECT",
+      "label_en": "toilet use interruption",
+      "terms": [
+        "toilet use interruption",
+        "white lid",
+        "shorts",
+        "denim",
+        "denim shorts"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "toilet_use_waifus",
+      "category": "OBJECT",
+      "label_en": "toilet use waifus",
+      "terms": [
+        "toilet use waifus",
+        "wooden wall",
+        "arms at sides"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "tentacle_iron_maiden",
+      "category": "OBJECT",
+      "label_en": "tentacle iron maiden",
+      "terms": [
+        "tentacle iron maiden",
+        "ttclironmdn",
+        "open",
+        "closed",
+        "inside iron maiden"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "community_toilet",
+      "category": "OBJECT",
+      "label_en": "community toilet",
+      "terms": [
+        "community toilet",
+        "tile floor",
+        "wooden",
+        "peek pussy",
+        "smelly"
+      ],
+      "nsfw_level": "sensitive"
+    },
+    {
+      "key": "sex_with_homeless_people",
+      "category": "RELATIONSHIP",
+      "label_en": "sex with homeless people",
+      "terms": [
+        "sex with homeless people",
+        "homeless man",
+        "hairy man",
+        "old man",
+        "age difference",
+        "blue sheet shack",
+        "cardboard"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "slave_auction",
+      "category": "RELATIONSHIP",
+      "label_en": "slave auction",
+      "terms": [
+        "slave auction",
+        "holding money",
+        "smaller domination",
+        "slave",
+        "prostitution",
+        "loincloth",
+        "rags",
+        "pelvic curtain"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "instant_loss_say_hi",
+      "category": "RELATIONSHIP",
+      "label_en": "instant loss say hi",
+      "terms": [
+        "instant loss say hi",
+        "after vaginal",
+        "defeat",
+        "instant loss"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "defeat_show",
+      "category": "RELATIONSHIP",
+      "label_en": "defeat show",
+      "terms": [
+        "defeat show",
+        "body bridge",
+        "holding leg"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "defeat_ntr",
+      "category": "RELATIONSHIP",
+      "label_en": "defeat ntr",
+      "terms": [
+        "defeat ntr",
+        "grabbing another s ass",
+        "bald",
+        "green skin"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "caught_ntr_sex",
+      "category": "RELATIONSHIP",
+      "label_en": "caught ntr-sex",
+      "terms": [
+        "caught ntr-sex",
+        "caught",
+        "walk-in",
+        "used tissue",
+        "peek areolae"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "pet_training",
+      "category": "RELATIONSHIP",
+      "label_en": "pet training",
+      "terms": [
+        "pet training",
+        "leash pull",
+        "sitting on person",
+        "holding leash",
+        "fat man"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "instant_loss_caught",
+      "category": "RELATIONSHIP",
+      "label_en": "instant loss caught",
+      "terms": [
+        "instant loss caught",
+        "faceless",
+        "between breasts",
+        "penis awe",
+        "wooden floor",
+        "penis shadow"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "poster_slut",
+      "category": "RELATIONSHIP",
+      "label_en": "poster slut",
+      "terms": [
+        "poster slut",
+        "poster",
+        "cover",
+        "soda",
+        "holding bottle",
+        "picture on wall",
+        "red picture"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "charity_slut_ntr",
+      "category": "RELATIONSHIP",
+      "label_en": "charity slut ntr",
+      "terms": [
+        "charity slut ntr",
+        "worried female",
+        "dirty",
+        "trash",
+        "garbage dump",
+        "from afar"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "instant_loss_defeat",
+      "category": "RELATIONSHIP",
+      "label_en": "instant loss defeat",
+      "terms": [
+        "instant loss defeat",
+        "fist",
+        "fight",
+        "chained",
+        "chained wrists"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "instant_loss_fight",
+      "category": "RELATIONSHIP",
+      "label_en": "instant loss fight",
+      "terms": [
+        "instant loss fight",
+        "holding weapon"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "hidden_slut",
+      "category": "RELATIONSHIP",
+      "label_en": "hidden slut",
+      "terms": [
+        "hidden slut",
+        "from bellow",
+        "arm behind ass"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "cumdump",
+      "category": "RELATIONSHIP",
+      "label_en": "cumdump",
+      "terms": [
+        "cumdump",
+        "on ground",
+        "veiny penis",
+        "overflow",
+        "sticky"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "defeat_ots_carry",
+      "category": "RELATIONSHIP",
+      "label_en": "defeat ots carry",
+      "terms": [
+        "defeat ots carry",
+        "otscarry",
+        "carrying over shoulder"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "slave_contract",
+      "category": "RELATIONSHIP",
+      "label_en": "slave contract",
+      "terms": [
+        "slave contract",
+        "miniskirt",
+        "microskirt",
+        "covered erect nipples",
+        "breast curtains",
+        "arm on thigh",
+        "nervous sweating",
+        "implied prostitution"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "ntr_old_man",
+      "category": "RELATIONSHIP",
+      "label_en": "ntr old man",
+      "terms": [
+        "ntr old man",
+        "odntr il",
+        "bald male",
+        "short male"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "inverted_suspension",
+      "category": "RESTRAINT",
+      "label_en": "inverted suspension",
+      "terms": [
+        "inverted suspension",
+        "hanged"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "defeat_suspension",
+      "category": "RESTRAINT",
+      "label_en": "defeat suspension",
+      "terms": [
+        "defeat suspension",
+        "suspension"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "captive_waifu",
+      "category": "RESTRAINT",
+      "label_en": "captive waifu",
+      "terms": [
+        "captive waifu",
+        "bandages",
+        "bandaged arm",
+        "horseshoe",
+        "sign",
+        "mud",
+        "dirty bandages"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "hanging_on_person",
+      "category": "RESTRAINT",
+      "label_en": "hanging on person",
+      "terms": [
+        "hanging on person",
+        "horizontal wooden stick",
+        "stationary restraintts",
+        "emphasis sex"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "front_suspension",
+      "category": "RESTRAINT",
+      "label_en": "front suspension",
+      "terms": [
+        "front suspension",
+        "arms around neck"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "super_position",
+      "category": "SEX_ACT",
+      "label_en": "super position",
+      "terms": [
+        "super position",
+        "superstyle",
+        "smaller dominant",
+        "lying on girl",
+        "smaller male",
+        "air doggystyle"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "knotting_tugging",
+      "category": "SEX_ACT",
+      "label_en": "knotting/tugging",
+      "terms": [
+        "knotting/tugging",
+        "knotting",
+        "knotted penis",
+        "tugging",
+        "vaginal tugging",
+        "anal tugging"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_birth",
+      "category": "SEX_ACT",
+      "label_en": "tentacle birth",
+      "terms": [
+        "tentacle birth",
+        "ttclbirth",
+        "vaginal birth",
+        "anal birth",
+        "oral birth",
+        "nipple birth",
+        "big belly"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "sex_invitation",
+      "category": "SEX_ACT",
+      "label_en": "sex invitation",
+      "terms": [
+        "sex invitation",
+        "animal penis",
+        "horse penis",
+        "presenting pussy",
+        "large labia"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "deep_overflow",
+      "category": "SEX_ACT",
+      "label_en": "deep overflow",
+      "terms": [
+        "deep overflow",
+        "leg hold",
+        "boy on top"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "mouth_face_latch",
+      "category": "SEX_ACT",
+      "label_en": "mouth face latch",
+      "terms": [
+        "mouth face latch",
+        "face latch",
+        "mouth latch"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_clothes",
+      "category": "SEX_ACT",
+      "label_en": "tentacle clothes",
+      "terms": [
+        "tentacle clothes"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "wrong_hole",
+      "category": "SEX_ACT",
+      "label_en": "wrong hole",
+      "terms": [
+        "wrong hole",
+        "simple wall"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_dick_latch",
+      "category": "SEX_ACT",
+      "label_en": "tentacle dick latch",
+      "terms": [
+        "tentacle dick latch",
+        "dick latch"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "ass_to_ass",
+      "category": "SEX_ACT",
+      "label_en": "ass to ass",
+      "terms": [
+        "ass to ass",
+        "ass-to-ass",
+        "ass-to-ass penetration"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "horseback_riding_sex",
+      "category": "SEX_ACT",
+      "label_en": "horseback riding sex",
+      "terms": [
+        "horseback riding sex",
+        "horseback riding"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "head_scalp_latch",
+      "category": "SEX_ACT",
+      "label_en": "head scalp latch",
+      "terms": [
+        "head scalp latch",
+        "headlatch",
+        "scalp latch"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "close_hug_sex",
+      "category": "SEX_ACT",
+      "label_en": "close hug sex",
+      "terms": [
+        "close hug sex"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_latch_il",
+      "category": "SEX_ACT",
+      "label_en": "tentacle latch il",
+      "terms": [
+        "tentacle latch il",
+        "pussy latch",
+        "implied vaginal",
+        "implied fellatio",
+        "breast latch"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_anticipation",
+      "category": "SEX_ACT",
+      "label_en": "tentacle anticipation",
+      "terms": [
+        "tentacle anticipation",
+        "anticipation",
+        "consentacles",
+        "come hither",
+        "dubcon"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "buu_absorption_vore",
+      "category": "SEX_ACT",
+      "label_en": "buu absorption vore",
+      "terms": [
+        "buu absorption vore",
+        "buu absorption"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "passing_a_tentacle_mouth_to_mouth",
+      "category": "SEX_ACT",
+      "label_en": "passing a tentacle mouth-to-mouth",
+      "terms": [
+        "passing a tentacle mouth-to-mouth",
+        "mouth to mouth tentacle"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "tentacle_as_hands",
+      "category": "SEX_ACT",
+      "label_en": "tentacle as hands",
+      "terms": [
+        "tentacle as hands",
+        "tentacles as hands",
+        "scylla"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "viotoxica_worm_vore",
+      "category": "SEX_ACT",
+      "label_en": "viotoxica worm vore",
+      "terms": [
+        "viotoxica worm vore",
+        "vtxwrm",
+        "sheryl viotoxica",
+        "long sidelocks",
+        "strapless",
+        "white corset",
+        "cross-laced corset"
+      ],
+      "nsfw_level": "explicit"
+    },
+    {
+      "key": "neck_penetration",
+      "category": "SEX_ACT",
+      "label_en": "neck penetration",
+      "terms": [
+        "neck penetration",
+        "penis in neck",
+        "cock in neck",
+        "cervical penetration",
+        "neckjob",
+        "neck job",
+        "neck sex",
+        "neck fuck",
+        "neck insertion",
+        "neck stump sex",
+        "neck stump penetration",
+        "stump penetration",
+        "neck hole",
+        "neck cavity",
+        "neck wound",
+        "neck fellatio",
+        "neck blowjob",
+        "collar pussy",
+        "collarpussy"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "requires_penis": true,
+      "rules": [
+        {
+          "relation": "REQUIRES_ANY",
+          "target": "concept:severed_head|concept:headless",
+          "severity": "ERROR"
+        },
+        {
+          "relation": "REQUIRES",
+          "target": "tag:penis",
+          "severity": "WARN"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:severed_head",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:headless",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:holding_severed_head",
+          "severity": "INFO"
+        }
+      ],
+      "nl_patterns": [
+        "\\b(?:penis|cock)\\s+(?:in|into|through)\\s+(?:her|his|the)\\s+neck\\b",
+        "\\bneck\\s+(?:penetration|sex|fuck|insertion|stump)\\b",
+        "\\bcervical penetration\\b",
+        "\\bneckjob\\b"
+      ]
+    },
+    {
+      "key": "twitching",
+      "category": "BODY_STATE",
+      "label_en": "twitching",
+      "terms": [
+        "twitching",
+        "twitch",
+        "spasming",
+        "convulsing",
+        "convulsion",
+        "muscle spasm"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1
+    },
+    {
+      "key": "transformation",
+      "category": "EFFECT",
+      "label_en": "transformation",
+      "terms": [
+        "transformation",
+        "transformation sequence",
+        "body transformation",
+        "transformed",
+        "tf"
+      ],
+      "nsfw_level": "sensitive",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:body_horror",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "floating",
+      "category": "EFFECT",
+      "label_en": "floating",
+      "terms": [
+        "floating",
+        "levitating",
+        "hovering",
+        "levitation",
+        "suspended in air"
+      ],
+      "nsfw_level": "safe"
+    },
+    {
+      "key": "mind_control",
+      "category": "EFFECT",
+      "label_en": "mind control",
+      "terms": [
+        "mind control",
+        "brainwashing",
+        "hypnosis",
+        "hypnotized",
+        "hypnotic",
+        "takeover"
+      ],
+      "nsfw_level": "sensitive",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:possessed_by_body_hopper",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "parasitic_sex",
+      "category": "SEX_ACT",
+      "label_en": "parasitic sex",
+      "terms": [
+        "parasitic sex",
+        "parasite sex",
+        "parasitic mating",
+        "parasite mating",
+        "parasitic breeding"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "rules": [
+        {
+          "relation": "REQUIRES",
+          "target": "concept:parasite",
+          "severity": "WARN"
+        }
+      ]
+    },
+    {
+      "key": "forced_sex",
+      "category": "SEX_ACT",
+      "label_en": "forced sex",
+      "terms": [
+        "forced sex",
+        "non-consensual sex",
+        "noncon",
+        "rape",
+        "forced intercourse"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2
+    },
+    {
+      "key": "autofellatio",
+      "category": "SEX_ACT",
+      "label_en": "autofellatio",
+      "terms": [
+        "autofellatio",
+        "auto fellatio",
+        "self-fellatio",
+        "selfsuck",
+        "self suck"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "requires_penis": true
+    },
+    {
+      "key": "detached_head_fellatio",
+      "category": "FOREPLAY",
+      "label_en": "detached head fellatio",
+      "terms": [
+        "dullahan blowjob",
+        "detached head fellatio",
+        "disembodied head fellatio",
+        "face fucking disembodied head",
+        "head fellatio",
+        "detached head blowjob"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2,
+      "requires_penis": true,
+      "rules": [
+        {
+          "relation": "REQUIRES_ANY",
+          "target": "concept:severed_head|concept:headless",
+          "severity": "WARN"
+        },
+        {
+          "relation": "REQUIRES",
+          "target": "tag:penis",
+          "severity": "WARN"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:holding_severed_head",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "model_kit",
+      "category": "BODY_STATE",
+      "label_en": "model kit",
+      "terms": [
+        "model kit",
+        "model_kit",
+        "doll joints",
+        "ball joints",
+        "disassembled doll",
+        "model kit girl"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:severed_limb",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:severed_head",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "torso_only",
+      "category": "BODY_STATE",
+      "label_en": "torso only",
+      "terms": [
+        "torso only",
+        "torso",
+        "nugget",
+        "limbless torso",
+        "torso without limbs"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "rules": [
+        {
+          "relation": "IMPLIES",
+          "target": "concept:amputee",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "object_through_head",
+      "category": "BODY_STATE",
+      "label_en": "object through head",
+      "terms": [
+        "object through head",
+        "impaled head",
+        "knife through head",
+        "sword through head",
+        "object in head"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 1,
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:blood",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:gore",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "dimples_of_venus",
+      "category": "BODY_STATE",
+      "label_en": "dimples of venus",
+      "terms": [
+        "dimples of venus",
+        "back dimples",
+        "venus dimples"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1
+    },
+    {
+      "key": "cameltoe",
+      "category": "BODY_STATE",
+      "label_en": "cameltoe",
+      "terms": [
+        "cameltoe",
+        "camel toe"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1
+    },
+    {
+      "key": "stool",
+      "category": "OBJECT",
+      "label_en": "stool",
+      "terms": [
+        "stool",
+        "wooden stool",
+        "bar stool"
+      ],
+      "nsfw_level": "safe",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:sitting",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "futon",
+      "category": "OBJECT",
+      "label_en": "futon",
+      "terms": [
+        "futon",
+        "bedding"
+      ],
+      "nsfw_level": "safe",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:lying",
+          "severity": "INFO"
+        },
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:bedroom",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "tatami_room",
+      "category": "LOCATION",
+      "label_en": "tatami room",
+      "terms": [
+        "tatami room",
+        "tatami",
+        "japanese room"
+      ],
+      "nsfw_level": "safe",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:indoors",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "motherly",
+      "category": "EXPRESSION",
+      "label_en": "motherly",
+      "terms": [
+        "motherly",
+        "motherly smile",
+        "maternal",
+        "motherly expression"
+      ],
+      "nsfw_level": "safe"
+    },
+    {
+      "key": "temptation",
+      "category": "EXPRESSION",
+      "label_en": "temptation",
+      "terms": [
+        "temptation",
+        "tempting",
+        "tempting smile",
+        "tempting expression"
+      ],
+      "nsfw_level": "sensitive",
+      "rules": [
+        {
+          "relation": "SUGGESTS",
+          "target": "concept:seductive",
+          "severity": "INFO"
+        }
+      ]
+    },
+    {
+      "key": "impossible_fit",
+      "category": "SEX_ACT",
+      "label_en": "impossible fit",
+      "terms": [
+        "impossible fit",
+        "tight fit",
+        "impossible penetration"
+      ],
+      "nsfw_level": "explicit",
+      "actor_min": 2
+    },
+    {
+      "key": "mechanical_joints",
+      "category": "BODY_STATE",
+      "label_en": "mechanical joints",
+      "terms": [
+        "mechanical parts",
+        "disassembled android",
+        "android joints",
+        "mechanical joints"
+      ],
+      "nsfw_level": "sensitive",
+      "actor_min": 1
     }
   ]
 }

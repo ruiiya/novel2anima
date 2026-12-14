@@ -311,6 +311,79 @@ Ví dụ:
 - `derive` Wave 2: **212.003** prompt, **1.007** concept match, **241.735** cặp, **522** suggested rule.
 <!-- WAVE12:END -->
 
+<!-- NICHE12:START -->
+### Niche batch 2026-12-11 (guro / amputee / dullahan / headless / body horror)
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Concept thêm | **23** |
+| Prompt niche import | **8.371** (từ 32 LoRA Illustrious/Pony) |
+| Prompt corpus | **220.374** |
+| Concept tổng | **1.049** |
+| Term | **2.606** |
+| NL pattern | **380** |
+| Rule | **1.033** |
+| Evidence | **3.385.795** |
+| Candidate | **2.389** |
+| Concept có evidence | **1.030/1.049** |
+| DB | **~2,81 GB** (freelist 0) |
+
+- Nguồn: Civitai metadata của 32 LoRA/version Illustrious/Pony cho guro, amputee, dullahan, headless, severed head, body horror, ryona.
+- 23 concept: `guro`, `gore`, `amputee`, `quadruple_amputee`, `amputee_stump`, `severed_head`, `headless`, `dullahan`, `holding_severed_head`, `severed_limb`, `exposed_bone`, `stitches`, `patchwork_skin`, `skinsuit`, `body_horror`, `parasite`, `corpse`, `zombie_pose`, `ryona`, `torture`, `prosthetic_limb`, `decapitation`, `wound`.
+- `guro` dùng trigger `gms`; `dullahan` IMPLIES `headless`; `quadruple_amputee`/`amputee_stump` IMPLIES `amputee`.
+- Metadata-only, không tải ảnh. Báo cáo chi tiết: `reports/niche_concept_research.md`.
+- **Bổ sung 2026-12-11:** neck_penetration (SEX_ACT) — xâm nhập qua cổ/neck stump thay vì miệng; REQUIRES severed_head/headless; corpus có penis in neck 33, cervical penetration 25, neck stump 11, neckjob 4, neck penetration 2.
+<!-- NICHE12:END -->
+
+<!-- CREATOR12:START -->
+### Creator concept batch 2026-12-11 (không SPECIES)
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Creator | **23** |
+| LoRA đã quét | **2.636** |
+| Concept LoRA | **793** |
+| Ứng viên | **380** |
+| Concept non-SPECIES giữ lại | **96** |
+| SPECIES đã xoá | **225** (189 mới + 36 cũ) |
+| Concept tổng | **1.107** |
+| Prompt corpus | **249.234** |
+| Evidence | **4.034.962** |
+| Candidate | **2.989** |
+| Concept có evidence | **1.092/1.107** |
+| Co-occurrence pair | **296.659** |
+| DB | **~3,07 GB** |
+
+- Quét 23 creator của batch niche; 2.636 LoRA Illustrious/Pony; 793 model concept; 380 ứng viên chưa có trong DB.
+- Thêm 96 concept non-SPECIES (sex/relationship/body/effect/object/camera/location/pose) + 28.860 prompt.
+- **Xoá toàn bộ SPECIES** theo yêu cầu: 189 species mới + 36 species cũ. Species/identity do character profile quyết định.
+- `dullahan` cũng bị xoá vì thuộc SPECIES; có thể chuyển sang BODY_STATE nếu cần.
+- Báo cáo: `reports/creator_concept_research.md`.
+<!-- CREATOR12:END -->
+
+<!-- DEEP12:START -->
+### Deep-read niche batch 2026-12-11
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Prompt niche đã đọc | **6.021** unique |
+| Concept bổ sung | **20** |
+| Concept tổng | **1.128** |
+| Term | **3.027** |
+| NL pattern | **383** |
+| Rule | **1.035** |
+| Evidence | **4.051.209** |
+| Candidate | **2.984** |
+| Prompt corpus | **249.234** |
+| Concept có evidence | **1.113/1.128** |
+| Co-occurrence pair | **306.069** |
+| DB | **~3.07 GB** |
+
+- 20 concept: `twitching`, `transformation`, `floating`, `mind_control`, `parasitic_sex`, `forced_sex`, `autofellatio`, `detached_head_fellatio`, `model_kit`, `torso_only`, `object_through_head`, `dimples_of_venus`, `cameltoe`, `stool`, `futon`, `tatami_room`, `motherly`, `temptation`, `impossible_fit`, `mechanical_joints`.
+- Tất cả 20/20 có evidence; top: `torso_only` 3.010, `cameltoe` 2.211, `floating` 2.307, `transformation` 1.128, `twitching` 928.
+- Báo cáo: `reports/niche_deep_read.md`.
+<!-- DEEP12:END -->
+
 ### Yield theo model (100 prompt/nhóm)
 
 | Nhóm | Concept/prompt | Tag map/prompt | Tag dư/prompt |
