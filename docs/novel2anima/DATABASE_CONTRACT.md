@@ -33,6 +33,7 @@ Migration 008 chỉ thêm bảng/storyboard snapshot append-only. Mỗi slot có
 - Mỗi Shot có `shot_prompts` theo revision, text UTF-8. Chạy lại cùng nội dung trả cùng prompt ID; thay đổi text tạo revision mới, và bản cũ bất biến.
 - Prompt text **không phải JSON**; JSON manifest/QA giữ riêng ngoài positive prompt.
 - Khi đổi casting/ShotSpec, tái xác nhận context và sinh prompt mới; không coi prompt trước đó tự động hợp lệ.
+- **Blind cast:** `n2a_blind.py` tạo blind character tạm (không universe/slug/identity/character_tag thật); mapping bí mật ở `~/.novel2anima/blind_bindings.db`. `bind` redirect `story_castings`/Visual Bible sang real character, xoá blind row, rồi recompile/export. Xem `docs/novel2anima/BLIND_CAST.md`.
 - `qa_reports` chỉ append-only. `PASS` phải có bằng chứng đối chiếu, không suy từ hash/validator thuần cấu trúc.
 - `export-bundle --prompt-id` xuất `natural.prompt.txt`, manifest, fidelity report. V4 `export-story-prompts --story-id` chỉ dùng seal của storyboard mới nhất, từ chối plan stale/unsealed, không tự lấy revision mới nhất của Shot/Prompt. Chỉ export lịch sử nếu chọn storyboard-id tường minh. Legacy story chưa có storyboard dùng quy tắc V3.
 - `prompts.all.jsonl` và `prompts/A01.jsonl` là JSON Lines + dòng trống để gom Shot, nhưng trường `prompt` luôn là **string**, không phải JSON Layout.

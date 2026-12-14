@@ -57,6 +57,12 @@ Profile chuẩn và revision, outfit đã chọn theo Shot, cùng `unresolved[]`
 - Tra `story_castings` theo role/revision để biết profile đang áp dụng; shot outfit override theo `shot_participants.outfit_override_id` chỉ có hiệu lực tại Shot. Không cập nhật canon khi người dùng thay outfit trong Story.
 - Khi lưu profile/traits/outfit mới, dùng transaction, unique key, provenance và trạng thái `UNVERIFIED/REVIEWED/VERIFIED`; giữ thuộc tính đã khóa và báo `PROFILE_CONFLICT` nếu mâu thuẫn.
 
+## Blind profile
+
+- Blind character là original character tạm: copy `character_tags`/outfits nhưng `universe_id=NULL`, slug/display_name trung tính, `identity_json='{}'`, không có character_tag.
+- Không coi blind profile là canon identity; không thêm universe/character_tag thật.
+- Sau bind, real identity tag được thêm vào Visual Bible; prompt revision mới sẽ dùng identity thật. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
+
 ## Album pipeline
 
 Dùng `database/src/n2a_album.py` + `sources/<album>/album.json`/`shots.data.json`; không tạo script Python tạm cho từng album. Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.

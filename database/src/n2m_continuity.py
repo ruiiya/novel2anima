@@ -19,7 +19,10 @@ PARTNER_TAGS = {'sex','penetration','vaginal','anal','oral','fellatio','deep thr
     'handjob','paizuri','kissing','hugging','holding leash','leash pull','thrusting','mounting',
     'mating press','prone bone','suspended congress','bestiality','knot','creampie','cum in mouth',
     'cum on face','group sex','public sex','size difference','orc','goblin','hellhound','dog','wolf',
-    'beastman','minotaur','tentacles','tentacle sex','slime','1boy','2girls','multiple girls','male'}
+    'beastman','minotaur','tentacles','tentacle sex','slime','1boy','2girls','multiple girls','male',
+    '2boys','3boys','multiple boys','mmf','mmf threesome','threesome','spitroast',
+    'double penetration','triple penetration','both holes','penis in pussy','penis in anus',
+    'faceless male'}
 SEX_TAGS = {'sex','vaginal','anal','penetration','bestiality','knot'}
 MOTION_TAGS = {'ACTION': ['motion blur'], 'UNDRESS': ['motion blur'],
                'CLIMAX': ['motion lines', 'shaking']}

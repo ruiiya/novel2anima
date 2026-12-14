@@ -22,6 +22,14 @@ Khởi tạo/migrate DB, kiểm tra integrity, truy vấn catalog, lưu Story/Ac
 
 Truy vấn concept để chọn cho Shot: `python database/src/concept_imports.py query --category SEX_ACT --limit 20`; quy trình chọn và ngân sách: `docs/novel2anima/CONCEPT_SELECTION.md`. Concept trang phục đã bị loại khỏi DB; outfit do người dùng quyết định.
 
+## Blind cast
+
+- `python database/src/n2a_blind.py create --character-id <real> --out sources/<album>/blind_profile.json` — tạo blind character sạch identity.
+- `python database/src/n2a_blind.py bind --blind-character-id <blind> --recompile --export` — redirect casting/Visual Bible sang real character, xoá blind row, recompile/export.
+- `python database/src/n2a_blind.py show --blind-character-id <blind>` — public profile, không lộ real id.
+- `python database/src/n2a_blind.py status --reveal` — chỉ bind agent.
+- Mapping lưu ở `~/.novel2anima/blind_bindings.db` (ngoài project DB); story agent không được đọc. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
+
 ## Thực thi
 
 1. Chỉ sử dụng repo và DB Novel2Anima, không phụ thuộc project khác.

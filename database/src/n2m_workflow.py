@@ -55,11 +55,17 @@ def save_plan(con, story_id, obj, expected_revision=None):
         current = story['current_revision']
         if expected_revision is not None and current != expected_revision:
             raise ValueError(f'Stale story revision: expected {expected_revision}, actual {current}')
-        previous = con.execute('SELECT revision,plan_json FROM story_revisions WHERE story_id=? ORDER BY revision DESC LIMIT 1', (story_id,)).fetchone()
+        previous = con.execute('SELECT revision,plan_json,source_sha256 FROM story_revisions WHERE story_id=? ORDER BY revision DESC LIMIT 1', (story_id,)).fetchone()
+        existing = con.execute('SELECT 1 FROM story_revisions WHERE story_id=? AND revision=?',
+                               (story_id,current)).fetchone()
         if previous and previous['plan_json'] == body:
-            return previous['revision']
-        rev = current if previous is None and con.execute(
-            'SELECT 1 FROM story_revisions WHERE story_id=? AND revision=?', (story_id,current)).fetchone() is None else current + 1
+            if existing:
+                return previous['revision']
+            # Casting bump advanced current_revision without a plan row; snapshot the same plan.
+            con.execute('INSERT INTO story_revisions(id,story_id,revision,plan_json,source_sha256) VALUES(?,?,?,?,?)',
+                        (uid('plan'),story_id,current,body,previous['source_sha256']))
+            return current
+        rev = current if previous is None and existing is None else current + 1
         src = required(con, 'SELECT content_sha256 FROM story_sources WHERE story_id=? ORDER BY recorded_at,id LIMIT 1',
                        (story_id,), 'Story source')
         con.execute('INSERT INTO story_revisions(id,story_id,revision,plan_json,source_sha256) VALUES(?,?,?,?,?)',

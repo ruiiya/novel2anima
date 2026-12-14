@@ -40,6 +40,14 @@ WF_CLI = SRC / "n2m_workflow.py"
 STUDIO_CLI = SRC / "n2a_studio.py"
 VALIDATOR = ROOT / "tools" / "novel2anima" / "validate_anima_prompt.py"
 
+# Tags that imply a second body in frame even when the row omits `subjects`.
+PARTNER_HINTS = {
+    '1boy', '2boys', '3boys', 'multiple boys', 'male', 'penis', 'fellatio', 'paizuri',
+    'handjob', 'sex', 'vaginal', 'anal', 'group sex', 'double penetration', 'spitroast',
+    'threesome', 'mmf threesome', 'irrumatio', 'cunnilingus', 'triple penetration',
+    'cum in pussy', 'faceless male',
+}
+
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -140,9 +148,10 @@ def cmd_init(args):
                                  "--text-file", str(album_dir / album["source"])] + labels, args.db).splitlines()[0].strip()
     run_text(DB_CLI, ["add-role", "--story-id", story_id, "--key", album["role_key"],
                       "--description", album.get("role_description", "")], args.db)
-    run_text(DB_CLI, ["bind-role", "--story-id", story_id, "--key", album["role_key"],
-                      "--character-id", album["character_id"]] +
-             (["--outfit-id", album["outfit_id"]] if album.get("outfit_id") else []), args.db)
+    if album.get("mode") != "BLIND" or album.get("character_id"):
+        run_text(DB_CLI, ["bind-role", "--story-id", story_id, "--key", album["role_key"],
+                          "--character-id", album["character_id"]] +
+                 (["--outfit-id", album["outfit_id"]] if album.get("outfit_id") else []), args.db)
     state.update({"story_id": story_id, "story_revision": story_revision(args.db, story_id)})
     dump(state_path, state)
     print(json.dumps({"status": "PASS", "story_id": story_id,
@@ -249,6 +258,10 @@ def cmd_board(args):
                             (state["story_id"],)).fetchone()
         plan = con.execute("select * from story_revisions where story_id=? and revision=?",
                            (state["story_id"], story["current_revision"])).fetchone()
+        if plan is None:
+            # Casting-only revision bump: reuse the latest plan snapshot.
+            plan = con.execute("select * from story_revisions where story_id=? "
+                               "order by revision desc limit 1", (state["story_id"],)).fetchone()
         _validate_plan(con, state["story_id"], probe, story, plan)
     finally:
         con.close()
@@ -306,6 +319,14 @@ def cmd_shots(args):
              "moment": {"at_shot": state_row, "at_delta": at_delta, "after_delta": {"set": {}, "remove": []}}},
         ]}
         slot = slots[key]
+        subjects = list(row.get("subjects") or [])
+        action_low = {t.lower() for t in row.get("action", [])}
+        if not subjects:
+            subjects = ["1girl", "1boy"] if action_low & PARTNER_HINTS else ["1girl", "solo"]
+        elif "solo" in subjects and action_low & PARTNER_HINTS:
+            subjects = [t for t in subjects if t != "solo"]
+            if not any(t in {"1boy", "2boys", "3boys", "multiple boys"} for t in subjects):
+                subjects.append("1boy")
         spec = {
             "visual_context_sha256": slot["context_sha256"], "outfit_key": row["outfit"],
             "camera": plan_shots[key]["camera"], "focus": plan_shots[key]["focus"],
@@ -314,7 +335,7 @@ def cmd_shots(args):
             "interactions": [{"event_id": event_id, "actor_role_key": "LEAD",
                               "target_role_key": None, "action_text": action_text}],
             "prompt_blocks": {"prefix": ["masterpiece", "best quality", row.get("safety", "explicit")],
-                              "subjects": row.get("subjects", ["1girl", "solo"]), "action": row["action"],
+                              "subjects": subjects, "action": row["action"],
                               "camera": [t.strip() for t in plan_shots[key]["camera"].split(",")],
                               "prose": row["prose"]},
         }
@@ -353,7 +374,7 @@ def _validator():
     spec = importlib.util.spec_from_file_location("n2a_validator", VALIDATOR)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.validate
+    return module
 
 
 def cmd_qa(args):
@@ -363,19 +384,29 @@ def cmd_qa(args):
     manifest = load(album_dir / "prompt_manifest.json")
     ctx = load(album_dir / "board_context.json")
     plan_shots = {s["shot_key"]: s for s in ctx["plan"]["shots"]}
-    validate = _validator()
+    validator = _validator()
     qa_dir = album_dir / "qa"
     qa_dir.mkdir(exist_ok=True)
     for row in manifest:
         key = row["shot_key"]
         text = (album_dir / "shots" / f"{key}.prompt.txt").read_text(encoding="utf-8").strip()
         low = text.lower()
-        problems = list(validate(text))
+        count, count_found, multiple = validator.subject_counts(text.splitlines()[0].lower())
+        problems = list(validator.validate(text))
         need = rules["identity"] + rules["outfits"][row["outfit"]]
         problems += [f"MISSING_TAG:{t}" for t in need if not _has(low, t)]
         problems += [f"FORBIDDEN_TAG:{t}" for t in rules.get("forbidden_all", []) if _has(low, t)]
         problems += [f"FORBIDDEN_TAG:{t}" for t in rules.get("forbidden_by_outfit", {}).get(row["outfit"], []) if _has(low, t)]
         problems += [f"MISSING_CAMERA:{t}" for t in [x.strip() for x in plan_shots[key]["camera"].split(",")] if not _has(low, t)]
+        if rules.get("require_dp_spatial") and _has(low, "double penetration"):
+            if not any(_has(low, t) for t in ("spitroast", "threesome", "mmf threesome")):
+                problems.append("DP_SPATIAL_TAG_MISSING")
+            if not any(_has(low, t) for t in ("2boys", "3boys", "multiple boys")):
+                problems.append("DP_SECOND_MALE_MISSING")
+        if rules.get("forbid_partial_male"):
+            for tag in ("male torso", "male hips", "male arms", "male hands", "head out of frame"):
+                if _has(low, tag):
+                    problems.append(f"PARTIAL_MALE_TAG:{tag}")
         if rules.get("require_action_motion") and plan_shots[key]["purpose"] == "ACTION" and not _has(low, "motion blur"):
             problems.append("ACTION_MOTION_MISSING")
         if rules.get("require_climax_motion") and plan_shots[key]["purpose"] == "CLIMAX" and not (_has(low, "motion lines") and _has(low, "shaking")):
@@ -390,14 +421,22 @@ def cmd_qa(args):
             if not args.keep_going:
                 raise SystemExit(1)
             continue
+        if count is not None:
+            subject_note = f"{count} subjects"
+        elif multiple:
+            subject_note = "multiple subjects"
+        else:
+            subject_note = "subject count missing"
+        partner_note = "partner present" if ((count is not None and count > 1) or multiple) else "solo"
         evidence = (f"{key}: identity/outfit/camera tags present; {row['outfit']}; "
-                    f"format PASS; solo; no second person; no forbidden layer.")
+                    f"format PASS; {subject_note}; {partner_note}; no forbidden layer.")
         report = {"verdict": "PASS", "policy_ref": "docs/novel2anima/CONTENT_POLICY.md",
                   "policy_decision": {"scope": "PROMPT_DERIVATION", "decision": "PASS",
                                       "shot_id": row["shot_id"], "policy_version": "1.4.0",
                                       "evidence": evidence},
                   "checks": {"identity": rules["identity"], "outfit": rules["outfits"][row["outfit"]],
                              "camera": [x.strip() for x in plan_shots[key]["camera"].split(",")],
+                             "subjects": {"count": count, "count_found": count_found, "multiple": multiple},
                              "format_issues": problems},
                   "findings": []}
         qf = qa_dir / f"{key}.qa.json"

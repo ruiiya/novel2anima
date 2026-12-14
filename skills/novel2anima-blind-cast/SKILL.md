@@ -20,6 +20,60 @@ Khi sửa thông tin có thể ảnh hưởng phiên bản đã duyệt, tạo r
 
 Đã có nội dung Story nhưng danh tính một hoặc nhiều nhân vật được chủ ý để trống. Đây là skill tùy chọn, bổ trợ cho Story Planner, ShotSpec và Continuity.
 
+## Cơ chế hiện hành: blind character + bind script
+
+Ba agent tách biệt:
+
+1. **Blind agent** — chỉ biết real character id; chạy `n2a_blind.py create` để tạo blind character. Không đọc Story.
+2. **Story agent** — chỉ nhận public blind profile (blind id, display name trung tính, tags, outfits). Không được biết real id/universe/slug/identity/character_tag; không đọc mapping DB.
+3. **Bind agent** — chỉ có blind id; chạy `n2a_blind.py bind --recompile --export`. Không đọc story text; script tự tìm casting/album theo blind id, redirect sang real character, xoá blind row, rồi recompile/export.
+
+### Blind agent
+
+```powershell
+python database/src/n2a_blind.py create --character-id <real_character_id> --out sources/<album>/blind_profile.json
+```
+
+Blind character có `universe_id=NULL`, slug/display_name trung tính, `identity_json='{}'`, tags copy từ real character nhưng bỏ identity/universe/character_tag, outfits đổi tên trung tính. Mapping lưu ở `~/.novel2anima/blind_bindings.db`, ngoài project DB.
+
+### Story agent
+
+- Chỉ dùng `blind_character_id`/blind profile; ghi vào `album.json.character_id`, casting, Visual Bible.
+- Không query `blind_bindings.db`, không suy real identity từ tag/universe.
+- Không tự đổi slug/universe/identity của blind character.
+
+### Bind agent
+
+```powershell
+python database/src/n2a_blind.py bind --blind-character-id <blind_id> --recompile --export
+python database/src/n2a_blind.py bind --blind-character-id <blind_id> --album sources/<album> --keep-blind --recompile --export  # giữ blind row
+python database/src/n2a_blind.py bind --real-character-id <real_id> --recompile --export  # bind mọi story PENDING của 1 nhân vật
+python database/src/n2a_blind.py bind --real-character-id <real_id> --dry-run              # xem trước
+python database/src/n2a_blind.py delete --blind-character-id <blind_id>  # xoá blind, redirect castings nếu có mapping
+python database/src/n2a_blind.py status --reveal   # chỉ bind agent
+# blind row đã bị xoá / album còn character:blind:* chết / album.json thiếu character_id
+python database/src/n2a_blind.py repair --all --dry-run
+python database/src/n2a_blind.py repair --all
+```
+
+Script:
+- với `--real-character-id`: gom mọi mapping PENDING của nhân vật đó và bind lần lượt (mỗi story có blind id riêng vẫn bind một lượt được);
+- với `--album`: chỉ bind story sở hữu album đó; story khác dùng chung blind id vẫn giữ nguyên (kết hợp `--keep-blind`);
+- tìm `story_castings` đang trỏ blind id;
+- bind role sang real character;
+- cập nhật `album.json`, `research_visual.json`, `storyboard_v5.json`, `board_context.json`, `shots/*.shot.json`: thay `character_id`, thêm real `display_name` vào `prompt_tags`;
+- xoá blind character row + tags/outfits; `--keep-blind` giữ nguyên row/tags/outfits và không redirect historical castings, để dùng lại cho story khác;
+- mapping → `BOUND`;
+- optional `board/shots/qa/seal` và `export`; board được rebuild với identity thật.
+
+Vì real character row đã tồn tại và `UNIQUE(universe_id, slug)`, bind **redirect sang real id** thay vì ghi đè slug/universe lên blind row. Đây là cách tương đương, không tạo row trùng.
+
+`--recompile` rebuild board trong DB với identity thật (evidence do bind agent cung cấp), rồi `shots`/`qa`/`seal`. `--export` tự submit/approve các stage còn stale (`STORY → RESEARCH_VISUAL → STORYBOARD → PROMPTS`) bằng evidence của bind rồi export; `--no-approve` giữ gate thủ công.
+
+Nếu blind row đã bị xoá hoặc album còn `character:blind:<id>` chết/`album.json.character_id` null, dùng `repair`: không cần mapping DB, tự resolve real id từ album/casting, thay id chết trong toàn bộ artifact, escape tag lỗi, snapshot plan nếu thiếu, và có thể `--recompile --export`. Nếu `board` trả `WAITING_FOR_STORY_APPROVAL`, Story chưa duyệt — duyệt STORY trước. Sau recompile, `PROMPTS` cần approve lại trước export.
+
+Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
+
 ## Quy trình
 
 V4: Khi lập storyboard, Visual Bible characters dùng role_key ổn định, description có provenance, character_id/outfit_id null nếu chưa cast. Gán casting về sau làm thay story_revision và context hash của slot liên quan; kiểm tra lại các Shot đó, không thay Event hoặc nhãn nguồn. Đọc `docs/novel2anima/VISUAL_STORYTELLING.md`.

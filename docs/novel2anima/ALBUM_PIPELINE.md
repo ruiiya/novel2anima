@@ -66,6 +66,13 @@ python database/src/n2a_album.py approve sources/<album> --stage STORY --evidenc
 
 `approve` từ chối nếu thiếu `--user-confirmed`; không có approval im lặng.
 
+## Blind album
+
+- Tạo blind profile trước: `python database/src/n2a_blind.py create --character-id <real> --out sources/<album>/blind_profile.json`.
+- `album.json.character_id` dùng blind id; story agent chỉ thấy blind profile.
+- Sau Story, bind agent chạy `python database/src/n2a_blind.py bind --blind-character-id <id> --recompile --export`. Script redirect casting/Visual Bible sang real character, xoá blind row, rồi recompile.
+- `--export` tự submit/approve các stage stale (`STORY → RESEARCH_VISUAL → STORYBOARD → PROMPTS`) bằng evidence của bind rồi export; `--no-approve` giữ gate thủ công. Thêm `--keep-blind` nếu muốn giữ blind row. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
+
 ## Ghi chú
 
 - `board` mặc định chỉ ghi `storyboard_v5.draft.json` và validate; muốn lưu phải có `--evidence` + `--user-confirmed`.
