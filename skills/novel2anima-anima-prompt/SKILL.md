@@ -18,16 +18,16 @@ Chỉ tạo bộ prompt cuối sau `STORYBOARD` stage được duyệt. Một Sh
 >
 > **Hợp đồng định dạng:** `docs/novel2anima/ANIMA_TAG_PROMPT.md`. Model đích: `Anima-Base-v1.0` (Qwen-3 0.6B text encoder, Qwen-Image VAE).
 >
-> **Nghiên cứu nền:** `docs/novel2anima/ANIMA_PROMPT_RESEARCH_2026-12.md` (blog + skill `rakshazi/anima-prompting` v1.0.1).
+> **Nghiên cứu nền:** `docs/novel2anima/research/ANIMA_PROMPT_RESEARCH_2026-12.md` (blog + skill `rakshazi/anima-prompting` v1.0.1).
 
 ## Khi sử dụng
 
-Sau khi Story/ShotSpec và Continuity đã có phiên bản rõ ràng, trước QA và export prompt. Áp dụng cho cả Blind và Non-Blind. Đây là **prompt engine duy nhất** của Novel2Anima.
+Sau khi Story/ShotSpec và Continuity đã có phiên bản rõ ràng, trước QA và export prompt. Áp dụng cho casting NON_BLIND. Đây là **prompt engine duy nhất** của Novel2Anima.
 
 ## Đầu vào
 
 - ShotSpec/revision đã lưu (`shots`, `shot_participants`, `shot_interactions`), Story Event, vai trò actor/target.
-- Profile nhân vật, outfit và casting **đang có hiệu lực tại revision**; nếu Blind chưa cast thì dùng mô tả vai trò có căn cứ, không tự bịa danh tính.
+- Profile nhân vật, outfit và casting **đang có hiệu lực tại revision**. Chưa có profile thì dùng mô tả vai trò có căn cứ, không tự bịa danh tính.
 - `continuity_snapshots` của Shot; `catalog_tags`/`character_tags`/`outfit_tags` đã review — đây là **nguồn tag chính**, không tự đặt tag mới.
 - Concept đã duyệt trong `concepts`/`concept_rules`: chọn theo `docs/novel2anima/CONCEPT_SELECTION.md` (actor → 1 primary act → REQUIRES → pose/mutex → expression → body/fluid → camera → environment; **12–18 concept/Shot**). Kiểm tra `CONFLICTS`/`actor_min/max`/`requires_penis`; chỉ rule `REVIEWED`/`VERIFIED` là điều kiện cứng. **Không dùng concept trang phục** — outfit lấy từ profile/người dùng.
 - Style, camera, scene, visible-text và các ràng buộc đã chốt.
@@ -68,6 +68,7 @@ Dòng 1 — tag block, đúng thứ tự training của Anima:
 - **Escape ngoặc thật:** `ask \(artist\)`, `karin \(blue archive\)`. Weight hợp lệ `(tag:1.5)`; artist weight `(@wlop:1.8)`.
 - **Quality tag hợp lệ với Base:** `masterpiece, best quality, good quality, normal quality`, `score_9`…`score_1` — prefix khuyến nghị `masterpiece, best quality, score_7, `. Cấm trong positive: `worst quality`, `low quality`, `ultra detailed`, `ultra-detailed`, `highly detailed`, `intricate details`, `8k`, `4k`, `trending on artstation`. `highres`, `absurdres`, `anime screenshot`, `official art`, `year 2025`/`newest` là meta/era tag hợp lệ.
 - Không tag tự mâu thuẫn: hai framing, hai angle cùng trục, `short hair` + `very long hair`, `solo` + `2girls`, `standing` + `lying`, `safe` + `explicit`.
+- **Lingerie theo level:** xác định level đó có mặc lingerie không rồi mới tag. Có → bắt buộc tag bra của đúng bộ (và panties nếu váy tốc), không đổi bộ giữa các level. Không nhưng áo còn che → không thêm bra. Không và áo đã mở → ghi rõ `no bra` / `bare breasts` thay vì để trống. `open clothes` / `dress open` mà không nói rõ sẽ render ngực trần và phá mạch level.
 - **Trap tag:** `simple background` (nền rỗng), `high contrast` (posterized), `line art` (flat fill), `wet` (ướt/trong), `lace` (thành ren), `blurry`, `cel shading` (poster hoá). Xem bảng thay thế trong hợp đồng.
 - **Style:** Base dùng quality prefix; `anime coloring` là lever phẳng; `cel shading` chỉ khi muốn poster look; bỏ prefix cho retro/painterly/print.
 - Ngân sách: **≤ 320 từ** (~550 T5 token). Vượt ~600 token bắt đầu mất chi tiết vải/phụ kiện/cử động tay.
@@ -87,10 +88,9 @@ Dòng 1 — tag block, đúng thứ tự training của Anima:
 7. **Lưu:** `n2m_workflow.py save-natural-prompt --shot-id SHOT_ID --file drafts/S01.txt`, rồi `save-qa --kind PROMPT`.
 8. **Bàn giao:** `n2m_db.py export-bundle` hoặc `export-story-prompts` sau khi seal storyboard; kèm `prompts.all.txt` = các prompt nối bằng **một dòng trống**, không header/nhãn. Sửa cục bộ thì tạo revision mới và QA lại.
 
-## Blind và Non-Blind
+## Casting NON_BLIND
 
-- **Blind:** role `LEAD`/`PARTNER_A` ổn định; chưa có ngoại hình cụ thể thì chỉ tag phần đã biết, dùng identity packet trung tính thay cho tên franchise.
-- **Non-Blind:** kiểm tra character/universe/identity tags/outfit **đã xác minh**; nếu nhân vật có nhiều biến thể, dùng đúng tag biến thể đang cast.
+- Kiểm tra character/universe/identity tags/outfit **đã xác minh**; nếu nhân vật có nhiều biến thể, dùng đúng tag biến thể đang cast.
 - Đổi casting/outfit ⇒ prompt revision mới + QA lại, không tái dùng mô tả cũ làm canon.
 
 ## Lệnh mẫu

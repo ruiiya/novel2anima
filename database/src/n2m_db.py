@@ -457,6 +457,8 @@ def import_wikidata(con,path):
 
 
 def create_story(con,title,mode,raw_text,labels):
+    if mode not in ('BLIND','NON_BLIND'):
+        raise ValueError(f'INVALID_CAST_MODE: {mode}')
     story_id=uid('story')
     source_id=uid('source')
     con.execute('INSERT INTO stories(id,title,cast_mode) VALUES(?,?,?)',(story_id,title,mode))
@@ -832,7 +834,7 @@ def main():
     a=sub.add_parser('import-costume-gallery-json');a.add_argument('file',type=Path);a.add_argument('--source-id',default='ai_pose_gallery',choices=('ai_pose_gallery','charadb'));a.add_argument('--limit',type=int);a.add_argument('--source-revision');a.add_argument('--dry-run',action='store_true')
     a=sub.add_parser('import-storyaura-characters');a.add_argument('file',type=Path);a.add_argument('--limit',type=int);a.add_argument('--source-revision');a.add_argument('--dry-run',action='store_true')
     a=sub.add_parser('import-storyaura-appearance');a.add_argument('file',type=Path);a.add_argument('--limit',type=int);a.add_argument('--source-revision');a.add_argument('--dry-run',action='store_true')
-    a=sub.add_parser('create-story');a.add_argument('--title',required=True);a.add_argument('--mode',choices=('BLIND','NON_BLIND'),required=True);a.add_argument('--text-file',type=Path,required=True);a.add_argument('--label',action='append',default=[])
+    a=sub.add_parser('create-story');a.add_argument('--title',required=True);a.add_argument('--mode',choices=('BLIND','NON_BLIND'),default='NON_BLIND');a.add_argument('--text-file',type=Path,required=True);a.add_argument('--label',action='append',default=[])
     a=sub.add_parser('add-role');a.add_argument('--story-id',required=True);a.add_argument('--key',required=True);a.add_argument('--description',default='')
     a=sub.add_parser('bind-role');a.add_argument('--story-id',required=True);a.add_argument('--key',required=True);a.add_argument('--character-id',required=True);a.add_argument('--outfit-id')
     a=sub.add_parser('export-bundle');a.add_argument('--prompt-id',required=True);a.add_argument('--out-dir',type=Path,required=True)

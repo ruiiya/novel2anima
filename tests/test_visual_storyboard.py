@@ -24,7 +24,7 @@ class VisualStoryboardTests(unittest.TestCase):
         self.addCleanup(self.con.close)
         apply_migrations(self.con)
 
-    def fixture(self, mode='BLIND'):
+    def fixture(self, mode='NON_BLIND'):
         c = self.con
         story = create_story(c,'Notebook',mode,'A hands a notebook to B. B smiles.',['mature'])
         for role in ('LEAD','PARTNER_A'):
@@ -34,7 +34,7 @@ class VisualStoryboardTests(unittest.TestCase):
             char = None
             if mode == 'NON_BLIND':
                 char = 'char_'+role
-                c.execute('INSERT INTO characters(id,slug,display_name) VALUES(?,?,?)',(char,char,role))
+                c.execute('INSERT OR IGNORE INTO characters(id,slug,display_name) VALUES(?,?,?)',(char,char,role))
                 c.commit()
                 bind_role(c,story,role,char)
             chars[role] = {'description':role+' with dark hair','provenance':'user',
@@ -310,7 +310,7 @@ class VisualStoryboardTests(unittest.TestCase):
         with closing(connect(self.root/'old.sqlite')) as old:
             for migration in sorted((ROOT/'database/migrations').glob('00[1-7]*.sql')):
                 old.executescript(migration.read_text(encoding='utf-8'))
-            story=create_story(old,'Legacy','BLIND','One person reads.',[])
+            story=create_story(old,'Legacy','NON_BLIND','One person reads.',[])
             add_role(old,story,'LEAD')
             act=add_act(old,story,1)
             beat=add_beat(old,act,1)

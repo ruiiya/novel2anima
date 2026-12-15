@@ -4,7 +4,7 @@ V4 bổ sung storyboard, Visual Bible, source coverage và sequence QA trước 
 
 ## Luồng
 
-Story nguồn → Story Brief đã chốt → materialize Act/Beat/Event → Blind role hoặc Non-Blind casting → Visual Bible + storyboard đã chốt → ShotSpec → Continuity → Natural Prompt → Fidelity/Sequence QA → seal → export.
+Story nguồn → Story Brief đã chốt → materialize Act/Beat/Event → Casting NON_BLIND → Visual Bible + storyboard đã chốt → ShotSpec → Continuity → Natural Prompt → Fidelity/Sequence QA → seal → export.
 
 Hai cổng chốt Story và storyboard riêng biệt. Agent có thể trình một bảng Shot ngắn để người dùng xem. Không ép số Shot, không tự sáng tác Event mới. Mỗi Shot = một khung hình → một prompt Anima UTF-8. Không dùng Layout JSON, bbox, tọa độ canvas, ghép panel, render job hoặc image QA.
 
@@ -12,7 +12,7 @@ Hai cổng chốt Story và storyboard riêng biệt. Agent có thể trình m�
 
 Tạo JSON theo `examples/storyboard.example.json` (project cài qua installer: `examples/novel2anima/storyboard.example.json`). Thay ID minh họa bằng ID DB thật. `story_revision` là current_revision (bao gồm casting); plan Story mới nhất phải APPROVED. Storyboard approval cũng phải APPROVED có evidence do người dùng cung cấp. `revision_note` dùng cho một revision mới khi nội dung plan không đổi nhưng sửa prompt/QA/binding.
 
-- `visual_bible.characters`: theo role_key, description, provenance, character_id/outfit_id đúng casting tại story_revision (null khi Blind chưa chọn). Canon identity không trộn với outfit/state theo cảnh. Không tự gán thông tin chưa rõ thành canon.
+- `visual_bible.characters`: theo role_key, description, provenance, character_id/outfit_id đúng casting tại story_revision (null khi chưa cast). Canon identity không trộn với outfit/state theo cảnh. Không tự gán thông tin chưa rõ thành canon.
 - `locations`: key ổn định, kiến trúc, nội thất, cửa sổ, trục không gian, nguồn sáng, provenance.
 - `props`: key, hình dáng/màu, provenance. Trạng thái sở hữu, vị trí, hư hỏng thuộc continuity.
 - `styles`: key, art medium, linework, palette, tone, light treatment, provenance. Tách tone khỏi art style, tùy Story/Shot; không tự thay lựa chọn đã khóa. Không áp preset cố định.

@@ -148,7 +148,7 @@ def cmd_init(args):
                                  "--text-file", str(album_dir / album["source"])] + labels, args.db).splitlines()[0].strip()
     run_text(DB_CLI, ["add-role", "--story-id", story_id, "--key", album["role_key"],
                       "--description", album.get("role_description", "")], args.db)
-    if album.get("mode") != "BLIND" or album.get("character_id"):
+    if album.get("character_id"):
         run_text(DB_CLI, ["bind-role", "--story-id", story_id, "--key", album["role_key"],
                           "--character-id", album["character_id"]] +
                  (["--outfit-id", album["outfit_id"]] if album.get("outfit_id") else []), args.db)
@@ -207,16 +207,35 @@ def _build_board(album_dir: Path, album: dict, state: dict, db: Path, approval: 
     data = load(album_dir / album["shots"])
     research = load(album_dir / album["research"])
     bmap = beat_map(album_dir)
-    scene = data["scene"]
+    # Multi-scene albums declare a "scenes" map and tag each row with "scene";
+    # single-scene albums keep the older one-scene shape.
+    scene_map = data.get("scenes")
+    if scene_map:
+        default_scene_key = data.get("scene_key") or next(iter(scene_map))
+        scenes_out = {
+            k: {"location_key": sc["location_key"], "style_key": sc["style_key"],
+                "time_key": sc["time_key"], "role_keys": sc.get("role_keys", ["LEAD"]),
+                "lighting_tags": sc["lighting_tags"]}
+            for k, sc in scene_map.items()
+        }
+    else:
+        scene = data["scene"]
+        default_scene_key = scene["key"]
+        scenes_out = {scene["key"]: {"location_key": scene["location_key"],
+                                     "style_key": scene["style_key"], "time_key": scene["time_key"],
+                                     "role_keys": scene.get("role_keys", ["LEAD"]),
+                                     "lighting_tags": scene["lighting_tags"]}}
     shots, coverage, prev = [], [], None
     for order, row in enumerate(data["shots"], 1):
         beat = bmap[row["beat"]]
         event_id = beat["events"][0]["event_id"]
+        scene_key = row.get("scene", default_scene_key)
+        scene = scene_map[scene_key] if scene_map else data["scene"]
         slot = {
             "shot_key": row["key"], "shot_order": order, "beat_id": beat["beat_id"],
             "branch_key": "main", "previous_shot_key": prev, "transition": row["transition"],
             "purpose": row["purpose"], "narrative_role": row["narrative_role"],
-            "story_time": row["story_time"], "scene_key": scene["key"],
+            "story_time": row["story_time"], "scene_key": scene_key,
             "camera": row["camera"], "focus": row["focus"], "visual_moment": row["visual_moment"],
             "role_keys": scene.get("role_keys", ["LEAD"]), "location_key": scene["location_key"],
             "visible_location_tags": row["visible"], "prop_keys": row.get("props", []),
@@ -230,10 +249,7 @@ def _build_board(album_dir: Path, album: dict, state: dict, db: Path, approval: 
         "schema_version": 5, "story_revision": story_revision(db, state["story_id"]),
         "approval": approval or {"status": "PENDING", "evidence": "Draft for user review."},
         "visual_bible": research["visual_bible"],
-        "scenes": {scene["key"]: {"location_key": scene["location_key"],
-                                  "style_key": scene["style_key"], "time_key": scene["time_key"],
-                                  "role_keys": scene.get("role_keys", ["LEAD"]),
-                                  "lighting_tags": scene["lighting_tags"]}},
+        "scenes": scenes_out,
         "shots": shots, "coverage": coverage,
     }
     return board
@@ -273,9 +289,13 @@ def cmd_board(args):
                          ensure_ascii=False))
         return
     dump(album_dir / "storyboard_v5.json", board)
-    board_id, _ = run(WF_CLI, ["save-storyboard", "--story-id", state["story_id"],
-                               "--file", str(album_dir / "storyboard_v5.json"),
-                               "--expected-revision", str(state.get("board_revision", 0))], args.db)
+    save_args = ["save-storyboard", "--story-id", state["story_id"],
+                 "--file", str(album_dir / "storyboard_v5.json")]
+    if args.force_new_revision:
+        save_args.append("--force-new-revision")
+    else:
+        save_args += ["--expected-revision", str(state.get("board_revision", 0))]
+    board_id, _ = run(WF_CLI, save_args, args.db)
     ctx = run(WF_CLI, ["get-storyboard", "--storyboard-id", board_id], args.db)
     dump(album_dir / "board_context.json", ctx)
     state.update({"board_id": board_id, "board_revision": ctx["revision"]})
@@ -293,7 +313,7 @@ def cmd_shots(args):
     plan_shots = {s["shot_key"]: s for s in ctx["plan"]["shots"]}
     outdir = album_dir / "shots"
     outdir.mkdir(exist_ok=True)
-    manifest, prev_state = [], None
+    manifest, prev_state, prev_scene_state = [], None, None
     for row in data["shots"]:
         key = row["key"]
         beat = bmap[row["beat"]]
@@ -309,12 +329,20 @@ def cmd_shots(args):
                         "remove": [k for k in before if k not in state_row]}
         scene = ctx["plan"]["scenes"][plan_shots[key]["scene_key"]]
         scene_state = {"location_key": scene["location_key"], "time_key": scene["time_key"]}
+        if prev_scene_state is None:
+            scene_before = dict(scene_state)
+            scene_delta = {"set": {}, "remove": []}
+        else:
+            scene_before = dict(prev_scene_state)
+            scene_delta = {"set": {k: v for k, v in scene_state.items()
+                                   if scene_before.get(k) != v},
+                           "remove": [k for k in scene_before if k not in scene_state]}
         cont = {"snapshots": [
             {"role_key": None,
-             "before": dict(scene_state), "delta": {"set": {}, "remove": []},
+             "before": scene_before, "delta": scene_delta,
              "after": dict(scene_state),
              "moment": {"at_shot": dict(scene_state),
-                        "at_delta": {"set": {}, "remove": []}, "after_delta": {"set": {}, "remove": []}}},
+                        "at_delta": scene_delta, "after_delta": {"set": {}, "remove": []}}},
             {"role_key": "LEAD", "before": before, "delta": at_delta, "after": dict(state_row),
              "moment": {"at_shot": state_row, "at_delta": at_delta, "after_delta": {"set": {}, "remove": []}}},
         ]}
@@ -361,6 +389,7 @@ def cmd_shots(args):
                              "outfit": row["outfit"]})
             print(key, saved[0], comp["saved"][0])
         prev_state = dict(state_row)
+        prev_scene_state = dict(scene_state)
     if not args.dry_run:
         dump(album_dir / "prompt_manifest.json", manifest)
     print(json.dumps({"status": "PASS", "shots": len(data["shots"]), "dry_run": bool(args.dry_run)}, ensure_ascii=False))
@@ -474,8 +503,12 @@ def cmd_seal(args):
         if prev is not None:
             if lead["before"] != states[prev]["LEAD"]["after"]:
                 problems.append(f"{key}: LEAD before != previous after")
-            if states[key][None]["before"] != states[prev][None]["after"]:
-                problems.append(f"{key}: scene before != previous after")
+            same_scene = plan_shots[key]["scene_key"] == plan_shots[prev]["scene_key"]
+            if same_scene:
+                if states[key][None]["before"] != states[prev][None]["after"]:
+                    problems.append(f"{key}: scene before != previous after")
+            elif plan_shots[key]["transition"] not in ("LOCATION_CUT", "TIME_CUT"):
+                problems.append(f"{key}: scene changed without LOCATION_CUT/TIME_CUT")
         prev = key
     if problems:
         raise SystemExit("SEQUENCE_CHECK_FAILED: " + "; ".join(problems))
@@ -525,6 +558,73 @@ def cmd_export(args):
                       "prompt_all": str(out_dir / "prompt.all.txt")}, ensure_ascii=False))
 
 
+def _escape_tag(name: str) -> str:
+    return name.replace("(", "\\(").replace(")", "\\)")
+
+
+def cmd_sync_casting(args):
+    """Point album.json and the Visual Bible at the active LEAD casting.
+
+    Used after an external bind changes the story casting: the artifacts must
+    follow the new character id and identity tag before re-approving stages.
+    """
+    album_dir = Path(args.album).resolve()
+    album, state, _ = paths(album_dir)
+    story_id = state.get("story_id")
+    if not story_id:
+        raise SystemExit("Run init first")
+    role_key = album.get("role_key", "LEAD")
+    con = connect(args.db)
+    try:
+        apply_migrations(con)
+        story = con.execute("SELECT current_revision FROM stories WHERE id=?", (story_id,)).fetchone()
+        if story is None:
+            raise SystemExit(f"Story not found: {story_id}")
+        rev = story[0]
+        role = con.execute("SELECT id FROM story_roles WHERE story_id=? AND role_key=?",
+                           (story_id, role_key)).fetchone()
+        if role is None:
+            raise SystemExit(f"Role not found: {role_key}")
+        casting = con.execute("""SELECT * FROM story_castings
+                                 WHERE story_role_id=? AND from_revision<=?
+                                   AND (until_revision IS NULL OR until_revision>?)
+                                 ORDER BY from_revision DESC LIMIT 1""",
+                              (role[0], rev, rev)).fetchone()
+        if casting is None:
+            raise SystemExit("NO_ACTIVE_CASTING")
+        char = con.execute("SELECT id,display_name,universe_id,age_status FROM characters WHERE id=?",
+                           (casting["character_id"],)).fetchone()
+        if char is None:
+            raise SystemExit(f"Character not found: {casting['character_id']}")
+        universe = None
+        if char["universe_id"]:
+            row = con.execute("SELECT display_name FROM universes WHERE id=?",
+                              (char["universe_id"],)).fetchone()
+            universe = row[0] if row else None
+    finally:
+        con.close()
+    identity = char["display_name"] + (f" ({universe})" if universe else "")
+    tag = _escape_tag(identity)
+    album["character_id"] = char["id"]
+    dump(album_dir / "album.json", album)
+    research_path = album_dir / album["research"]
+    research = load(research_path)
+    lead = research["visual_bible"]["characters"][role_key]
+    lead["character_id"] = char["id"]
+    lead["outfit_id"] = casting["outfit_id"]
+    tags = [t for t in lead.get("prompt_tags", [])
+            if "blind" not in t and not t.endswith("\\(blind\\)")]
+    if tag not in tags:
+        tags.insert(0, tag)
+    lead["prompt_tags"] = tags
+    lead["description"] = identity + "; " + lead.get("description", "")
+    dump(research_path, research)
+    print(json.dumps({"status": "PASS", "story_revision": rev, "character_id": char["id"],
+                      "identity_tag": tag, "age_status": char["age_status"],
+                      "next": "re-submit STORY and RESEARCH_VISUAL, then board --force-new-revision"},
+                     ensure_ascii=False))
+
+
 def cmd_status(args):
     album_dir = Path(args.album).resolve()
     _, state, _ = paths(album_dir)
@@ -558,7 +658,8 @@ def main():
     p.add_argument("--db", type=Path, default=DEFAULT_DB)
     sub = p.add_subparsers(dest="command", required=True)
 
-    for name, fn in (("init", cmd_init), ("materialize", cmd_materialize), ("status", cmd_status)):
+    for name, fn in (("init", cmd_init), ("materialize", cmd_materialize), ("status", cmd_status),
+                     ("sync-casting", cmd_sync_casting)):
         q = sub.add_parser(name)
         q.add_argument("album")
         q.set_defaults(func=fn)
@@ -567,6 +668,8 @@ def main():
     q.add_argument("album")
     q.add_argument("--evidence")
     q.add_argument("--user-confirmed", action="store_true")
+    q.add_argument("--force-new-revision", action="store_true",
+                   help="Save a new board edition after a sealed board must change")
     q.set_defaults(func=cmd_board)
 
     q = sub.add_parser("shots")

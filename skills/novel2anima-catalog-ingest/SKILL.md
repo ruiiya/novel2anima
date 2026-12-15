@@ -13,7 +13,7 @@ Phục vụ dữ liệu tái sử dụng độc lập Story: nhân vật, trang 
 ## Quy trình
 
 1. Xác định **consumer** trước khi import: skill nào đọc, bảng/cột nào, bước Story/Shot/Natural Prompt nào bị ảnh hưởng. Manifest phải có `consumer_skill`, `target_fields`, `used_in_step`; nếu thiếu thì không import.
-2. Chỉ chọn nguồn có dữ liệu thực sự thay đổi quyết định Story/Shot/Natural Prompt. V2 giữ DeepGHS, Danbooru tag **lọc theo core tags**, và outfit generic có text/tags; loại e621, portrait, COCO, OpenPose, Grounded SAM, skeleton và render state. Tra cứu web bổ sung (obscura MCP) chỉ tạo ứng viên có provenance, không thay danh sách nguồn đã duyệt; xem `docs/novel2anima/WEB_RESEARCH.md`.
+2. Chỉ chọn nguồn có dữ liệu thực sự thay đổi quyết định Story/Shot/Natural Prompt. V2 giữ DeepGHS, Danbooru tag **lọc theo core tags**, và outfit generic có text/tags; loại e621, portrait, COCO, OpenPose, Grounded SAM, skeleton và render state. Tra cứu web bổ sung (obscura MCP) chỉ tạo ứng viên có provenance, không thay danh sách nguồn đã duyệt; xem `docs/novel2anima/research/WEB_RESEARCH.md`.
 3. Đăng ký nguồn trong `source_registry` (URL, loại, license/terms tại thời điểm kiểm tra). Tạo `import_runs`, lưu payload gốc, `external_key`, SHA256 và `source_record_versions`; ghi số đã nhập/đã có/lỗi.
 4. Bản ghi trùng khóa `(source_id, external_key)` phải upsert có kiểm soát và lưu bản nguồn mới nếu hash thay đổi. Không tự merge hai nhân vật khác nhau do gần giống tên; alias phải có nguồn.
 5. Phân biệt **character identity** và **outfit**. DeepGHS/Danbooru chủ yếu là tag ứng viên, không chứng minh origin outfit, màu trang phục hoặc tuổi. Chỉ gắn `VERIFIED` theo chứng cứ rõ. Outfit generic phải `GENERIC/UNVERIFIED`, `character_id=NULL`.

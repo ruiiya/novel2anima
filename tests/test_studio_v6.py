@@ -31,7 +31,7 @@ class StudioV6Tests(unittest.TestCase):
         apply_migrations(self.con)
 
     def make_story(self):
-        story=create_story(self.con,'Studio V6','BLIND','Two people exchange a book',[])
+        story=create_story(self.con,'Studio V6','NON_BLIND','Two people exchange a book',[])
         save_plan(self.con,story,{'approval':{'status':'APPROVED','evidence':'historical story flag'},
                                   'acts':[{'name':'Scene 1'}]})
         return story

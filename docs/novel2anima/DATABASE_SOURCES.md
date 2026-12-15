@@ -6,9 +6,9 @@ Nguồn được khai báo trong `source_registry` và manifest `database/collec
 
 | Nguồn / dữ liệu | Quyết định | Chỉ lấy phần nào | Consumer |
 |---|---|---|---|
-| DeepGHS Character Index | **Giữ — P0** | Series, character, core tags, post count | `character-profile`, `blind-cast`, `shot-spec` |
+| DeepGHS Character Index | **Giữ — P0** | Series, character, core tags, post count | `character-profile`, `shot-spec` |
 | DraconicDragon Danbooru CSV | **Giữ có chọn lọc — P1** | Chỉ Danbooru tag gắn với `character_tags` đã import + aliases | `catalog-ingest`, `character-profile` |
-| StoryAura Danbooru Dataset CSV | **Giữ có chọn lọc — P1** | Chỉ `danbooru_character_tags_corrected.csv` (nhân vật, alias, copyright, parent, base_character) và `danbooru_character_appearance_corrected.csv` (looks/outfit làm CANDIDATE tags). Loại artist/general/near-synonym, không ảnh | `catalog-ingest`, `character-profile`, `blind-cast`, `shot-spec` |
+| StoryAura Danbooru Dataset CSV | **Giữ có chọn lọc — P1** | Chỉ `danbooru_character_tags_corrected.csv` (nhân vật, alias, copyright, parent, base_character) và `danbooru_character_appearance_corrected.csv` (looks/outfit làm CANDIDATE tags). Loại artist/general/near-synonym, không ảnh | `catalog-ingest`, `character-profile`, `shot-spec` |
 | AI Pose Gallery outfit JSON | **Giữ có chọn lọc — P1** | `costume-zh.json`, `costume-anime-zh.json`: tên/tags/keywords | `character-profile`, `shot-spec`, `continuity` |
 | AI Pose Gallery pose JSON | **Pilot sau — P1** | Chỉ sau khi caption tiếng Anh đã review; hiện `enabled:false` | `shot-spec`, `anima-prompt` |
 | Danbooru API aliases/implications | **P1, thủ công** | Export có sẵn; không bypass Cloudflare | `catalog-ingest` |

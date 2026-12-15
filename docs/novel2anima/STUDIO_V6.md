@@ -2,11 +2,13 @@
 
 ## Phạm vi và nguồn sự thật
 
-V6 dùng **Anima**, sinh **prompt text**. Người dùng trao đổi với AI để **chốt toàn bộ Story**, rồi **xác nhận từng giai đoạn**. Người dùng tự render bằng công cụ riêng; Novel2Anima không gọi ComfyUI, không nhận ảnh, seed, GPU hay quản lý queue. Blind/Non-Blind chỉ khác cách chọn nhân vật; `INDEPENDENT` / `CONTINUOUS` là quan hệ giữa các Shot, không có Album/Comic pipeline riêng.
+V6 dùng **Anima**, sinh **prompt text**. Người dùng trao đổi với AI để **chốt toàn bộ Story**, rồi **xác nhận từng giai đoạn**. Người dùng tự render bằng công cụ riêng; Novel2Anima không gọi ComfyUI, không nhận ảnh, seed, GPU hay quản lý queue. `INDEPENDENT` / `CONTINUOUS` là quan hệ giữa các Shot; không có Album/Comic pipeline riêng. `cast_mode` BLIND/NON_BLIND chỉ là metadata; tool blind nằm ở novel2gui.
 
 Các dữ liệu gốc và `CONTENT_POLICY.md` không bị sửa bởi migration V6. Dữ liệu legacy giữ nguyên và vẫn có thể đọc/xuất theo quy trình legacy. Khi một Story đã `submit-stage`, lệnh export DB cũ cũng sẽ buộc có approval `PROMPTS` hợp lệ.
 
 `n2a_studio.py` chỉ quản lý **hợp đồng quy trình** và kiểm tra hash/revision; **không tự sáng tác hoặc tự QA ngữ nghĩa**. `review-file` chứa bằng chứng do agent thực sự đánh giá. Không ghi `PASS` khi chưa đọc tài liệu nguồn. Các cổng approval là xác nhận người dùng **qua hội thoại**: CLI dùng `--user-confirmed` chỉ sau khi người dùng thực sự chốt; đây là attestation, không phải chữ ký mật mã chống giả mạo.
+
+**Repo này chỉ chạy với identity đã có.** Bốn stage dưới đây không tạo/bind nhân vật; `n2a_studio.py export` xuất prompt như đã duyệt.
 
 ## Chuỗi stage và quy tắc chuyển bước
 

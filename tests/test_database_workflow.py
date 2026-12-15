@@ -31,7 +31,7 @@ class NaturalWorkflowTests(unittest.TestCase):
         self.addCleanup(self.con.close)
         apply_migrations(self.con)
 
-    def story(self, mode='BLIND'):
+    def story(self, mode='NON_BLIND'):
         story = create_story(self.con, 'Example', mode,
                              'Aria hands a notebook to Noah.', ['mature'])
         actor = add_role(self.con, story, 'LEAD')
@@ -244,7 +244,7 @@ class NaturalWorkflowTests(unittest.TestCase):
             for f in sorted((ROOT / 'database/migrations').glob('00[1-6]_*.sql')):
                 old.executescript(f.read_text(encoding='utf-8'))
             old.execute("INSERT INTO qa_reports(id,subject_kind,subject_id,verdict,report_json) VALUES('historical','LAYOUT','legacy-layout','WARN','{}')")
-            old.execute("INSERT INTO stories(id,title,cast_mode) VALUES('old-story','Old','BLIND')")
+            old.execute("INSERT INTO stories(id,title,cast_mode) VALUES('old-story','Old','NON_BLIND')")
             old.execute("INSERT INTO acts(id,story_id,act_order) VALUES('old-act','old-story',1)")
             old.execute("INSERT INTO beats(id,act_id,beat_order) VALUES('old-beat','old-act',1)")
             old.execute("INSERT INTO shots(id,beat_id,shot_key,shot_spec_json) VALUES('old-shot','old-beat','S1','{}')")

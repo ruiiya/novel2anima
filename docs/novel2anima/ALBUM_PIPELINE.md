@@ -43,7 +43,7 @@ python database/src/n2a_album.py materialize sources/<album>
 # draft trước, chưa ghi DB
 python database/src/n2a_album.py board sources/<album>
 # sau khi user duyệt storyboard
-python database/src/n2a_album.py board sources/<album> --evidence "User duyệt storyboard ..." --user-confirmed
+python database/src/n2a_album.py board sources/<album> --evidence "User duyệt storyboard ..."
 # submit/approve STORYBOARD
 
 python database/src/n2a_album.py shots sources/<album> --dry-run
@@ -60,18 +60,11 @@ python database/src/n2a_album.py export sources/<album>
 Các lệnh gate:
 
 ```powershell
-python database/src/n2a_album.py submit sources/<album> --stage STORY --review-file reports/story.review.json
-python database/src/n2a_album.py approve sources/<album> --stage STORY --evidence "User chốt ..." --user-confirmed
+python database/src/n2a_album.py submit sources/<album> --stage STORY --review reports/story.review.json
+python database/src/n2a_album.py approve sources/<album> --stage STORY --evidence "User chốt ..."
 ```
 
 `approve` từ chối nếu thiếu `--user-confirmed`; không có approval im lặng.
-
-## Blind album
-
-- Tạo blind profile trước: `python database/src/n2a_blind.py create --character-id <real> --out sources/<album>/blind_profile.json`.
-- `album.json.character_id` dùng blind id; story agent chỉ thấy blind profile.
-- Sau Story, bind agent chạy `python database/src/n2a_blind.py bind --blind-character-id <id> --recompile --export`. Script redirect casting/Visual Bible sang real character, xoá blind row, rồi recompile.
-- `--export` tự submit/approve các stage stale (`STORY → RESEARCH_VISUAL → STORYBOARD → PROMPTS`) bằng evidence của bind rồi export; `--no-approve` giữ gate thủ công. Thêm `--keep-blind` nếu muốn giữ blind row. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
 
 ## Ghi chú
 
@@ -82,3 +75,67 @@ python database/src/n2a_album.py approve sources/<album> --stage STORY --evidenc
 - `export` gọi `n2a_studio.py export` và tạo `prompt.all.txt` trong `out_dir` và thư mục album.
 - Không sửa `CONTENT_POLICY`, `ANIMA_TAG_PROMPT`, DB schema hoặc validator.
 - Album cũ vẫn dùng được các CLI cũ; wrapper là tuỳ chọn. `sources/glass_room_mika/` là ví dụ đã có `album.json`, `shots.data.json`, `qa_rules.json` để tham chiếu.
+
+## Vận hành & khôi phục (bài học thực tế)
+
+### Thứ tự gate chuẩn
+
+```text
+init → submit/approve STORY → materialize → submit/approve RESEARCH_VISUAL
+→ board --evidence --user-confirmed → submit/approve STORYBOARD
+→ shots → qa → seal → submit/approve PROMPTS → export
+```
+
+Stage sau chỉ hợp lệ khi stage trước **APPROVED ở revision hiện hành**; sửa bất kỳ Act/Beat/Shot/prose nào cũng làm các stage sau thành `STALE` và phải duyệt lại đúng thứ tự.
+
+### Sửa nội dung sau khi đã seal
+
+- `seal` trên board đã seal trả `SEALED_STORYBOARD_IMMUTABLE`. Không sửa seal cũ: chạy lại `board --evidence --user-confirmed` để tạo **revision board mới**, rồi `shots` → `qa` → `seal`.
+- `submit --stage PROMPTS` sau khi stage đã có decision trả `DECISION_ALREADY_RECORDED_SUBMIT_NEW_REVISION` hoặc `Storyboard seal not found`. Nguyên nhân: stage STORYBOARD/PROMPTS đang trỏ revision cũ. Tạo revision board mới rồi duyệt lại STORYBOARD trước khi submit PROMPTS.
+- `export` trả `STUDIO_PROMPTS_APPROVAL_REQUIRED` / `PROMPTS_APPROVAL_REQUIRED_OR_STALE` nghĩa là PROMPTS chưa APPROVED ở revision hiện hành — chạy `status` để xem stage nào `STALE`.
+- Sửa prose/tag trong `shots.data.json` **không** tự đổi DB; phải chạy lại `shots` (tạo shot/prompt revision) rồi `qa` + `seal`.
+
+### Database bị lock
+
+GUI (`run-gui.py`, `n2a_gui.py --port 8765`) và `concept_imports.py derive` giữ write lock. Không tắt tiến trình của người dùng; chạy lại lệnh khi gặp `database is locked`:
+
+```powershell
+for($i=0;$i -lt 12;$i++){
+  $o = python database/src/n2a_album.py qa sources/<album> --keep-going 2>&1 | Out-String
+  if($o -notmatch 'database is locked'){ break }
+  Start-Sleep -Seconds 10
+}
+```
+
+`qa` có thể trả exit 0 dù từng shot FAIL, và có thể dừng giữa chuỗi khi bị lock — luôn đọc dòng `Sxx QA PASS/FAIL` và chạy lại cho tới khi đủ số shot.
+
+### Cổng kiểm tra concept trước khi export
+
+```powershell
+python scripts/concept_validate.py exports/<album>/<rev>
+```
+
+Soát `concept_terms`, `concept_rules` (REQUIRES / REQUIRES_ANY / IMPLIES / CONFLICTS), mutex group và việc prose có chống lưng cho act tag. Chỉ coi là xong khi in `CLEAN`.
+
+Cách sửa phổ biến:
+- `REQUIRES ... tag X`: thêm tag còn thiếu vào `action` (ví dụ `detached_head_fellatio` cần `horny`, `soft lighting`; `neck_penetration` cần `penis`).
+- `PROSE_MISSING:<tag>`: câu prose phải nói rõ hành vi. `anal`/`anus` cần chữ "ass"; `deepthroat` cần "throat"/"deep"; `creampie` cần "creampie"/"cum"; `spanking` cần "spank"; `pulling hair` cần "hair"/"braid".
+- Tag mode/state (`rough sex`, `penis`, `pussy`, `sex`, `group sex`, `oral`, `fellatio`, `breasts`, `nipples`) được miễn kiểm tra prose.
+
+### Nhân bản một album (giữ nguyên nội dung, story mới)
+
+Khi user muốn "story mới hoàn toàn nhưng y hệt nội dung":
+
+1. Đổi `album.json.out_dir` sang revision mới (`r00X`).
+2. Archive story cũ: `update stories set status='ARCHIVED' where id=?`.
+3. Xoá state sinh tự động trong `sources/<album>/`: `pipeline.state.json`, `materialized_map.json`, `storyboard_v5*.json`, `board_context.json`, `prompt_manifest.json`, thư mục `shots/` và `qa/`.
+4. `init` → `materialize` → chạy lại toàn bộ gate như album mới.
+5. Giữ nguyên `story.md`, `story_plan.json`, `event_0*.json`, `research_visual.json`, `shots.data.json`, `qa_rules.json` — `materialize` tái tạo Act/Beat/Event dưới story_id mới.
+
+### Outfit
+
+Mỗi outfit key trong Visual Bible phải có `prompt_tags` khác rỗng; `none` bị từ chối (`Invalid outfit: none`). Album chỉ còn đầu dùng outfit `stump` = `["bandaged neck stump"]`; album đầu + thân dùng `ruined`.
+
+### Dọn dẹp
+
+Xoá file tạm `_tmp_*.py`, `_a*.json`, `_v1*.json` sau mỗi lần chạy; không để script một lần trong repo.

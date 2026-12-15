@@ -1,6 +1,6 @@
 ---
 name: novel2anima-storyboard-planner
-description: "Biến Story/Act/Beat/Event đã duyệt thành storyboard có nhịp kể, Shot purpose, Visual Bible, thứ tự/nhánh, coverage nguồn và kế hoạch sửa cục bộ cho Novel2Anima; dùng cho Blind và Non-Blind trước ShotSpec."
+description: "Biến Story/Act/Beat/Event đã duyệt thành storyboard có nhịp kể, Shot purpose, Visual Bible, thứ tự/nhánh, coverage nguồn và kế hoạch sửa cục bộ cho Novel2Anima; dùng trước ShotSpec với casting NON_BLIND."
 ---
 # Novel2Anima — Storyboard Planner
 ## Studio V6 — áp dụng khi Story được quản lý theo quy trình Studio
@@ -19,13 +19,13 @@ Sau `STORY` và `RESEARCH_VISUAL` được duyệt, AI tự xác định số tr
 ## Điều kiện vào
 
 - Story Brief đã được người dùng chốt; materialize Act, Beat, Event và role theo Story Planner.
-- Non-Blind: khóa casting/outfit đã xác nhận. Blind: giữ role ổn định, có visual description và provenance đủ dùng; chưa biết đặc điểm nào thì ghi unknown, không tự đoán canon.
+- Khóa casting/outfit đã xác nhận; giữ role ổn định, có visual description và provenance đủ dùng; chưa biết đặc điểm nào thì ghi unknown, không tự đoán canon.
 - Đọc nguồn, plan revision, các lựa chọn của người dùng và Visual Bible hiện có. Nếu sửa, đọc storyboard cũ và seal.
 
 ## Quy trình
 
 1. Lập danh sách Event nguồn, nguyên nhân → hành động → phản ứng → hệ quả. Ghi những gì có thể nhìn thấy, những gì chỉ là ngữ cảnh. Không tạo thêm plot, sửa nhãn gốc hoặc bỏ Event để dễ vẽ.
-2. Tạo Visual Bible có scope trong Story: nhân vật/role, location, props, style/tone. Mỗi entry có stable key, description, provenance; ghi chính xác những gì đã khóa và phần chưa rõ. Danh tính canonical lấy từ Character Profile, không ghi đè catalog. Nguồn web tra cứu qua obscura MCP phải ghi URL + `retrieved_at` vào provenance (`docs/novel2anima/WEB_RESEARCH.md`), không coi snippet là bằng chứng.
+2. Tạo Visual Bible có scope trong Story: nhân vật/role, location, props, style/tone. Mỗi entry có stable key, description, provenance; ghi chính xác những gì đã khóa và phần chưa rõ. Danh tính canonical lấy từ Character Profile, không ghi đè catalog. Nguồn web tra cứu qua obscura MCP phải ghi URL + `retrieved_at` vào provenance (`docs/novel2anima/research/WEB_RESEARCH.md`), không coi snippet là bằng chứng.
 3. Chọn khoảnh khắc hình ảnh theo từng Event. Mỗi Shot là một thời điểm, một focal intent và một camera. Có thể tách preparation/action/reaction/aftermath nếu cần thể hiện đầy đủ; không áp quota Shot/Act hoặc dùng mọi loại Shot một cách máy móc.
 4. Chọn purpose: ESTABLISHING, ACTION, REACTION, DETAIL, TRANSITION, CLIMAX hoặc AFTERMATH. Định hướng focus, camera, visual moment, role_keys, location_key, prop_keys, style_key. Chọn camera nhìn được hành động cần thể hiện; giữ đủ đặc điểm nhân vật biết được trong frame. Khi gợi ý action/pose/expression/camera cho slot, dùng `docs/novel2anima/CONCEPT_SELECTION.md` (actor → primary act → REQUIRES → mutex → 12–18 concept); không chọn concept trang phục.
 5. Đặt thứ tự số tăng dần, shot_key không phụ thuộc thứ tự. Dùng START cho Shot đầu, CONTINUOUS/CAMERA_CUT/TIME_CUT/LOCATION_CUT cho chuỗi; BRANCH khi tạo nhánh có predecessor tường minh. Không nối trạng thái từ Shot cuối của nhánh khác chỉ vì gần nhau trong danh sách.

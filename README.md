@@ -1,127 +1,113 @@
-# Novel2Anima V6 — Story & Prompt Studio
+# Novel2Anima
 
-**Pipeline chính:** Hội thoại → chốt Story → Research/Visual Bible → duyệt Storyboard → Anima Prompts + QA → duyệt → export. **Không tạo hoặc quản lý ảnh/render.**
+**Story & Prompt Studio** chạy local: chốt Story → Research/Visual Bible → duyệt Storyboard →
+sinh Anima Prompt + QA → duyệt → export. Chỉ sinh **prompt text** và kiểm soát revision/approval;
+không gọi LLM, không gọi ComfyUI, không tạo/nhận/quản lý ảnh, seed, GPU hay queue render.
 
-Đọc [hướng dẫn Studio V6](docs/novel2anima/STUDIO_V6.md) để dùng approval CLI `database/src/n2a_studio.py`. Các lệnh export V5 vẫn tương thích với Story legacy; Story đã đăng ký Studio phải có cổng `PROMPTS` được duyệt.
-
-# Novel2Anima Skills V5 — Narrative & Visual Continuity · Database-First
-
-Novel2Anima là project **độc lập**, hỗ trợ **Blind** và **Non-Blind**. Mỗi Shot được viết thành **một prompt Anima (tag block + prose, UTF-8)** cho Anima-Base-v1.0: tag đặt tên thuộc tính, prose gán thuộc tính cho đúng người/vị trí. Một chủ thể tối đa 3 câu; cảnh ≥2 người cần một câu mỗi người theo thứ tự đọc, cộng tối đa một câu chung. **Không dùng Layout JSON / bbox** trong luồng mới.
+Mỗi Shot là một prompt Anima (tag block + prose, UTF-8) cho Anima-Base-v1.0: tag đặt tên thuộc
+tính, prose gán thuộc tính cho đúng người/vị trí (mỗi chủ thể tối đa 3 câu; cảnh ≥2 người có một
+câu mỗi người theo thứ tự đọc + tối đa một câu chung). Không dùng Layout JSON/bbox.
 
 ```text
 Story → Act → Beat/Event → Visual Bible + Storyboard → ShotSpec → Continuity
       → Anima Prompt (mỗi Shot một .txt) → Fidelity/Sequence QA → Seal → Export
-                                                                          │
-                                                                          └── Renderer riêng, không kết nối DB
+                                                                        └─ Renderer riêng, không nối DB
 ```
+
+## Phạm vi
+
+- **Có:** Story/Act/Beat/Event, role/casting, Visual Bible, storyboard, ShotSpec, continuity,
+  prompt compiler, QA, seal, revision/approval, export prompt.
+- **Không có:** GUI, render ảnh, LLM, upload dịch vụ ngoài.
+- `cast_mode` (`BLIND` / `NON_BLIND`) chỉ là metadata của story/album; repo chỉ có pipeline
+  Python/SQLite ở trên.
 
 ## Cài đặt
 
-Python 3.10+; SQLite trong Python stdlib. Giải nén bundle này, sau đó:
+Yêu cầu Python 3.10+ (SQLite nằm trong stdlib), không cần thư viện ngoài.
 
 ```powershell
-python install.py --target D:\NGV\novel2anima --mode claude --upgrade
-cd D:\NGV\novel2anima
 python database/src/n2m_db.py init
 python database/src/n2m_db.py seed
 python database/src/n2m_db.py stats --detailed
 ```
 
-**Khi nâng cấp từ bản Layout V2:** `--upgrade` sao lưu file cũ trước khi thay. Installer dọn các skill/tool/docs Layout cũ theo **danh sách tệp cố định**, sao lưu trước khi xóa. Migration `007_natural_prompts.sql` chỉ **bổ sung** `shot_prompts` và QA `PROMPT`; **không drop hay sửa dữ liệu Layout lịch sử**. `CONTENT_POLICY.md` ở project đích luôn được giữ nguyên khi nâng cấp (cần đối chiếu thủ công nếu file policy cũ còn ghi “Layout”).
+Tuỳ chọn cài vào thư mục khác: `python install.py --target D:\NGV\novel2anima --mode claude --upgrade`
+(`--upgrade` sao lưu file cũ trước khi thay; giữ nguyên `CONTENT_POLICY.md`).
 
-**Nâng cấp V3 → V4:** chạy installer --upgrade rồi init. Migration 008 bổ sung storyboard, coverage, Visual Bible, liên kết Shot và seal, không sửa dữ liệu cũ. Story chưa có storyboard vẫn export theo V3. Để dùng V4, lập storyboard có duyệt và QA lại; không tự coi dữ liệu lịch sử là storyboard đã duyệt.
+DB mặc định: `database/data/novel2anima.db` (WAL). Album nằm trong `sources/<album>/`, export
+trong `exports/<album>/rNNN/`. Có thể đổi DB bằng `--db` (các CLI đều nhận).
 
-**Nâng cấp V4 → V5:** backup SQLite, chạy installer --upgrade và init. Migration 009 giữ lịch sử V4, bổ sung moment và các dependency mới. Story mới dùng storyboard `schema_version: 5`, một pipeline chung cho ảnh độc lập và chuỗi diễn biến. Đọc [hợp đồng V5](docs/novel2anima/NARRATIVE_CONTINUITY.md), [mẫu storyboard V5](examples/storyboard_v5.example.json). Sau save-shot và save-continuity, chạy `python database/src/n2m_workflow.py compile-prompt --shot-id SHOT_ID --save`, QA và seal như trước (thêm shot_checks).
+## Pipeline & CLI
 
-## 13 skill (12 skill V5 + Studio Process V6)
+| Giai đoạn | Lệnh chính | Tài liệu |
+| --- | --- | --- |
+| Khởi tạo story | `n2m_db.py create-story --title ... --mode BLIND\|NON_BLIND --text-file ...` (mặc định `NON_BLIND`), `add-role`, `bind-role` | `DATABASE_OPERATIONS.md` |
+| Story plan | `n2m_workflow.py save-plan`, `add-act`, `add-beat`, `add-event` | `STUDIO_V6.md` |
+| Album | `n2a_album.py init → materialize → board → shots → qa → seal → export` | `ALBUM_PIPELINE.md` |
+| Storyboard / Shot | `n2m_workflow.py save-storyboard`, `save-shot`, `save-continuity`, `compile-prompt`, `save-qa` | `VISUAL_STORYTELLING.md`, `NARRATIVE_CONTINUITY.md` |
+| Duyệt stage | `n2a_studio.py submit-stage`, `decide-stage --decision APPROVED\|CHANGES_REQUESTED --evidence ... --user-confirmed` | `STUDIO_V6.md` |
+| Trạng thái / export | `n2a_studio.py status`, `list-stories`, `export --story-id ... --out-dir ...` | `STUDIO_V6.md` |
+| Trạng thái album | `n2a_album.py status` | `ALBUM_PIPELINE.md` |
+| Catalog / concept | `n2m_db.py import-*`, `search-characters`, `search-catalog`; `concept_imports.py`; `catalog_report.py` | `DATABASE_SOURCES.md`, `CONCEPT_CATALOG.md`, `CONCEPT_SELECTION.md` |
+
+Nguyên tắc:
+- Story đã đăng ký Studio phải có `PROMPTS` được duyệt trước khi export; mỗi stage chỉ có một
+  quyết định trên artifact hiện tại, đổi nguồn tạo revision mới.
+- Duyệt `PROMPTS` hay yêu cầu export không đồng nghĩa với thay đổi casting; casting chỉ đổi qua
+  `bind-role` khi có nguồn/revision mới.
+
+## Nâng cấp & migration
+
+- `007_natural_prompts`: bổ sung `shot_prompts` + QA `PROMPT` (không sửa dữ liệu Layout cũ).
+- `008_visual_storytelling`: storyboard, coverage, Visual Bible, seal (V4).
+- `009_narrative_continuity`: moment/dependency, storyboard `schema_version: 5`.
+- `011_studio_process`: studio artifacts/decisions/feedback (V6).
+- `012_concept_catalog`, `013_evidence_compact`: concept catalog và nén evidence.
+
+Upgrade: backup DB → `install.py --upgrade` → `python database/src/n2m_db.py init`. Story cũ
+không tự thành storyboard đã duyệt; muốn dùng V5 phải lập storyboard, QA và seal lại.
+
+## Dữ liệu chính
+
+- `stories`, `story_revisions`, `acts`, `beats`, `story_events`, `story_roles`, `story_castings`
+- `characters`, `universes`, `character_tags`, `catalog_tags`, `outfits`, `outfit_parts`
+- `storyboards`, `storyboard_shots`, `storyboard_seals`, `shots`, `shot_participants`, `shot_prompts`
+- `qa_reports`, `studio_artifacts`, `studio_decisions`, `studio_feedback`
+- `sources/<album>/` (album.json, shots data, board_context, research_visual, storyboard_v5,
+  shots/*.shot.json|cont.json|prompt.txt, qa rules), `exports/<album>/rNNN/`
+- Hợp đồng chi tiết: `docs/novel2anima/DATABASE_CONTRACT.md`, `DATABASE_OPERATIONS.md`.
+
+## 12 skill
 
 | Skill | Vai trò |
-|---|---|
-| `novel2anima-orchestrator` | Điều phối hai mode, dừng chờ duyệt Story trước khi commit |
+| --- | --- |
+| `novel2anima-orchestrator` | Điều phối pipeline, dừng chờ duyệt Story trước khi commit |
 | `novel2anima-story-planner` | Story/Act/Beat/Event |
-| **`novel2anima-storyboard-planner`** | **Nhịp kể, Shot purpose/order/branch, Visual Bible, source coverage, seal** |
-| `novel2anima-blind-cast` | Role tạm và casting về sau |
+| `novel2anima-storyboard-planner` | Nhịp kể, Shot purpose/order/branch, Visual Bible, coverage, seal |
 | `novel2anima-character-profile` | Identity và Outfit có provenance |
 | `novel2anima-shot-spec` | Shot, actor→target, scene, camera |
 | `novel2anima-continuity` | Before/delta/after xuyên Shot |
-| **`novel2anima-anima-prompt`** | **Sinh positive prompt Anima (tag block + prose) từ ShotSpec** |
+| `novel2anima-anima-prompt` | Sinh positive prompt Anima (tag block + prose) |
 | `novel2anima-fidelity-qa` | Kiểm tra fidelity trước export |
 | `novel2anima-database` | Migration, revision, transaction, QA/export |
-| `novel2anima-catalog-ingest` | Import catalog có nguồn, chỉ khi skill sử dụng |
-| `novel2anima-render-adapter` | Tương thích legacy, không thuộc pipeline Studio V6 |
-| **`novel2anima-studio-process`** | **Approval gates, multi-Story dashboard, manual feedback, export prompt đã duyệt** |
-
-## Sử dụng prompt theo Shot
-
-Khởi đầu bằng orchestrator. Chốt Story Brief, sau đó chốt storyboard; mỗi prop/location/style/role có description và provenance. Blind giữ role tạm; Non-Blind dùng casting đã xác nhận. Đọc [hợp đồng V4](docs/novel2anima/VISUAL_STORYTELLING.md) và các JSON mẫu.
-
-```powershell
-python database/src/n2m_workflow.py save-storyboard --story-id STORY_ID --file storyboard.json --expected-revision 0
-python database/src/n2m_workflow.py get-storyboard --storyboard-id BOARD_ID
-```
-
-Tạo ShotSpec/Continuity bằng các skill, soạn file `.txt` Anima (tag block + prose) theo `docs/novel2anima/ANIMA_TAG_PROMPT.md`, sau đó:
-
-```powershell
-# Validate định dạng (không thay QA ngữ nghĩa)
-python tools/novel2anima/validate_anima_prompt.py drafts/S01.txt
-
-# Lưu natural prompt vào DB, nhận PROMPT_ID
-python database/src/n2m_workflow.py save-natural-prompt --shot-id SHOT_ID --file drafts/S01.txt
-
-# Lưu kết quả QA đã kiểm tra
-python database/src/n2m_workflow.py save-qa --kind PROMPT --subject-id PROMPT_ID --verdict PASS --file reports/S01.qa.json
-
-# Export prompt riêng
-python database/src/n2m_db.py export-bundle --prompt-id PROMPT_ID --out-dir exports/STORY_ID/S01/1
-
-# Seal đã pin Shot/Prompt/QA ID sau khi kiểm tra cả chuỗi
-python database/src/n2m_workflow.py seal-storyboard --storyboard-id BOARD_ID --file seal.json
-
-# Export toàn Story + các file mỗi Act (V4: chỉ lấy storyboard đã seal)
-python database/src/n2m_db.py export-story-prompts --story-id STORY_ID --out-dir exports/STORY_ID
-```
-
-Bundle mỗi Shot: `natural.prompt.txt`, `prompt.manifest.json`, `fidelity_report.json`.
-
-Bundle cả Story: `prompts.all.jsonl` và `prompts/A01.jsonl`, `prompts/A02.jsonl`... Mỗi dòng JSON có `prompt` là **string văn xuôi**, một dòng trống ngăn cách record, không có Layout JSON.
-
-V4 ghi thêm storyboard_id, shot_order, branch_key, purpose và QA/continuity tham chiếu. Sửa cục bộ dùng `compare-storyboards --old-id ... --new-id ...` để xác định slot thay đổi và hậu duệ cần kiểm tra. Không tự chọn revision gần nhất chưa được duyệt.
-
-## Catalog
-
-- `seed` chỉ thêm **47 vocabulary** do dự án xác định và đăng ký nguồn. Không tải dataset/ảnh, không seed layout templates mới.
-- `collect_sources.py`, `catalog_imports.py` hỗ trợ metadata DeepGHS, Danbooru, outfit generic... chỉ được import khi đã có skill tiêu thụ. `docs/novel2anima/DATABASE_SOURCES.md` nêu phạm vi.
-
-## Web research
-
-Tra cứu thông tin cho `RESEARCH_VISUAL` và catalog thực hiện trực tiếp qua **MCP obscura** (`web_search` + `browser_*`), không thêm script/CLI trung gian: xem [hợp đồng research](docs/novel2anima/WEB_RESEARCH.md). Web chỉ tạo ứng viên có provenance; không tự xác nhận canon, không tải ảnh, không vượt bot wall/robots.txt.
-
-## Concept catalog
-
-Chọn action/hand action/expression/foreplay/sex/solo sexual có căn cứ từ prompt thật trên Civitai (Nova 3DCG AM, PornMaster Anima, WAI-ANIMA): `civitai_collect.py` walk toàn bộ cursor, `concept_imports.py` lưu `prompt_corpus` + concept/rule/evidence/candidate vào SQLite (migration 012). Metadata-only, không tải ảnh. Xem [hợp đồng concept catalog](docs/novel2anima/CONCEPT_CATALOG.md) và [quy trình chọn concept](docs/novel2anima/CONCEPT_SELECTION.md).
-
-## Các ranh giới cố định
-
-- Nội dung nguồn/nhãn và quyết định policy riêng tại `docs/novel2anima/CONTENT_POLICY.md`. Không tự suy diễn nhãn NSFW là lỗi format.
-- DB chỉ phục vụ tạo Story → Prompt; **không chứa render job, image, GPU, checkpoint, seed hoặc image QA**.
-- Renderer local/remote tùy chọn, chỉ nhận giá trị positive text từ `.txt`; không bắt buộc ComfyUI.
-- Natural prompt phải nêu đủ người, hành động, trang phục, vị trí, camera, ánh sáng và chi tiết trực quan mà Shot yêu cầu. Tránh tag rời không có prose gán vị trí/outfit cho từng người và tránh chi tiết tưởng tượng không có căn cứ.
+| `novel2anima-catalog-ingest` | Import catalog có nguồn |
+| `novel2anima-render-adapter` | Bàn giao prompt ra ngoài DB |
+| `novel2anima-studio-process` | Story status, approval, feedback, export (V6) |
 
 ## Kiểm thử
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -q
 ```
 
-Migrations cũ 001–007 giữ nguyên. Không có chuyển đổi Layout→Natural hoặc V3→sealed storyboard tự động vì thiếu provenance. Các file Layout cũ trong DB vẫn có thể xem để kiểm tra lịch sử nhưng không được lấy làm đầu vào mặc định cho prompt mới.
+Bộ test chạy trên DB tạm (migrations đầy đủ), không đụng DB thật.
 
-## Tài liệu Anima
+## Tài liệu
 
-- https://huggingface.co/circlestone-labs/Anima (thứ tự tag, safety vocabulary, cú pháp tag)
-- https://civitai.com/articles/35368 (prompting guidebook: camera/lighting/background, ngân sách token)
-- https://rakshazi.me/blog/anima-prompting-skill/ và https://github.com/rakshazi/anima-prompting (tag/prose split, multi-character, trap tag, style dial)
-- Hợp đồng dự án: `docs/novel2anima/ANIMA_TAG_PROMPT.md`
-- Ghi chú nghiên cứu và quyết định áp dụng: `docs/novel2anima/ANIMA_PROMPT_RESEARCH_2026-12.md`
-
-*Chỉ phần tạo prompt/database được triển khai ở bundle; chưa tự gọi LLM hoặc render ảnh.*
+- `docs/novel2anima/STUDIO_V6.md` — quy trình duyệt và trạng thái Studio.
+- `docs/novel2anima/ALBUM_PIPELINE.md`, `DATABASE_CONTRACT.md`, `DATABASE_OPERATIONS.md`.
+- `docs/novel2anima/VISUAL_STORYTELLING.md`, `NARRATIVE_CONTINUITY.md`, `ANIMA_TAG_PROMPT.md`.
+- `docs/novel2anima/CONTENT_POLICY.md` — chính sách nội dung trung tâm (nguồn quyết định duy nhất).
+- `docs/novel2anima/DATABASE_SOURCES.md`, `CONCEPT_CATALOG.md`, `CONCEPT_SELECTION.md`.
+- `CAP_NHAT_V6.md`, `CAP_NHAT_VISUAL_STORYTELLING_V4.md` — lịch sử thay đổi.

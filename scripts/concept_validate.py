@@ -22,7 +22,7 @@ for r in con.execute('select * from concept_rules'):
 ACT_TAGS = {
     'pulling hair', 'breast squeeze', 'spanking', 'slapping',
     'pinching nipple', 'nipple pull', 'head grab', 'wrist pin', 'grabbing hips',
-    'hair', 'fisting', 'anal', 'anus', 'double anal', 'double penetration',
+    'hair', 'hair pulling', 'fisting', 'anal', 'anus', 'double anal', 'double penetration',
     'creampie', 'cum', 'cum inflation', 'cum overflow', 'cum in mouth',
     'cum on face', 'cum on breasts', 'bukkake', 'deepthroat', 'throat bulge',
     'groping', 'torso grab',
@@ -31,7 +31,7 @@ SYN = {
     'penis': ['cock', 'shaft'], 'pussy': ['cunt', 'hole', 'pussy'], 'cum': ['cum', 'creampie', 'fill'],
     'breasts': ['breast'], 'nipples': ['nipple', 'breast'],
     'spanking': ['spank'], 'slapping': ['slap'], 'hair': ['hair', 'braid'],
-    'pulling hair': ['hair', 'braid'], 'breast squeeze': ['breast', 'crush'],
+    'pulling hair': ['hair', 'braid', 'twintails'], 'hair pulling': ['hair', 'braid', 'twintails'], 'breast squeeze': ['breast', 'crush'],
     'grabbing hips': ['hip', 'waist'], 'head grab': ['head'],
     'pinching nipple': ['nipple'], 'nipple pull': ['nipple'],
     'wrist pin': ['wrist', 'pinned'], 'fisting': ['fist'], 'anal': ['ass', 'hole'],
@@ -97,7 +97,7 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], 'prompts', '*.jsonl'))):
                     if rel in ('REQUIRES', 'IMPLIES') and not hit:
                         p = rel + ':' + ck + ':tag ' + tk; problems[p] += 1; examples[p].append(k)
         for t in tags:
-            if t in terms and not prose_supported(t, prose):
+            if (t in terms or t in ACT_TAGS) and not prose_supported(t, prose):
                 p = 'PROSE_MISSING:' + t; problems[p] += 1; examples[p].append(k)
 
 print('shots', shot_count)

@@ -1,6 +1,6 @@
 # V5 — Narrative & Visual Continuity
 
-Một pipeline duy nhất Story → Storyboard → ShotSpec → Continuity → Anima Prompt → QA → seal/export. Blind/Non-Blind là casting mode; tuyệt đối không thêm chế độ Album/Comic. Phân loại quan hệ ở từng shot. V4 giữ nguyên khi không có `schema_version: 5`; story mới sử dụng V5. Đọc `CONTENT_POLICY.md` và `ANIMA_TAG_PROMPT.md` như trước.
+Một pipeline duy nhất Story → Storyboard → ShotSpec → Continuity → Anima Prompt → QA → seal/export. Casting chỉ dùng NON_BLIND; tuyệt đối không thêm chế độ Album/Comic. Phân loại quan hệ ở từng shot. V4 giữ nguyên khi không có `schema_version: 5`; story mới sử dụng V5. Đọc `CONTENT_POLICY.md` và `ANIMA_TAG_PROMPT.md` như trước.
 
 ## 1. Storyboard và nhịp kể
 

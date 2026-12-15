@@ -1,6 +1,6 @@
 ---
 name: novel2anima-orchestrator
-description: "Điều phối Story → Act → Beat → Visual Storyboard → ShotSpec → Continuity → Anima Prompt → QA → seal/export, cho Blind/Non-Blind; database kết thúc sau export."
+description: "Điều phối Story → Act → Beat → Visual Storyboard → ShotSpec → Continuity → Anima Prompt → QA → seal/export; database kết thúc sau export."
 ---
 # Novel2Anima — Orchestrator (Anima Prompt)
 ## Studio V6 — áp dụng khi Story được quản lý theo quy trình Studio
@@ -19,6 +19,17 @@ Từ nay **không tạo script Python tạm cho từng album**. Dùng một CLI 
 - Chỉ tạo code mới khi cần một thao tác tái sử dụng; thêm vào `database/src/n2a_album.py` hoặc module `database/src`, không tạo file rời trong thư mục tạm.
 - Đọc `docs/novel2anima/ALBUM_PIPELINE.md` trước khi chạy.
 
+### Vận hành album (bắt buộc)
+
+Đọc mục **"Vận hành & khôi phục"** trong `docs/novel2anima/ALBUM_PIPELINE.md` trước khi sửa album đã seal. Tóm tắt:
+
+- Thứ tự gate: `init → STORY → materialize → RESEARCH_VISUAL → board --evidence --user-confirmed → STORYBOARD → shots → qa → seal → PROMPTS → export`. Sửa Act/Beat/shot/prose ⇒ stage sau `STALE`, phải duyệt lại đúng thứ tự.
+- Sửa nội dung sau seal: không sửa seal cũ, chạy lại `board` để lên revision board mới rồi `shots → qa → seal`. Các lỗi `SEALED_STORYBOARD_IMMUTABLE`, `DECISION_ALREADY_RECORDED_SUBMIT_NEW_REVISION`, `Storyboard seal not found`, `PROMPTS_APPROVAL_REQUIRED_OR_STALE` đều có nghĩa "cần revision mới".
+- `database is locked`: GUI (`run-gui.py`, `n2a_gui.py --port 8765`) hoặc `concept_imports.py derive` đang giữ lock — retry vòng lặp, không kill tiến trình của người dùng. `qa` có thể dừng giữa chuỗi: đọc từng dòng `Sxx QA PASS/FAIL` và chạy lại cho đủ shot.
+- Trước khi báo hoàn thành: `python scripts/concept_validate.py exports/<album>/<rev>` phải in `CLEAN` (REQUIRES tag, REQUIRES_ANY concept, mutex, PROSE_MISSING).
+- Story mới giữ nguyên nội dung: archive story cũ, đổi `album.json.out_dir`, xoá `pipeline.state.json` / `materialized_map.json` / `storyboard_v5*.json` / `board_context.json` / `prompt_manifest.json` / `shots/` / `qa/`, rồi `init → materialize` và chạy lại gate như album mới.
+- Outfit key phải có `prompt_tags` khác rỗng; `none` bị từ chối.
+
 
 
 ## V5 (mặc định cho storyboard mới)
@@ -32,7 +43,6 @@ Từ nay **không tạo script Python tạm cho từng album**. Dùng một CLI 
 1. Kiểm tra repository, migration hiện hành, DB và source. Project độc lập, không tham chiếu DB/CLI của project khác.
 2. **Story Brief phải được người dùng chốt trước khi commit dữ liệu mới.** Dùng `novel2anima-story-planner` cho Story/Act/Beat/roles; dừng với `WAITING_FOR_STORY_APPROVAL` nếu chưa chốt.
 3. Sau khi chốt, lưu Story/Act/Beat/Event, đúng revision; không tự tạo cảnh/sự kiện ngoài kế hoạch.
-4. **Blind:** Blind agent tạo blind character từ real character (`n2a_blind.py create`); story agent chỉ thấy public blind profile, không biết real id/universe/slug/identity/character_tag. Sau Story, bind agent chạy `n2a_blind.py bind --recompile --export`; script redirect casting/Visual Bible sang real character, xoá blind row, rồi recompile/export. **Non-Blind:** `novel2anima-character-profile` chọn identity/outfit trước khi hoàn thiện Story/Shot. Cả hai dùng một schema. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
 5. `novel2anima-storyboard-planner`: đọc `docs/novel2anima/VISUAL_STORYTELLING.md`; lập Visual Bible, shot order, mục đích kể chuyện, liên kết Event và predecessor đúng nhánh. Trình và chờ duyệt storyboard riêng trước khi lưu.
 6. `novel2anima-shot-spec` + `novel2anima-continuity`: mỗi slot đã chốt tạo ShotSpec, gắn context hash, hành động actor→target, trạng thái, camera, source refs và `before/delta/after`. Không tự bịa thêm slot.
 7. **Sinh prompt Anima trực tiếp** bằng `novel2anima-anima-prompt`: tra catalog tag, Visual Bible và ShotSpec, dựng tag block + prose block (mặc định tiếng Anh). Tag đặt tên; prose gán vị trí/outfit cho đúng người; shot ≥2 người cần một câu mỗi người. **Không** tạo Layout/JSON, bbox, `render.prompt.json`. Quality/meta tag hợp lệ với Base v1.0 (`masterpiece, best quality, score_7`); chỉ cấm tag quality phía negative (`worst quality`, `low quality`) và từ “kỳ vọng” (`highly detailed`, `8k`…).

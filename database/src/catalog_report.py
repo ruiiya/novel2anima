@@ -119,7 +119,7 @@ def main():
                  'DB V1 cũ được lưu tại `database/data/backups/novel2anima-v1-pilot.db`; DB runtime hiện tại đã được thay bằng dữ liệu V2.',
                  '',
                  table(['Quyết định', 'Nguồn / dữ liệu', 'Lý do'], [
-                     ('Giữ', 'DeepGHS Blue Archive', 'Casting/identity candidates cho Non-Blind'),
+                     ('Giữ', 'DeepGHS Blue Archive', 'Casting/identity candidates'),
                      ('Giữ', f'Curated original adult character(s): {curated_adults}', 'Adult AU gốc, không phải canon minor được nâng tuổi'),
                      ('Giữ có chọn lọc', 'Danbooru tag CSV: chỉ tag gắn với core tags của character đã import', 'Canonical hóa trực tiếp; không nhập toàn bộ archive'),
                      ('Giữ có chọn lọc', 'AI Pose Gallery outfit JSON', 'Generic outfit descriptors có text/tags; không phải canon'),

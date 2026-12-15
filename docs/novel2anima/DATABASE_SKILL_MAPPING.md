@@ -5,7 +5,6 @@
 | `database` | Migration, schema, các bảng | init, transaction, integrity |
 | `catalog-ingest` | Source registry, tag/outfit/character | Upsert catalog có provenance; không ghi render |
 | `story-planner` | Story/source/roles/plans | save-plan, add-act, add-beat, add-event |
-| `blind-cast` | story_roles, casting | bind-role sau khi chọn nhân vật |
 | `character-profile` | characters, traits, outfits, captions | trả identity/outfit đã xác minh |
 | `storyboard-planner` | Story revision/Event/Role/Casting, Visual Bible | save-storyboard → storyboards/slots/locations/props/styles/coverage/dependencies |
 | `shot-spec` | Story/Event/roles/vocab | save-shot, shot_participants/interactions |

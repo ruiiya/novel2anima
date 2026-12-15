@@ -32,7 +32,7 @@ class NarrativeContinuityTests(unittest.TestCase):
         self.addCleanup(self.con.close)
         apply_migrations(self.con)
 
-    def fixture(self, mode='BLIND'):
+    def fixture(self, mode='NON_BLIND'):
         story,board=legacy.VisualStoryboardTests.fixture(self,mode)
         board['schema_version']=5
         visual=board['visual_bible']
@@ -97,7 +97,7 @@ class NarrativeContinuityTests(unittest.TestCase):
                 'shot_checks':{k:{'verdict':'PASS','evidence':'fixture reviewed'} for k in bindings}}}
 
     def test_continuous_compile_and_export_both_cast_modes(self):
-        for mode in ('BLIND','NON_BLIND'):
+        for mode in ('NON_BLIND',):
             story,board=self.fixture(mode)
             bid,_=save_storyboard(self.con,story,board)
             seal=self.materialize(bid)

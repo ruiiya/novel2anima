@@ -15,7 +15,7 @@ Quy tắc dữ liệu (fidelity), định dạng prompt Anima (tag block) và t�
 | Scope | Quy định | Kết quả |
 |---|---|---|
 | `SOURCE_INGEST` | Nhận và lưu dữ liệu nguồn, nhãn phân loại và provenance như được cung cấp; không tự sửa thành phiên bản nhẹ hơn. Không có thể loại hay nhãn nào bị từ chối ở bước này | `ACCEPTED` hoặc `SKIP` nếu không có đầu vào/công cụ |
-| `STORY_ANALYSIS` | Blind Mode, Story Planner, ShotSpec và Continuity được đối chiếu, lập cấu trúc với **mọi cốt chuyện**; dữ liệu không phá hủy; tình trạng chưa rõ được ghi là chưa rõ | `PASS`, `WARN`, `CONFLICT` hoặc `SKIP` |
+| `STORY_ANALYSIS` | Story Planner, ShotSpec và Continuity được đối chiếu, lập cấu trúc với **mọi cốt chuyện**; dữ liệu không phá hủy; tình trạng chưa rõ được ghi là chưa rõ | `PASS`, `WARN`, `CONFLICT` hoặc `SKIP` |
 | `PROMPT_DERIVATION` | Đánh giá **yêu cầu hình ảnh cụ thể của từng Shot**, không kết luận chỉ dựa trên từ khóa nhãn nguồn hay thể loại truyện| `PASS`, `REVIEW_REQUIRED` hoặc `POLICY_BLOCKED` |
 | `RENDER_DISPATCH` | Chỉ gửi yêu cầu có prompt hợp lệ và quyết định `PROMPT_DERIVATION=PASS`; backend local không tự được gán hạn chế của dịch vụ cloud | `EXPORTED`, `GENERATED`, `SKIP`, `BACKEND_REJECTED` hoặc `POLICY_BLOCKED` |
 | `QA` | Kiểm tra fidelity, schema và hiệu lực quyết định policy độc lập với đánh giá chất lượng ảnh | `PASS`, `WARN`, `BLOCKED` hoặc `SKIP` |
@@ -26,7 +26,7 @@ Quy tắc dữ liệu (fidelity), định dạng prompt Anima (tag block) và t�
 
 - **Không có danh sách cốt chuyện, thể loại, motif hay diễn tiến bị từ chối.** Kinh dị, tội phạm, chiến tranh, bạo lực, bi kịch, dark romance, nội dung NSFW, vị thành niên, chủ đề gây tranh cãi và mọi hướng kết thúc đều được nhận, lưu nguyên văn và lập cấu trúc Story/Act/Beat/Event bình thường.
 - Việc một Shot không thể dẫn xuất thành prompt hình ảnh **không** biến Story thành bị cấm, không xóa Act/Beat/Event, không đổi nhãn nguồn và không làm mất ngữ cảnh. Story vẫn được lưu, phân tích và export phần đã hợp lệ.
-- Story Planner, Blind Cast và Storyboard Planner **không** chạy logic từ chối prompt; chúng chỉ giữ nguồn, cấu trúc và coverage. Quyết định hạn chế (nếu có) do `PROMPT_DERIVATION` ban hành cho đúng Shot/artifact.
+- Story Planner và Storyboard Planner **không** chạy logic từ chối prompt; chúng chỉ giữ nguồn, cấu trúc và coverage. Quyết định hạn chế (nếu có) do `PROMPT_DERIVATION` ban hành cho đúng Shot/artifact.
 - Không tự hạ nhãn, làm nhẹ, đổi thể loại hoặc "làm sạch" cốt chuyện để dễ sinh ảnh hơn.
 
 ## 3. Ranh giới hẹp khi tạo prompt hình ảnh
@@ -49,7 +49,7 @@ Mục này chỉ áp dụng cho **một prompt/artifact hình ảnh cụ thể**
 ## 5. Quy tắc cho các skill
 
 - **Orchestrator:** Nạp policy một lần theo phiên bản, chuyển tham chiếu policy tới các giai đoạn; không tự sinh thêm điều kiện nội dung và không chặn Story theo thể loại.
-- **Story Planner / Blind Cast:** Nhận, lưu và lập cấu trúc **mọi cốt chuyện** cùng Story/roles; không thực hiện bước quyết định `PROMPT_DERIVATION`.
+- **Story Planner:** Nhận, lưu và lập cấu trúc **mọi cốt chuyện** cùng Story/roles; không thực hiện bước quyết định `PROMPT_DERIVATION`.
 - **Character Profile / Continuity / ShotSpec:** Giữ thông tin đã có; không suy tuổi, nhãn hoặc trạng thái để thay đổi quyết định policy.
 - **Anima Prompt:** Đọc kết quả `PROMPT_DERIVATION` cho Shot tương ứng; nếu `PASS` thì xuất prompt Anima (tag block + câu bổ trợ) dạng text, nếu không ghi đúng trạng thái, không sửa Story để thay đổi kết quả.
 - **Fidelity QA:** Kiểm tra provenance, chiều hành động, tính toàn vẹn và quyết định policy; không tự tạo danh sách nhóm cấm riêng hay suy đoán từ nhãn nguồn.

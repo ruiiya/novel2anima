@@ -19,7 +19,7 @@ class CliIntegrationTests(unittest.TestCase):
             db = temp/'sample.db'
             with closing(connect(db)) as con:
                 apply_migrations(con)
-                story = create_story(con, 'Illustration', 'BLIND', 'Aria sits in a garden.', [])
+                story = create_story(con, 'Illustration', 'NON_BLIND', 'Aria sits in a garden.', [])
                 add_role(con,story,'LEAD')
                 act = add_act(con,story,1,'Garden')
                 beat = add_beat(con,act,1,'Quiet scene')

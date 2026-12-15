@@ -24,10 +24,6 @@ class RoutingContractTests(unittest.TestCase):
         self.assertIn('không áp dụng cho cốt chuyện', text)
         self.assertIn('Mặc định là `PASS`', text)
 
-    def test_blind_mode_separate_from_generation(self):
-        text=(ROOT/'skills/novel2anima-blind-cast/SKILL.md').read_text(encoding='utf-8')
-        self.assertIn('Blind Mode chấp nhận mọi story', text)
-        self.assertIn('PROMPT_DERIVATION', text)
 
     def test_label_only_not_auto_rejected(self):
         text=POLICY.read_text(encoding='utf-8')

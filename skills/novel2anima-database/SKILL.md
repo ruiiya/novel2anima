@@ -22,14 +22,6 @@ Khởi tạo/migrate DB, kiểm tra integrity, truy vấn catalog, lưu Story/Ac
 
 Truy vấn concept để chọn cho Shot: `python database/src/concept_imports.py query --category SEX_ACT --limit 20`; quy trình chọn và ngân sách: `docs/novel2anima/CONCEPT_SELECTION.md`. Concept trang phục đã bị loại khỏi DB; outfit do người dùng quyết định.
 
-## Blind cast
-
-- `python database/src/n2a_blind.py create --character-id <real> --out sources/<album>/blind_profile.json` — tạo blind character sạch identity.
-- `python database/src/n2a_blind.py bind --blind-character-id <blind> --recompile --export` — redirect casting/Visual Bible sang real character, xoá blind row, recompile/export.
-- `python database/src/n2a_blind.py show --blind-character-id <blind>` — public profile, không lộ real id.
-- `python database/src/n2a_blind.py status --reveal` — chỉ bind agent.
-- Mapping lưu ở `~/.novel2anima/blind_bindings.db` (ngoài project DB); story agent không được đọc. Chi tiết: `docs/novel2anima/BLIND_CAST.md`.
-
 ## Thực thi
 
 1. Chỉ sử dụng repo và DB Novel2Anima, không phụ thuộc project khác.
@@ -49,6 +41,16 @@ Không sửa migrations cũ hoặc layout lịch sử. Không tự chuyển bbox
 Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album.py` với manifest `sources/<album>/album.json`, `shots.data.json`, `qa_rules.json`:
 - `shots`, `qa`, `seal` có `--dry-run` trước khi ghi DB.
 - `board` mặc định chỉ ghi draft; chỉ lưu khi có `--evidence` + `--user-confirmed`.
-- Gate `submit`/`approve --user-confirmed` vẫn tách riêng.
+- Gate `submit`/`approve` vẫn tách riêng.
 - Nếu cần thao tác mới, bổ sung vào `n2a_album.py` hoặc module `database/src`, không tạo file rời.
 - Chi tiết: `docs/novel2anima/ALBUM_PIPELINE.md`.
+
+### Vận hành album (bắt buộc)
+
+Đọc **"Vận hành & khôi phục"** trong `docs/novel2anima/ALBUM_PIPELINE.md`. Những điểm phải nhớ khi ghi DB:
+
+- Revision là append-only: sau `seal`, muốn đổi shot/prompt phải tạo revision board mới (`board --evidence --user-confirmed`) rồi `shots → qa → seal`; không sửa bản đã seal.
+- Gate dùng revision hiện hành: `DECISION_ALREADY_RECORDED_SUBMIT_NEW_REVISION` / `Storyboard seal not found` / `PROMPTS_APPROVAL_REQUIRED_OR_STALE` = cần revision mới + duyệt lại stage.
+- `database is locked` do GUI (`run-gui.py`, `n2a_gui.py --port 8765`) hoặc `concept_imports.py derive` giữ write lock. Retry vòng lặp (10s/lần), không kill tiến trình người dùng, không báo PASS khi chuỗi shot/QA còn thiếu.
+- `scripts/concept_validate.py exports/<album>/<rev>` là cổng cuối: kiểm `concept_terms`, `concept_rules`, mutex và prose support cho act tag; chỉ xong khi in `CLEAN`.
+- `materialize` tái tạo Act/Beat/Event idempotent khi text không đổi; đổi nội dung Act cần xoá state sinh tự động và archive story cũ.

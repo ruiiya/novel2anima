@@ -63,7 +63,7 @@ Trả `ShotSpec` kèm các phát hiện `UNRESOLVED` hoặc `CONFLICT` nếu có
 - Đọc `beats`, `story_events`, `story_roles`, `story_castings`, `characters/outfits`, `vocabulary` và trạng thái Shot trước. `actor_role_key/target_role_key` ánh xạ sang `story_role_id` cùng Story.
 - Ghi `shots.shot_spec_json` và tạo đồng thời `shot_participants`, `shot_interactions` bằng `n2m_workflow.py save-shot`. Không ghi đè Shot cũ: thay đổi nội dung phải tăng revision và đặt `supersedes_shot_id`.
 - Gắn `source_event_id` nếu Shot được tạo từ một Event cụ thể; CLI yêu cầu Event thuộc chính Beat đó. Tránh tự tạo mã nhân vật và outfit chưa có trong Catalog.
-- Không ghi `character_id` trực tiếp vào quan hệ hành động; lưu danh tính thật ở `story_castings`. `ShotSpec` được phép giữ role tạm trong Blind Mode.
+- Không ghi `character_id` trực tiếp vào quan hệ hành động; lưu danh tính thật ở `story_castings`.
 
 ## Album pipeline (bắt buộc từ nay)
 

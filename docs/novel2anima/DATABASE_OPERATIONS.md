@@ -43,7 +43,7 @@ python database/src/concept_imports.py report
 ## 3. Story / Shot / Continuity
 
 ```powershell
-python database/src/n2m_db.py create-story --title "Sample" --mode BLIND --text-file story.txt
+python database/src/n2m_db.py create-story --title "Sample" --mode NON_BLIND --text-file story.txt
 python database/src/n2m_db.py add-role --story-id STORY_ID --key LEAD
 python database/src/n2m_workflow.py save-plan --story-id STORY_ID --file story_plan.json
 python database/src/n2m_workflow.py add-act --story-id STORY_ID --order 1 --title "Beginning"
@@ -52,7 +52,7 @@ python database/src/n2m_workflow.py save-shot --beat-id BEAT_ID --shot-key S01 -
 python database/src/n2m_workflow.py save-continuity --shot-id SHOT_ID --file continuity.json
 ```
 
-Blind có thể lưu Story/Shot trước casting. Non-Blind gán nhân vật trước Shot; cả hai đều dùng cùng định dạng prompt Anima.
+Casting: `NON_BLIND` gán nhân vật/outfit trước Shot; `BLIND` cho phép role chưa cast. Mode chỉ là metadata.
 
 V4: sau materialize Event và trước ShotSpec, lưu/đọc storyboard đã chốt bằng save-storyboard/get-storyboard. Sau QA thực, seal-storyboard, rồi export. Các lệnh trong ví dụ V3 giữ tương thích, nhưng storyboard mới phải theo hợp đồng V4.
 

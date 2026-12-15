@@ -97,7 +97,7 @@ def create_origin(con, source_id, slug, name, anchors, outfit_tags,
 
 
 def revert_origin(con, origin_id, story_id, role_key):
-    """Role-level swap back, like blind cast: casting changes, history kept."""
+    """Role-level swap back: casting changes, history kept."""
     origin = con.execute('SELECT * FROM characters WHERE id=?', (origin_id,)).fetchone()
     if origin is None:
         raise ValueError(f'Origin character not found: {origin_id}')
