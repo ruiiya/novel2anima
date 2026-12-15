@@ -35,6 +35,21 @@ python database/src/n2m_db.py stats --detailed
 Tuỳ chọn cài vào thư mục khác: `python install.py --target D:\NGV\novel2anima --mode claude --upgrade`
 (`--upgrade` sao lưu file cũ trước khi thay; giữ nguyên `CONTENT_POLICY.md`).
 
+## Dataset (Hugging Face)
+
+DB đầy đủ (catalog, story, album) được lưu trên Hugging Face:
+
+- Dataset: **https://huggingface.co/datasets/Ruiiya/novel2anima** (private — cần quyền truy cập)
+- File: `novel2anima.db` (~3.3 GB)
+- Commit tham chiếu: `7030224228498198f91448374e4c1b2703ee058b`
+
+```powershell
+pip install -U huggingface_hub
+huggingface-cli download Ruiiya/novel2anima novel2anima.db --repo-type dataset --local-dir database/data
+```
+
+Sau khi tải, đặt file tại `database/data/novel2anima.db` rồi chạy `python database/src/n2m_db.py stats --detailed` để kiểm tra.
+
 DB mặc định: `database/data/novel2anima.db` (WAL). Album nằm trong `sources/<album>/`, export
 trong `exports/<album>/rNNN/`. Có thể đổi DB bằng `--db` (các CLI đều nhận).
 
