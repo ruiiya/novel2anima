@@ -41,7 +41,7 @@ DB đầy đủ (catalog, story, album) được lưu trên Hugging Face:
 
 - Dataset: **https://huggingface.co/datasets/Ruiiya/novel2anima** (private — cần quyền truy cập)
 - File: `novel2anima.db` (~3.3 GB)
-- Commit tham chiếu: `7030224228498198f91448374e4c1b2703ee058b`
+- Commit tham chiếu: `28f3995c4ca53f65c967997a1c227aa56ebea693`
 
 ```powershell
 pip install -U huggingface_hub
