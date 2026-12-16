@@ -90,10 +90,34 @@ def material(con, story_id, stage, payload=None):
     raise ValueError('UNKNOWN_STAGE')
 
 
-def valid_approval(con, artifact):
-    """Checks latest decision, latest stage revision and transitive upstream hashes."""
+def _material_cached(con, story_id, stage, cache=None):
+    key = ('material', story_id, stage)
+    if cache is not None and key in cache:
+        return cache[key]
+    value = material(con, story_id, stage)
+    if cache is not None:
+        cache[key] = value
+    return value
+
+
+def valid_approval(con, artifact, _cache=None):
+    """Checks latest decision, latest stage revision and transitive upstream hashes.
+
+    `_cache` is a per-call dict: material digests and interim results are computed once,
+    so status/approve do not re-hash the same sealed PROMPTS selection for every stage.
+    """
     if artifact is None:
         return False
+    cache_key = ('valid', artifact['id'])
+    if _cache is not None and cache_key in _cache:
+        return _cache[cache_key]
+    result = _valid_approval(con, artifact, _cache)
+    if _cache is not None:
+        _cache[cache_key] = result
+    return result
+
+
+def _valid_approval(con, artifact, _cache=None):
     current = latest(con, artifact['story_id'], artifact['stage'])
     if current is None or current['id'] != artifact['id']:
         return False
@@ -102,7 +126,7 @@ def valid_approval(con, artifact):
         return False
     try:
         if artifact['stage'] != 'RESEARCH_VISUAL':
-            _, digest, _ = material(con,artifact['story_id'],artifact['stage'])
+            _, digest, _ = _material_cached(con, artifact['story_id'], artifact['stage'], _cache)
             if artifact['source_sha256'] != digest:
                 return False
         else:
@@ -113,7 +137,7 @@ def valid_approval(con, artifact):
     index=STAGES.index(artifact['stage'])
     if index:
         pre=latest(con,artifact['story_id'],STAGES[index-1])
-        return pre is not None and artifact['prerequisite_id']==pre['id'] and valid_approval(con,pre)
+        return pre is not None and artifact['prerequisite_id']==pre['id'] and valid_approval(con,pre,_cache)
     return True
 
 
@@ -170,10 +194,11 @@ def get_status(con, story_id):
     story=one(con,'SELECT id,title,cast_mode,current_revision FROM stories WHERE id=?',
               (story_id,),'STORY_NOT_FOUND')
     stages=[]
+    cache={}
     for stage in STAGES:
         artifact=latest(con,story_id,stage)
         action=decision(con,artifact['id']) if artifact else None
-        valid=valid_approval(con,artifact)
+        valid=valid_approval(con,artifact,cache)
         state=('NOT_STARTED' if not artifact else
                'APPROVED' if valid else
                'CHANGES_REQUESTED' if action and action['decision']=='CHANGES_REQUESTED' else

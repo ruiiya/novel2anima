@@ -32,6 +32,8 @@ SUBJECT_RE = re.compile(r'\b(\d+)(?:girl|boy|other)s?\b', re.I)
 CROWD_RE = re.compile(r'\b(\d+)\+(?:girl|boy|other)s?\b', re.I)
 MULTIPLE_RE = re.compile(r'\bmultiple (?:girls|boys|others)\b', re.I)
 SCORE_RE = re.compile(r'\bscore_\d+\b')
+# LoRA trigger words are explicit user-supplied identifiers and may contain underscores.
+LORA_TRIGGER_RE = re.compile(r'\bdr_z1gl3r\b')
 UNDERSCORE_RE = re.compile(r'[a-z]_[a-z]', re.I)
 BBOX_RE = re.compile(r'\[\s*-?\d+\s*,\s*-?\d+\s*,')
 WEIGHT_RE = re.compile(r'\([^()]*:\s*\d+(?:\.\d+)?\)')
@@ -83,7 +85,7 @@ def validate(text: str) -> list[str]:
         errors.append('TAG_BLOCK_MISSING')
     if re.search(r'[A-Z]', tag_line):
         errors.append('TAG_UPPERCASE')
-    without_scores = SCORE_RE.sub('', tag_line)
+    without_scores = LORA_TRIGGER_RE.sub('', SCORE_RE.sub('', tag_line))
     if UNDERSCORE_RE.search(without_scores):
         errors.append('TAG_UNDERSCORE')
     if re.search(r',\S', tag_line) or re.search(r'\s,', tag_line):

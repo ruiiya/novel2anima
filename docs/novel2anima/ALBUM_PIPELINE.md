@@ -115,12 +115,22 @@ for($i=0;$i -lt 12;$i++){
 python scripts/concept_validate.py exports/<album>/<rev>
 ```
 
-Soát `concept_terms`, `concept_rules` (REQUIRES / REQUIRES_ANY / IMPLIES / CONFLICTS), mutex group và việc prose có chống lưng cho act tag. Chỉ coi là xong khi in `CLEAN`.
+`python database/src/n2a_album.py qa sources/<album>` đã tự động chạy concept validation cho từng shot: catalog được load một lần cho cả album, lỗi concept được thêm vào danh sách `FAILED` với tiền tố `CONCEPT:<SEVERITY>:` và ghi vào `checks.concept_issues` của QA report. Lệnh dưới đây vẫn dùng để kiểm tra độc lập trên thư mục export.
+
+Script chỉ đọc DB và kiểm tra:
+- mutex group + rule REVIEWED (`REQUIRES` / `REQUIRES_ANY` / `IMPLIES` / `CONFLICTS`, kể cả `REQUIRES_ANY` dạng nhiều concept `a|b`). Mặc định bỏ rule `SUGGESTED`; thêm `--include-suggested` nếu muốn thử rule tự derive. `--min-severity {error,warn,info}` lọc severity rule (mặc định `warn`).
+- metadata concept: `actor_min` / `actor_max` theo tag actor (`1girl`, `1boy`, `multiple ...`), `requires_penis`, `nsfw_level` (prompt `safe` không chứa concept non-safe; concept sex act `explicit` cần safety `explicit`).
+- prose chống lưng tag thuộc `POSE` / `SEX_ACT` / `FOREPLAY` / `HAND_ACTION` / `ACTION` / `SOLO_SEXUAL` bằng match token + stem (có word-boundary, không substring). Tag mode/state (`rough sex`, `penis`, `pussy`, `sex`, `group sex`, `oral`, `fellatio`, `breasts`, `nipples`) và context (`public sex`, visual state `assisted_exposure`) được miễn.
+- chiều ngược: prose chứa từ rõ ràng (`cock`, `creampie`, `cum`, `pussy`, `spitroast`, `wheelbarrow`, `spank`, `deepthroat`) phải có tag tương ứng.
+
+In `shots N` rồi `CLEAN` + exit 0 nếu sạch; nếu có lỗi in `[count] [SEVERITY] CODE:... album/rev:Sxx` và exit 1. Chỉ coi là xong khi in `CLEAN`.
 
 Cách sửa phổ biến:
 - `REQUIRES ... tag X`: thêm tag còn thiếu vào `action` (ví dụ `detached_head_fellatio` cần `horny`, `soft lighting`; `neck_penetration` cần `penis`).
-- `PROSE_MISSING:<tag>`: câu prose phải nói rõ hành vi. `anal`/`anus` cần chữ "ass"; `deepthroat` cần "throat"/"deep"; `creampie` cần "creampie"/"cum"; `spanking` cần "spank"; `pulling hair` cần "hair"/"braid".
-- Tag mode/state (`rough sex`, `penis`, `pussy`, `sex`, `group sex`, `oral`, `fellatio`, `breasts`, `nipples`) được miễn kiểm tra prose.
+- `REQ_ANY:...`: thêm một trong các tag/concept thay thế (ví dụ `pet_play` cần `collar` hoặc `leash`).
+- `PROSE_MISSING:<tag>`: câu prose phải nói rõ hành vi/tư thế. Ví dụ `anal`/`anus` cần "ass"; `deepthroat` cần "throat"/"deep"/"gag"; `creampie` cần "creampie"/"cum"; `spanking` cần "spank"; `pulling hair` cần "hair"/"braid".
+- `PROSE_TAG_MISSING:<tag>`: prose kể hành vi rõ nhưng thiếu tag tương ứng.
+- `ACTOR_MIN` / `ACTOR_MAX` / `REQUIRES_PENIS` / `NSFW_LEVEL`: sửa tag actor, thêm tag `penis`/`cock`, hoặc chỉnh safety tag cho khớp concept.
 
 ### Nhân bản một album (giữ nguyên nội dung, story mới)
 

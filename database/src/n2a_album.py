@@ -25,6 +25,7 @@ import json
 import re
 import subprocess
 import sys
+import os
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
@@ -39,6 +40,7 @@ DB_CLI = SRC / "n2m_db.py"
 WF_CLI = SRC / "n2m_workflow.py"
 STUDIO_CLI = SRC / "n2a_studio.py"
 VALIDATOR = ROOT / "tools" / "novel2anima" / "validate_anima_prompt.py"
+CONCEPT_VALIDATOR = ROOT / "scripts" / "concept_validate.py"
 
 # Tags that imply a second body in frame even when the row omits `subjects`.
 PARTNER_HINTS = {
@@ -58,15 +60,49 @@ def dump(path: Path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+_CLI_MODULES = {}
+
+
+def _invoke(script: Path, args: list[str], db: Path):
+    """Run another repo CLI in-process (no new Python interpreter per step)."""
+    import contextlib
+    import io
+    import importlib
+    name = script.stem
+    module = _CLI_MODULES.get(name)
+    if module is None:
+        module = importlib.import_module(name)
+        _CLI_MODULES[name] = module
+    argv = [script.name, "--db", str(db)] + [str(a) for a in args]
+    out = io.StringIO()
+    err = io.StringIO()
+    old_argv = sys.argv
+    old_cwd = os.getcwd()
+    code = 0
+    try:
+        sys.argv = argv
+        os.chdir(ROOT)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                module.main()
+            except SystemExit as exc:
+                code = exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 1)
+                if isinstance(exc.code, str):
+                    err.write(exc.code + "\n")
+    finally:
+        sys.argv = old_argv
+        os.chdir(old_cwd)
+    if code != 0:
+        print(out.getvalue(), end="")
+        print(err.getvalue(), end="", file=sys.stderr)
+        raise SystemExit(f"FAILED: {script.name} {' '.join(str(a) for a in args)}")
+    return out.getvalue(), err.getvalue()
+
+
 def run(script: Path, args: list[str], db: Path):
     """Run a JSON CLI (n2m_workflow/n2a_studio) and return its result."""
-    p = subprocess.run([sys.executable, str(script), "--db", str(db)] + args,
-                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-    if p.returncode != 0:
-        print(p.stdout)
-        print(p.stderr, file=sys.stderr)
-        raise SystemExit(f"FAILED: {script.name} {' '.join(args)}")
-    text = p.stdout.strip()
+    stdout, _stderr = _invoke(script, args, db)
+    text = stdout.strip()
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
@@ -79,13 +115,8 @@ def run(script: Path, args: list[str], db: Path):
 
 def run_text(script: Path, args: list[str], db: Path):
     """Run a plain-text CLI (n2m_db init helpers)."""
-    p = subprocess.run([sys.executable, str(script), "--db", str(db)] + args,
-                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-    if p.returncode != 0:
-        print(p.stdout)
-        print(p.stderr, file=sys.stderr)
-        raise SystemExit(f"FAILED: {script.name} {' '.join(args)}")
-    return p.stdout.strip()
+    stdout, _stderr = _invoke(script, args, db)
+    return stdout.strip()
 
 
 def paths(album_dir: Path):
@@ -362,7 +393,7 @@ def cmd_shots(args):
             "participants": [{"role_key": "LEAD"}],
             "interactions": [{"event_id": event_id, "actor_role_key": "LEAD",
                               "target_role_key": None, "action_text": action_text}],
-            "prompt_blocks": {"prefix": ["masterpiece", "best quality", row.get("safety", "explicit")],
+            "prompt_blocks": {"prefix": ["masterpiece", "best quality", "score_9", "score_8", "score_7", "year 2025", "newest", "highres", "absurdres", "very aesthetic", "3d", "rendered", "cgi", row.get("safety", "explicit")],
                               "subjects": subjects, "action": row["action"],
                               "camera": [t.strip() for t in plan_shots[key]["camera"].split(",")],
                               "prose": row["prose"]},
@@ -406,6 +437,13 @@ def _validator():
     return module
 
 
+def _concept_validator(db_path):
+    spec = importlib.util.spec_from_file_location("n2a_concept_validator", CONCEPT_VALIDATOR)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module, module.load_catalog(Path(db_path))
+
+
 def cmd_qa(args):
     album_dir = Path(args.album).resolve()
     album, _, _ = paths(album_dir)
@@ -414,6 +452,7 @@ def cmd_qa(args):
     ctx = load(album_dir / "board_context.json")
     plan_shots = {s["shot_key"]: s for s in ctx["plan"]["shots"]}
     validator = _validator()
+    concept_validator, concept_catalog = _concept_validator(args.db)
     qa_dir = album_dir / "qa"
     qa_dir.mkdir(exist_ok=True)
     for row in manifest:
@@ -422,6 +461,9 @@ def cmd_qa(args):
         low = text.lower()
         count, count_found, multiple = validator.subject_counts(text.splitlines()[0].lower())
         problems = list(validator.validate(text))
+        concept_issues = [f"{sev.upper()}:{msg}" for sev, msg in
+                          concept_validator.validate_prompt(text, concept_catalog)]
+        problems += ["CONCEPT:" + issue for issue in concept_issues]
         need = rules["identity"] + rules["outfits"][row["outfit"]]
         problems += [f"MISSING_TAG:{t}" for t in need if not _has(low, t)]
         problems += [f"FORBIDDEN_TAG:{t}" for t in rules.get("forbidden_all", []) if _has(low, t)]
@@ -458,7 +500,7 @@ def cmd_qa(args):
             subject_note = "subject count missing"
         partner_note = "partner present" if ((count is not None and count > 1) or multiple) else "solo"
         evidence = (f"{key}: identity/outfit/camera tags present; {row['outfit']}; "
-                    f"format PASS; {subject_note}; {partner_note}; no forbidden layer.")
+                    f"format PASS; concept CLEAN; {subject_note}; {partner_note}; no forbidden layer.")
         report = {"verdict": "PASS", "policy_ref": "docs/novel2anima/CONTENT_POLICY.md",
                   "policy_decision": {"scope": "PROMPT_DERIVATION", "decision": "PASS",
                                       "shot_id": row["shot_id"], "policy_version": "1.4.0",
@@ -466,6 +508,7 @@ def cmd_qa(args):
                   "checks": {"identity": rules["identity"], "outfit": rules["outfits"][row["outfit"]],
                              "camera": [x.strip() for x in plan_shots[key]["camera"].split(",")],
                              "subjects": {"count": count, "count_found": count_found, "multiple": multiple},
+                             "concept_issues": concept_issues,
                              "format_issues": problems},
                   "findings": []}
         qf = qa_dir / f"{key}.qa.json"
