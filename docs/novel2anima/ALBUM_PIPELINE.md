@@ -97,7 +97,7 @@ Stage sau chỉ hợp lệ khi stage trước **APPROVED ở revision hiện hà
 
 ### Database bị lock
 
-GUI (`run-gui.py`, `n2a_gui.py --port 8765`) và `concept_imports.py derive` giữ write lock. Không tắt tiến trình của người dùng; chạy lại lệnh khi gặp `database is locked`:
+`concept_imports.py derive`, `n2m_db.py import-*` hoặc tiến trình ghi DB khác đang giữ write lock. Không tắt tiến trình của người dùng; chạy lại lệnh khi gặp `database is locked`:
 
 ```powershell
 for($i=0;$i -lt 12;$i++){

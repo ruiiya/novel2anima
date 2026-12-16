@@ -14,7 +14,7 @@ V6 dùng migration `011_studio_process.sql` (additive), CLI `database/src/n2a_st
 
 Đọc `docs/novel2anima/NARRATIVE_CONTINUITY.md`. Chạy init áp migration 009; backup DB trước upgrade. Scene/Bible locked tags ở storyboard JSON bất biến, dynamic blocks trong ShotSpec revision, moment_json trong continuity_snapshots. Chỉ dùng `compile-prompt --shot-id SHOT_ID --save` cho V5 sau snapshot; seal kiểm tra exact compiled text, dependency/moment và shot_checks. Không tự nâng version storyboard cũ hoặc thay seal lịch sử; tạo revision V5 có duyệt. Không lưu renderer, image, GPU, seed.
 
-> Đọc `docs/novel2anima/CONTENT_POLICY.md`, `docs/novel2anima/DATABASE_CONTRACT.md`, `docs/novel2anima/DATABASE_SKILL_MAPPING.md` và `docs/novel2anima/DATABASE_OPERATIONS.md`.
+> Đọc `docs/novel2anima/CONTENT_POLICY.md`, `docs/novel2anima/DATABASE_CONTRACT.md` và `docs/novel2anima/DATABASE_OPERATIONS.md`.
 
 ## Khi dùng
 
@@ -51,6 +51,6 @@ Không tạo script Python tạm cho từng album. Dùng `database/src/n2a_album
 
 - Revision là append-only: sau `seal`, muốn đổi shot/prompt phải tạo revision board mới (`board --evidence --user-confirmed`) rồi `shots → qa → seal`; không sửa bản đã seal.
 - Gate dùng revision hiện hành: `DECISION_ALREADY_RECORDED_SUBMIT_NEW_REVISION` / `Storyboard seal not found` / `PROMPTS_APPROVAL_REQUIRED_OR_STALE` = cần revision mới + duyệt lại stage.
-- `database is locked` do GUI (`run-gui.py`, `n2a_gui.py --port 8765`) hoặc `concept_imports.py derive` giữ write lock. Retry vòng lặp (10s/lần), không kill tiến trình người dùng, không báo PASS khi chuỗi shot/QA còn thiếu.
-- `scripts/concept_validate.py exports/<album>/<rev>` là cổng cuối: kiểm `concept_terms`, `concept_rules`, mutex và prose support cho act tag; chỉ xong khi in `CLEAN`.
+- `database is locked` do `concept_imports.py derive`, `n2m_db.py import-*` hoặc tiến trình ghi DB khác giữ write lock. Retry vòng lặp (10s/lần), không kill tiến trình người dùng, không báo PASS khi chuỗi shot/QA còn thiếu.
+- `n2a_album.py qa` đã tự chạy concept validation cho từng shot (`CONCEPT:<SEVERITY>:` trong `FAILED`); `scripts/concept_validate.py exports/<album>/<rev>` vẫn là cổng kiểm tra độc lập trên bản export, chỉ xong khi in `CLEAN`.
 - `materialize` tái tạo Act/Beat/Event idempotent khi text không đổi; đổi nội dung Act cần xoá state sinh tự động và archive story cũ.

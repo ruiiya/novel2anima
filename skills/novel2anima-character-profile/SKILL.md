@@ -18,7 +18,7 @@ Kết quả nghiên cứu cần kết tinh thành `RESEARCH_VISUAL` (visual_bibl
 
 ## Vai trò
 
-Quản lý profile nhân vật **độc lập với từng Story** và cung cấp **identity packet tag** ổn định cho ShotSpec và Anima Prompt. Đọc `docs/novel2anima/CONTENT_FIDELITY.md` và `docs/novel2anima/TOOL_FLEXIBILITY.md`.
+Quản lý profile nhân vật **độc lập với từng Story** và cung cấp **identity packet tag** ổn định cho ShotSpec và Anima Prompt. Đọc `docs/novel2anima/CONTENT_FIDELITY.md`.
 
 ## Truy xuất thông tin
 

@@ -25,7 +25,7 @@ Từ nay **không tạo script Python tạm cho từng album**. Dùng một CLI 
 
 - Thứ tự gate: `init → STORY → materialize → RESEARCH_VISUAL → board --evidence --user-confirmed → STORYBOARD → shots → qa → seal → PROMPTS → export`. Sửa Act/Beat/shot/prose ⇒ stage sau `STALE`, phải duyệt lại đúng thứ tự.
 - Sửa nội dung sau seal: không sửa seal cũ, chạy lại `board` để lên revision board mới rồi `shots → qa → seal`. Các lỗi `SEALED_STORYBOARD_IMMUTABLE`, `DECISION_ALREADY_RECORDED_SUBMIT_NEW_REVISION`, `Storyboard seal not found`, `PROMPTS_APPROVAL_REQUIRED_OR_STALE` đều có nghĩa "cần revision mới".
-- `database is locked`: GUI (`run-gui.py`, `n2a_gui.py --port 8765`) hoặc `concept_imports.py derive` đang giữ lock — retry vòng lặp, không kill tiến trình của người dùng. `qa` có thể dừng giữa chuỗi: đọc từng dòng `Sxx QA PASS/FAIL` và chạy lại cho đủ shot.
+- `database is locked`: `concept_imports.py derive`, `n2m_db.py import-*` hoặc tiến trình ghi DB khác đang giữ lock — retry vòng lặp, không kill tiến trình của người dùng. `qa` có thể dừng giữa chuỗi: đọc từng dòng `Sxx QA PASS/FAIL` và chạy lại cho đủ shot.
 - Trước khi báo hoàn thành: `python scripts/concept_validate.py exports/<album>/<rev>` phải in `CLEAN` (REQUIRES tag, REQUIRES_ANY concept, mutex, PROSE_MISSING).
 - Story mới giữ nguyên nội dung: archive story cũ, đổi `album.json.out_dir`, xoá `pipeline.state.json` / `materialized_map.json` / `storyboard_v5*.json` / `board_context.json` / `prompt_manifest.json` / `shots/` / `qa/`, rồi `init → materialize` và chạy lại gate như album mới.
 - Outfit key phải có `prompt_tags` khác rỗng; `none` bị từ chối.

@@ -71,12 +71,20 @@ def main():
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(file,dest)
             copied+=1
-    # Retire only known V2 files. Always back them up before removal.
+    # Retire known obsolete files. Always back them up before removal.
     if args.upgrade:
         obsolete = [
             Path('docs/novel2anima/MOSS_LAYOUT.md'),
+            Path('docs/novel2anima/ACCEPTANCE.md'),
+            Path('docs/novel2anima/DATABASE_SKILL_MAPPING.md'),
+            Path('docs/novel2anima/TOOL_FLEXIBILITY.md'),
             Path('tools/novel2anima/compile_layout.py'),
             Path('tools/novel2anima/flatten_layout.py'),
+            Path('tools/novel2anima/add_artist_tag.py'),
+            Path('tools/novel2anima/prompts_by_character.py'),
+            Path('tools/novel2anima/purge_stories.py'),
+            Path('tools/novel2anima/rekey_deepghs_to_storyaura.py'),
+            Path('database/src/n2a_concept_audit.py'),
             Path('examples/novel2anima/layout_draft.example.json'),
             Path('examples/novel2anima/layout_prompt.example.json'),
             Path('examples/novel2anima/layout_manifest.example.json'),

@@ -79,6 +79,7 @@ Nguyên tắc:
 - `009_narrative_continuity`: moment/dependency, storyboard `schema_version: 5`.
 - `011_studio_process`: studio artifacts/decisions/feedback (V6).
 - `012_concept_catalog`, `013_evidence_compact`: concept catalog và nén evidence.
+- `014_perf_indexes`: index hiệu năng cho continuity snapshots và QA reports.
 
 Upgrade: backup DB → `install.py --upgrade` → `python database/src/n2m_db.py init`. Story cũ
 không tự thành storyboard đã duyệt; muốn dùng V5 phải lập storyboard, QA và seal lại.
@@ -125,4 +126,4 @@ Bộ test chạy trên DB tạm (migrations đầy đủ), không đụng DB th�
 - `docs/novel2anima/VISUAL_STORYTELLING.md`, `NARRATIVE_CONTINUITY.md`, `ANIMA_TAG_PROMPT.md`.
 - `docs/novel2anima/CONTENT_POLICY.md` — chính sách nội dung trung tâm (nguồn quyết định duy nhất).
 - `docs/novel2anima/DATABASE_SOURCES.md`, `CONCEPT_CATALOG.md`, `CONCEPT_SELECTION.md`.
-- `CAP_NHAT_V6.md`, `CAP_NHAT_VISUAL_STORYTELLING_V4.md` — lịch sử thay đổi.
+- `docs/novel2anima/research/` — ghi chú nghiên cứu prompt/pose (tham chiếu, không phải gate).

@@ -201,4 +201,4 @@ Workflow API mẫu của dự án: `pipeline/workflows/anima_base_v10.json` (9 n
 
 - Prompt MOSS cũ (văn xuôi liền mạch, mô tả outfit bằng câu, camera bằng “shot at 85mm…”) **không** tự convert: viết lại từ ShotSpec + profile + continuity, QA lại, rồi lưu revision mới.
 - `shot_layouts`, `layout_exports`, `qa_reports` lịch sử vẫn chỉ đọc.
-- Không dùng `summary`, `items`, `bbox`, `bbox_format`, `compile_layout.py` — MOSS layout không có tương đương trong Anima; bố cục do tag + câu vị trí quyết định.
+- Không dùng `summary`, `items`, `bbox`, `bbox_format` hay các script layout cũ — MOSS layout không có tương đương trong Anima; bố cục do tag + câu vị trí quyết định.
