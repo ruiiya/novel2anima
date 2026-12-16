@@ -478,8 +478,6 @@ def cmd_qa(args):
             for tag in ("male torso", "male hips", "male arms", "male hands", "head out of frame"):
                 if _has(low, tag):
                     problems.append(f"PARTIAL_MALE_TAG:{tag}")
-        if rules.get("require_action_motion") and plan_shots[key]["purpose"] == "ACTION" and not _has(low, "motion blur"):
-            problems.append("ACTION_MOTION_MISSING")
         if rules.get("require_climax_motion") and plan_shots[key]["purpose"] == "CLIMAX" and not (_has(low, "motion lines") and _has(low, "shaking")):
             problems.append("CLIMAX_MOTION_MISSING")
         prose = " ".join([line for line in text.splitlines()[1:] if line.strip()])

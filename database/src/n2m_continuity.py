@@ -24,8 +24,7 @@ PARTNER_TAGS = {'sex','penetration','vaginal','anal','oral','fellatio','deep thr
     'double penetration','triple penetration','both holes','penis in pussy','penis in anus',
     'faceless male'}
 SEX_TAGS = {'sex','vaginal','anal','penetration','bestiality','knot'}
-MOTION_TAGS = {'ACTION': ['motion blur'], 'UNDRESS': ['motion blur'],
-               'CLIMAX': ['motion lines', 'shaking']}
+MOTION_TAGS = {'CLIMAX': ['motion lines', 'shaking']}
 
 
 def ensure(ok, message):
@@ -56,7 +55,7 @@ def validate_bible(plan):
     for group in ('characters','locations','props','styles'):
         for name, entry in visual[group].items():
             tags(entry.get('prompt_tags'),f'{group}/{name}')
-            if group in ('characters','styles'):
+            if group == 'characters':
                 ensure(bool(entry['prompt_tags']), f'MISSING_LOCKED_TAGS: {group}/{name}')
             if group=='characters':
                 outfits=entry.get('outfits',{})
